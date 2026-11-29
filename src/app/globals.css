@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Econ Atlas palette (docs/plans/active/001_prototype.plan.md, "Look and feel"). Dark only for the prototype. */
+:root {
+  --ea-bg: #0e1216;
+  --ea-panel: #151b22;
+  --ea-border: #27313c;
+  --ea-border-strong: #3a4652;
+  --ea-text: #e8edf2;
+  --ea-soft: #c5ced8;
+  --ea-muted: #9aa7b4;
+  --ea-dim: #5b6673;
+  --ea-teal: #5eead4;
+  --ea-warm: #ffb454;
+  --ea-bar: #427394;
+
+  --background: var(--ea-bg);
+  --foreground: var(--ea-text);
+  --card: var(--ea-panel);
+  --card-foreground: var(--ea-text);
+  --popover: var(--ea-panel);
+  --popover-foreground: var(--ea-text);
+  --primary: var(--ea-text);
+  --primary-foreground: var(--ea-bg);
+  --secondary: var(--ea-panel);
+  --secondary-foreground: var(--ea-text);
+  --muted: var(--ea-border);
+  --muted-foreground: var(--ea-muted);
+  --accent: var(--ea-border);
+  --accent-foreground: var(--ea-text);
+  --destructive: #f87171;
+  --border: var(--ea-border);
+  --input: var(--ea-border);
+  --ring: var(--ea-teal);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+
+  --color-ea-bg: var(--ea-bg);
+  --color-ea-panel: var(--ea-panel);
+  --color-ea-border: var(--ea-border);
+  --color-ea-border-strong: var(--ea-border-strong);
+  --color-ea-text: var(--ea-text);
+  --color-ea-soft: var(--ea-soft);
+  --color-ea-muted: var(--ea-muted);
+  --color-ea-dim: var(--ea-dim);
+  --color-ea-teal: var(--ea-teal);
+  --color-ea-warm: var(--ea-warm);
+  --color-ea-bar: var(--ea-bar);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--ea-bg);
+  color: var(--ea-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.kick {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ea-muted);
+}
+
+@keyframes ea-pulse {
+  0% { r: 6; opacity: 0.9; }
+  100% { r: 18; opacity: 0; }
+}
+.ea-pulse { animation: ea-pulse 2.2s ease-out infinite; }
+
+@keyframes ea-dash { to { stroke-dashoffset: -24; } }
+.ea-state { transition: fill 400ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ea-pulse { animation: none; }
+  .ea-state { transition: none; }
+}
