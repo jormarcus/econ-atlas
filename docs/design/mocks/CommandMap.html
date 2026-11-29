@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Map · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#0e1216}
+button,input{font:inherit}
+a{color:#9aa7b4;text-decoration:none}a:hover{color:#ffffff}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bd{width:36px;height:36px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center}
+@keyframes pulse{0%{r:6;opacity:.9}100%{r:22;opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{animation:pulse 2s ease-out infinite}
+.flow{stroke-dasharray:10 18;animation:flow 1.6s linear infinite}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 900px; box-sizing: border-box; background: #0e1216; color: #e8edf2; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 20px; border-bottom: 1px solid #27313c; background: #151b22">
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px">Econ Atlas</div>
+<nav style="display: flex; gap: 20px">
+<a href="AskHome.html" style="padding: 6px 0">Home</a>
+<a href="#map" style="color: #ffffff; font-weight: 600; border-bottom: 2px solid #5eead4; padding: 6px 0">Map</a>
+</nav>
+<div style="flex: 1 1 280px; max-width: 520px; display: flex">
+<label for="ask" style="position: absolute; left: -9999px">Search or ask</label>
+<input id="ask" type="text" placeholder="Ask a question" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #27313c; background: #0e1216; color: #e8edf2">
+</div>
+<div style="margin-left: auto; font-size: 12px; color: #9aa7b4">Sample data</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<nav aria-label="Map layers" style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 16px 10px; border-right: 1px solid #27313c">
+<button type="button" style="width: 60px; min-height: 56px; border-radius: 10px; border: 1px solid #4cc9c0; background: #12332f; color: #5eead4; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9"></path></svg>Growth</button>
+<button type="button" style="width: 60px; min-height: 56px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: #c5ced8; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-7 8-7s8 3 8 7"></path></svg>Jobs</button>
+<button type="button" style="width: 60px; min-height: 56px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: #c5ced8; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"></path></svg>Prices</button>
+<button type="button" style="width: 60px; min-height: 56px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: #c5ced8; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"></path></svg>Housing</button>
+<button type="button" style="width: 60px; min-height: 56px; border-radius: 10px; border: 1px solid #ffb454; background: #3a2a12; color: #ffb454; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"></path></svg>Flows</button>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px">Growth by state, with goods leaving Ohio</div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9aa7b4"><span>Slower</span><span style="width: 18px; height: 10px; background: #1c2833; outline: 1px solid #27313c"></span><span style="width: 18px; height: 10px; background: #2f5068"></span><span style="width: 18px; height: 10px; background: #427394"></span><span style="width: 18px; height: 10px; background: #6ba3c7"></span><span>Faster</span></div>
+</div>
+<div style="position: relative; width: 100%; aspect-ratio: 975 / 610">
+<img src="us-map.svg" alt="Map of the United States with each state shaded by growth" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<svg viewBox="0 0 975 610" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; font-family: Inter, system-ui, sans-serif">
+<path d="M685.8,225.4L708.3,221.7L717.6,225.5L719,223.6L725.6,227.4L733,223.3L737.5,223.2L741.9,218.3L748.5,213L756.1,209L761.1,239.2L758.9,241L760.9,246.6L759.5,252.5L759.8,256.2L757.8,263.4L753.7,269.4L749.8,269.4L748.1,273L746.4,273.1L744.6,277.8L746,281.3L744,282.7L741.4,279.5L738.6,285.4L739.7,289.8L737.9,293.5L733.2,294.8L728.4,291.7L727,287.9L720.6,292.4L716.2,290.6L713.9,292.7L710.2,290.2L703.9,289.8L700.9,284.9L698.5,283.2L692.5,284.3L688.5,247.4Z" fill="#ffb454" fill-opacity="0.25" stroke="#ffb454" stroke-width="2.5" stroke-linejoin="round"></path>
+<g fill="none" stroke="#ffb454" stroke-linecap="round">
+<path class="flow" d="M724 253Q560 300 434 469" stroke-width="3.5"></path>
+<path class="flow" d="M724 253Q400 120 82 288" stroke-width="2.5"></path>
+<path class="flow" d="M724 253Q790 180 834 172" stroke-width="3"></path>
+<path class="flow" d="M724 253Q770 340 736 428" stroke-width="2"></path>
+<path class="flow" d="M724 253Q670 235 615 270" stroke-width="4"></path>
+</g>
+<g fill="#ffb454"><circle cx="434" cy="469" r="5"></circle><circle cx="82" cy="288" r="4"></circle><circle cx="834" cy="172" r="4.5"></circle><circle cx="736" cy="428" r="4"></circle><circle cx="615" cy="270" r="5.5"></circle></g>
+<g fill="none" stroke="#5eead4" stroke-width="2"><circle class="pulse" cx="768" cy="516" r="6"></circle><circle class="pulse" cx="199" cy="147" r="6"></circle><circle class="pulse" cx="690" cy="185" r="6"></circle></g>
+<g fill="#5eead4"><circle cx="768" cy="516" r="5"></circle><circle cx="199" cy="147" r="5"></circle><circle cx="690" cy="185" r="5"></circle></g>
+<g font-size="15" font-weight="600" fill="#e8edf2" stroke="#0e1216" stroke-width="5" paint-order="stroke" stroke-linejoin="round">
+<text x="782" y="521">Record home prices</text>
+<text x="213" y="152">Jobs growing 3x the US</text>
+<text x="676" y="190" text-anchor="end">Factory jobs turning up</text>
+<text x="770" y="262" fill="#ffb454" font-size="17" font-weight="700">Ohio</text>
+</g>
+</svg>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; background: #151b22; border: 1px solid #27313c; border-radius: 12px; padding: 10px 16px">
+<button type="button" aria-label="Play the timeline" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: #e8edf2; color: #0e1216; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: currentColor"><path d="M8 5l11 7-11 7z"></path></svg></button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; height: 14px">
+<div style="position: absolute; left: 0; right: 0; top: 5px; height: 4px; border-radius: 2px; background: #27313c"></div>
+<div style="position: absolute; left: 30%; width: 5%; top: 2px; height: 10px; background: #5b6673; border-radius: 2px"></div>
+<div style="position: absolute; left: 77%; width: 2%; top: 2px; height: 10px; background: #5b6673; border-radius: 2px"></div>
+<div style="position: absolute; right: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #ffb454"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #9aa7b4"><span>2000</span><span>2008 crisis</span><span>2014</span><span>2020 COVID</span><span style="color: #ffb454; font-weight: 600">2026</span></div>
+</div>
+</div>
+</main>
+<aside style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; background: #151b22; border-left: 1px solid #27313c; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{isExplore}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5eead4">State</div><div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1">Ohio</div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #0e1216; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #9aa7b4">Growth</div><div style="font-size: 20px; font-weight: 600">2.1%</div></div>
+<div style="background: #0e1216; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #9aa7b4">Jobless</div><div style="font-size: 20px; font-weight: 600">4.3%</div></div>
+<div style="background: #0e1216; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #9aa7b4">Home prices</div><div style="font-size: 20px; font-weight: 600">+5.2%</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; color: #9aa7b4">What Ohio makes</div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="bd" style="background: #3a2a12; color: #ffb454"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V5h4v16z"></path></svg></span><div style="flex: 1; min-width: 0"><div>Factories</div><div style="height: 5px; width: 92%; background: #ffb454; border-radius: 3px"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="bd" style="background: #2a2440; color: #c4b5fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"></path></svg></span><div style="flex: 1; min-width: 0"><div>Real estate</div><div style="height: 5px; width: 66%; background: #c4b5fd; border-radius: 3px"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="bd" style="background: #2a2440; color: #c4b5fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"></path></svg></span><div style="flex: 1; min-width: 0"><div>Health care</div><div style="height: 5px; width: 55%; background: #c4b5fd; border-radius: 3px"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="bd" style="background: #2a2440; color: #c4b5fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"></path></svg></span><div style="flex: 1; min-width: 0"><div>Banks and insurance</div><div style="height: 5px; width: 48%; background: #c4b5fd; border-radius: 3px"></div></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; color: #9aa7b4">Ships out</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: flex; align-items: center; gap: 8px; background: #0e1216; border-radius: 999px; padding: 6px 12px 6px 8px; color: #ffb454"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3l2-5h14l2 5v3zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg><span style="color: #e8edf2">Cars</span></span>
+<span style="display: flex; align-items: center; gap: 8px; background: #0e1216; border-radius: 999px; padding: 6px 12px 6px 8px; color: #ffb454"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 20h12M12 4v16"></path></svg><span style="color: #e8edf2">Steel</span></span>
+<span style="display: flex; align-items: center; gap: 8px; background: #0e1216; border-radius: 999px; padding: 6px 12px 6px 8px; color: #ffb454"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg><span style="color: #e8edf2">Engines</span></span>
+</div>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 0; background: #e8edf2; color: #0e1216; font-weight: 600">Ask the guide about Ohio</button>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 1px solid #27313c; background: transparent; color: #e8edf2; font-weight: 600" onClick="{{pull}}">Pull a thread</button>
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 1px solid #27313c; background: transparent; color: #e8edf2; font-weight: 600">Compare</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isSimulate}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #ffb454">Model, not a forecast</div><div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1">Scenario</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; color: #9aa7b4">Pick an industry</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<button type="button" aria-label="Car factories" style="min-height: 48px; border-radius: 10px; border: 2px solid #ffb454; background: #3a2a12; color: #ffb454; display: flex; align-items: center; justify-content: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3l2-5h14l2 5v3zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg></button>
+<button type="button" aria-label="Farming" style="min-height: 48px; border-radius: 10px; border: 1px solid #27313c; background: #26330f; color: #a3e635; display: flex; align-items: center; justify-content: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M12 9c-3-1-4-3-4-6 3 0 4 2 4 6zM12 9c3-1 4-3 4-6-3 0-4 2-4 6zM12 15c-3-1-4-3-4-5M12 15c3-1 4-3 4-5"></path></svg></button>
+<button type="button" aria-label="Energy" style="min-height: 48px; border-radius: 10px; border: 1px solid #27313c; background: #3a1d1d; color: #fca5a5; display: flex; align-items: center; justify-content: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"></path></svg></button>
+<button type="button" aria-label="Trucking" style="min-height: 48px; border-radius: 10px; border: 1px solid #27313c; background: #12332f; color: #5eead4; display: flex; align-items: center; justify-content: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg></button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="sim" style="font-weight: 600">Car factories make 10% less</label>
+<input id="sim" type="range" min="-30" max="30" value="-10" style="width: 100%; accent-color: #ffb454">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; color: #9aa7b4">Ripple through other industries</div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="bd" style="background: #3a2a12; color: #ffb454"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg></span><span style="flex: 1">Car parts</span><b style="color: #ffb454">-6%</b></div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="bd" style="background: #3a2a12; color: #ffb454"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 20h12M12 4v16"></path></svg></span><span style="flex: 1">Steel</span><b style="color: #ffb454">-4%</b></div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="bd" style="background: #12332f; color: #5eead4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg></span><span style="flex: 1">Trucking</span><b style="color: #ffb454">-2%</b></div>
+</div>
+<div style="font-size: 13px; color: #c5ced8">Felt most in Michigan, Indiana, Kentucky and Ohio, where cars are built.</div>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 0; background: #ffb454; color: #0e1216; font-weight: 600">Ask why</button>
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 1px solid #27313c; background: transparent; color: #e8edf2; font-weight: 600" onClick="{{back}}">Back to Ohio</button>
+</div>
+</div>
+</sc-if>
+</aside>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+const sim = !!(this.state && this.state.sim);
+return { isExplore: !sim, isSimulate: sim, pull: () => this.setState({ sim: true }), back: () => this.setState({ sim: false }) };
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>

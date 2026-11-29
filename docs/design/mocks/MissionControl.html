@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#0c0d0f}
+button,input{font:inherit}
+a{color:#56c8ff;text-decoration:none}a:hover{color:#ffffff}
+table{border-collapse:collapse;width:100%}
+td,th{padding:6px 8px;text-align:right;border-bottom:1px solid #24282e;font-weight:400}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 700px; box-sizing: border-box; background: #0c0d0f; color: #d7dbe0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 10px 24px; border-bottom: 1px solid #24282e">
+<div style="font-weight: 600; color: #ffb000">ECON ATLAS</div>
+<nav style="display: flex; gap: 16px"><a href="#us" style="color: #d7dbe0">US</a><a href="#oh" style="color: #ffb000">OH</a><a href="#ind">INDUSTRIES</a><a href="#cal">CALENDAR</a></nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; color: #a3abb5">
+<span>NEXT: JOBS REPORT FRI 08:30 ET</span><span>CPI IN 9 DAYS</span><span style="color: #ffb000">SAMPLE DATA</span>
+</div>
+</header>
+<div style="flex: 1; padding: 16px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; align-content: start">
+<section style="background: #131518; border: 1px solid #24282e; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; color: #a3abb5"><span>MAP / GDP GROWTH</span><button type="button" style="min-height: 28px; padding: 0 8px; border: 1px solid #24282e; background: #0c0d0f; color: #56c8ff">CHANGE</button></div>
+<div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="88"><div style="height: 24px; display: flex; align-items: center; justify-content: center; font-size: 10px; background: {{c.bg}}; color: {{c.fg}}">{{c.s}}</div></sc-for>
+</div>
+<div style="color: #a3abb5">OH selected. Click any state to switch.</div>
+</section>
+<section style="background: #131518; border: 1px solid #24282e; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="color: #a3abb5">THE BIG 6 / OH VS US</div>
+<div style="overflow-x: auto">
+<table>
+<thead><tr style="color: #a3abb5"><th>Indicator</th><th>OH</th><th>US</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td>Growth</td><td>2.1%</td><td>2.4%</td><td style="color: #ffb000">-0.3</td></tr>
+<tr><td>Jobless rate</td><td>4.3%</td><td>4.1%</td><td style="color: #ffb000">+0.2</td></tr>
+<tr><td>Prices</td><td>2.8%</td><td>2.9%</td><td style="color: #56c8ff">-0.1</td></tr>
+<tr><td>Real paychecks</td><td>0.9%</td><td>1.1%</td><td style="color: #ffb000">-0.2</td></tr>
+<tr><td>Home prices</td><td>5.2%</td><td>3.8%</td><td style="color: #56c8ff">+1.4</td></tr>
+<tr><td>Fed rate</td><td>3.75%</td><td>3.75%</td><td>0.0</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="background: #131518; border: 1px solid #24282e; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="color: #a3abb5">INDUSTRY MIX / OH</div>
+<div style="display: grid; grid-template-columns: 130px minmax(0, 1fr) 36px; gap: 8px; align-items: center">
+<span>Manufacturing</span><span style="height: 10px; width: 100%; background: #ffb000"></span><span style="text-align: right">17%</span>
+<span>Real estate</span><span style="height: 10px; width: 70%; background: #56c8ff"></span><span style="text-align: right">12%</span>
+<span>Health care</span><span style="height: 10px; width: 53%; background: #56c8ff"></span><span style="text-align: right">9%</span>
+<span>Finance</span><span style="height: 10px; width: 47%; background: #56c8ff"></span><span style="text-align: right">8%</span>
+<span>Retail</span><span style="height: 10px; width: 35%; background: #56c8ff"></span><span style="text-align: right">6%</span>
+<span>Trucking</span><span style="height: 10px; width: 24%; background: #56c8ff"></span><span style="text-align: right">4%</span>
+</div>
+</section>
+<section style="background: #131518; border: 1px solid #ffb000; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="color: #ffb000">THREAD CONSOLE</div>
+<div>&gt; shrink car_factories -10%</div>
+<div style="color: #a3abb5">ripple through 15 sectors, 3 moved more than 1%</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 60px; gap: 2px 8px">
+<span>car_parts</span><span style="text-align: right; color: #ffb000">-6.0%</span>
+<span>steel_metals</span><span style="text-align: right; color: #ffb000">-4.0%</span>
+<span>trucking</span><span style="text-align: right; color: #ffb000">-2.0%</span>
+<span style="color: #a3abb5">food, health, finance</span><span style="text-align: right; color: #a3abb5">&lt;0.5%</span>
+</div>
+<div style="display: flex; gap: 8px; margin-top: auto; padding-top: 8px">
+<label for="cmd" style="position: absolute; left: -9999px">Thread command</label>
+<input id="cmd" type="text" placeholder="grow steel_metals +5%" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #24282e; background: #0c0d0f; color: #d7dbe0">
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 0; background: #ffb000; color: #0c0d0f; font-weight: 600">RUN</button>
+</div>
+</section>
+<section style="background: #131518; border: 1px solid #24282e; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="color: #a3abb5">GUIDE</div>
+<div style="color: #56c8ff">you: why does steel fall less than parts?</div>
+<div><span style="color: #a3abb5">data:</span> car makers buy more from parts suppliers than from steel mills directly.</div>
+<div><span style="color: #a3abb5">why:</span> steel also sells to construction and appliances, so cars are only one of its customers.</div>
+<div style="display: flex; gap: 8px; margin-top: auto; padding-top: 8px">
+<label for="ask" style="position: absolute; left: -9999px">Ask the guide</label>
+<input id="ask" type="text" placeholder="ask about anything on screen" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #24282e; background: #0c0d0f; color: #d7dbe0">
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #56c8ff; background: #0c0d0f; color: #56c8ff; font-weight: 600">ASK</button>
+</div>
+</section>
+<section style="background: #131518; border: 1px solid #24282e; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="color: #a3abb5">WHAT CHANGED / LAST 30 DAYS</div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 10px">
+<span style="color: #ffb000">RECORD</span><span>Florida home prices hit a new high</span>
+<span style="color: #56c8ff">STREAK</span><span>Inflation cooled six months in a row</span>
+<span style="color: #56c8ff">MOVER</span><span>Idaho added jobs three times faster than the US</span>
+<span style="color: #ffb000">TURN</span><span>Michigan factory jobs started growing again</span>
+</div>
+<button type="button" style="margin-top: auto; min-height: 44px; border: 1px solid #24282e; background: #0c0d0f; color: #d7dbe0">SHOW ALL FINDINGS</button>
+</section>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+const rows = ['AK,,,,,,,,,,ME', ',,,,,WI,,,,VT,NH', 'WA,ID,MT,ND,MN,IL,MI,,NY,MA,', 'OR,NV,WY,SD,IA,IN,OH,PA,NJ,CT,RI', 'CA,UT,CO,NE,MO,KY,WV,VA,MD,DE,', ',AZ,NM,KS,AR,TN,NC,SC,DC,,', ',,,OK,LA,MS,AL,GA,,,', 'HI,,,TX,,,,,FL,,'];
+const shades = ['#1b2630', '#1f3b4f', '#225a7a', '#3d8fbd'];
+const cells = [];
+rows.forEach((r) => r.split(',').forEach((s) => {
+if (!s) { cells.push({ s: '', bg: 'transparent', fg: 'transparent' }); return; }
+const i = (s.charCodeAt(0) * 3 + s.charCodeAt(1)) % 4;
+cells.push({ s: s, bg: s === 'OH' ? '#ffb000' : shades[i], fg: s === 'OH' || i === 3 ? '#0c0d0f' : '#d7dbe0' });
+}));
+return { cells: cells };
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>

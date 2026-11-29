@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll Story · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+body{margin:0;background:#ffd23f}
+button,input{font:inherit}
+a{color:#1a1a1a}a:hover{color:#5c4a00}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 840px; box-sizing: border-box; background: #ffd23f; color: #1a1a1a; font-family: Archivo, system-ui, sans-serif; font-size: 16px; line-height: 1.45; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 18px 40px">
+<div style="font-weight: 800; font-size: 18px; letter-spacing: 0.02em">Econ Atlas</div>
+<div style="font-weight: 600">Tour: Follow your grocery money</div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+<div style="width: 180px; height: 8px; background: #1a1a1a33; border-radius: 4px" role="img" aria-label="Step 2 of 6"><div style="width: 33%; height: 8px; background: #1a1a1a; border-radius: 4px"></div></div>
+<span style="font-weight: 600">2 of 6</span>
+<a href="#exit" style="font-weight: 600">Exit tour</a>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; padding: 16px 40px 32px; flex: 1">
+<main style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="color: #5c4a00; font-size: 20px; font-weight: 600">1. You hand over one dollar at the checkout.</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-size: 60px; font-weight: 800; line-height: 1; letter-spacing: -0.02em">2. The store keeps 47 cents.</h1>
+<p style="margin: 0; font-size: 20px; max-width: 480px">That pays the cashiers, the rent, the lights and the giant refrigerators. It is the biggest slice by far.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #1a1a1a; background: transparent; color: #1a1a1a; font-weight: 600">Why so much?</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #1a1a1a; background: transparent; color: #1a1a1a; font-weight: 600">Is it the same for restaurants?</button>
+</div>
+</div>
+<div style="color: #5c4a00; font-size: 20px; font-weight: 600">3. Food makers get 16 cents.</div>
+<div style="color: #5c4a00; font-size: 20px; font-weight: 600">4. Trucks and packaging take 7.</div>
+<div style="color: #5c4a00; font-size: 20px; font-weight: 600">5. The farm gets 15 cents.</div>
+<div style="color: #5c4a00; font-size: 20px; font-weight: 600">6. Now pull a thread: what if diesel gets pricey?</div>
+<div style="margin-top: auto; display: flex; gap: 8px">
+<label for="ask" style="position: absolute; left: -9999px">Ask about this step</label>
+<input id="ask" type="text" placeholder="Ask about this step" style="flex: 1; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 999px; border: 2px solid #1a1a1a; background: #fff3c4; color: #1a1a1a">
+<button type="button" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #1a1a1a; color: #ffffff; font-weight: 800">Ask</button>
+</div>
+</main>
+<section style="flex: 1 1 420px; min-width: 0; background: #1a1a1a; color: #ffffff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<div style="font-size: 56px; font-weight: 800; line-height: 1">$1.00</div>
+<div style="font-size: 13px; color: #c9c9c9">of groceries, sample data</div>
+</div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 20px; flex: 1; min-height: 440px; grid-template-rows: 47fr 16fr 7fr 15fr 15fr">
+<div style="background: #ffd23f; border-radius: 10px 10px 0 0"></div><div style="display: flex; flex-direction: column; justify-content: center"><div style="font-size: 30px; font-weight: 800; color: #ffd23f">47c</div><div style="font-size: 18px; font-weight: 600">Stores and restaurants</div><div style="color: #c9c9c9">Wages, rent, energy</div></div>
+<div style="background: #4d4d4d"></div><div style="display: flex; align-items: center; gap: 10px; color: #c9c9c9"><b style="color: #ffffff">16c</b>Food makers</div>
+<div style="background: #4d4d4d"></div><div style="display: flex; align-items: center; gap: 10px; color: #c9c9c9"><b style="color: #ffffff">7c</b>Trucks and packaging</div>
+<div style="background: #4d4d4d"></div><div style="display: flex; align-items: center; gap: 10px; color: #c9c9c9"><b style="color: #ffffff">15c</b>Farms</div>
+<div style="background: #4d4d4d; border-radius: 0 0 10px 10px"></div><div style="display: flex; align-items: center; gap: 10px; color: #c9c9c9"><b style="color: #ffffff">15c</b>Everything else</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #c9c9c9; font-size: 14px">
+<span>The picture stays put while you scroll the story.</span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px; flex: none; fill: none; stroke: #ffd23f; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v16M6 14l6 6l6-6"></path></svg>
+</div>
+</section>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>

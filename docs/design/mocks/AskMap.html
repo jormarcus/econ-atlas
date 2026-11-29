@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Map · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#0e1216}
+button,input{font:inherit}
+a{color:#9aa7b4;text-decoration:none}a:hover{color:#ffffff}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bd{width:32px;height:32px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.kick{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#9aa7b4}
+.rail{width:60px;min-height:56px;border-radius:10px;border:1px solid transparent;background:transparent;color:#c5ced8;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #27313c;background:#151b22;color:#c5ced8}
+.move{flex:1 1 220px;min-width:0;background:#151b22;border:1px solid #27313c;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+@keyframes glow{0%,100%{fill-opacity:.55}50%{fill-opacity:.85}}
+.hl{animation:glow 2.4s ease-in-out infinite}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 1000px; box-sizing: border-box; background: #0e1216; color: #e8edf2; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 20px; border-bottom: 1px solid #27313c; background: #151b22">
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px">Econ Atlas</div>
+<div style="display: flex; background: #0e1216; border: 1px solid #27313c; border-radius: 10px; padding: 3px; gap: 3px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{m.pick}}" style="min-height: 38px; padding: 0 16px; border-radius: 8px; border: 0; background: {{m.bg}}; color: {{m.fg}}; font-weight: 600">{{m.label}}</button>
+</sc-for>
+</div>
+<button type="button" style="margin-left: auto; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #27313c; background: #151b22; color: #e8edf2; display: flex; align-items: center; gap: 8px; font-weight: 600"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>Notebook, 3 pinned</button>
+<div style="font-size: 12px; color: #9aa7b4">Sample data</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<nav aria-label="Map layers" style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 16px 10px; border-right: 1px solid #27313c">
+<button type="button" class="rail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9"></path></svg>Growth</button>
+<button type="button" class="rail" style="border-color: #4cc9c0; background: #12332f; color: #5eead4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-7 8-7s8 3 8 7"></path></svg>Jobs</button>
+<button type="button" class="rail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"></path></svg>Prices</button>
+<button type="button" class="rail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"></path></svg>Housing</button>
+<button type="button" class="rail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"></path></svg>Flows</button>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="width: 100%; max-width: 760px; display: flex; gap: 8px; background: #151b22; border: 1px solid #3a4652; border-radius: 14px; padding: 6px">
+<label for="ask" style="position: absolute; left: -9999px">Ask a question</label>
+<input id="ask" type="text" value="Which states are adding jobs the fastest?" style="flex: 1; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 0; background: transparent; color: #e8edf2; font-size: 17px">
+<button type="button" style="min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: #5eead4; color: #0e1216; font-weight: 600">Ask</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<span style="font-size: 12px; color: #9aa7b4; align-self: center">Trending:</span>
+<button type="button" class="chip">why is rent so high in florida</button>
+<button type="button" class="chip">what do tariffs do to car prices</button>
+<button type="button" class="chip">ohio vs michigan</button>
+</div>
+</div>
+<div style="position: relative; width: 100%; aspect-ratio: 975 / 610">
+<img src="us-map.svg" alt="Map of the United States. The five states adding jobs fastest are highlighted: Idaho, Utah, Texas, South Carolina and Florida." style="position: absolute; inset: 0; width: 100%; height: 100%">
+<svg viewBox="0 0 975 610" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; font-family: Inter, system-ui, sans-serif">
+<path class="hl" d="M815,594L815,594L815,594ZM813,596L813,596L813,596ZM807,599L807,599L807,599ZM794,604L795,602L800,598L805,600L796,604ZM790,605L790,605L790,605ZM786,605L786,605L786,605ZM777,558L777,558L777,558ZM770,606L770,606L770,606ZM720,495L720,495L720,495ZM711,469L714,475L766,471L767,476L770,476L769,466L770,465L775,466L780,466L783,476L787,486L795,500L806,514L805,517L807,522L812,529L820,544L822,549L823,554L824,575L822,574L821,580L822,583L822,587L819,589L820,586L807,590L805,588L805,585L801,578L793,574L792,575L785,563L780,559L781,555L780,552L779,553L780,556L778,557L769,546L766,543L771,533L765,530L764,532L767,534L765,537L762,533L762,527L764,521L764,517L761,512L762,510L759,505L755,505L750,500L746,498L745,495L743,494L740,491L732,487L727,487L726,492L723,492L716,497L712,498L714,501L710,499L707,500L708,497L706,494L696,488L689,486L681,486L664,490L666,486L665,485L665,481L660,477L661,474L694,471ZM372,351L396,352L426,354L424,398L426,399L429,403L435,403L435,401L438,404L439,407L443,407L447,409L450,409L452,411L454,409L458,410L459,412L462,413L463,416L467,413L472,417L475,414L476,419L481,414L484,417L485,415L492,420L493,418L499,415L501,416L506,414L511,415L512,413L517,416L520,418L526,421L529,423L535,423L535,435L535,458L540,463L540,467L542,469L545,476L546,484L542,490L543,502L539,507L541,510L535,511L522,517L527,513L522,514L524,509L518,511L517,514L520,515L520,519L523,519L517,523L510,530L492,539L480,548L475,555L470,566L470,574L473,587L470,576L470,569L472,560L480,546L489,541L489,540L484,542L482,540L482,544L479,546L477,545L474,547L477,547L474,553L469,552L473,556L469,564L467,563L465,566L469,566L468,576L469,583L472,588L471,592L474,593L474,595L467,597L464,593L461,593L452,592L447,589L443,588L440,585L434,584L431,574L428,570L427,564L428,559L425,556L420,552L419,548L412,541L410,534L406,526L405,522L398,513L394,511L390,506L386,506L378,505L373,503L372,505L366,505L364,510L361,517L357,522L353,521L348,517L337,511L330,504L328,498L328,492L325,487L325,483L323,480L316,475L312,470L309,468L306,463L302,460L299,454L296,452L294,449L295,447L339,451L363,453L365,430L367,408L371,351ZM198,201L200,202L247,210L244,232L277,237L271,280L268,299L268,302L265,328L239,324L203,318L176,313ZM735,374L746,368L749,367L772,365L777,369L778,371L798,368L823,386L820,388L816,392L813,399L814,404L811,408L808,408L807,411L803,415L801,419L795,423L792,424L793,427L790,429L786,435L781,433L781,430L777,424L774,423L771,414L766,412L762,406L756,402L755,400L748,396L744,391L741,385L738,385L732,382L732,379ZM171,102L171,98L171,92L178,59L184,36L198,39L193,62L197,69L195,74L198,78L201,80L205,88L205,90L209,96L213,96L208,109L209,114L206,115L205,120L208,123L215,118L217,121L216,123L219,132L220,134L219,139L224,142L225,149L227,152L228,149L235,151L237,148L239,150L243,150L250,151L250,148L253,148L256,154L247,210L200,202L198,201L160,193L149,191L158,150L162,143L158,140L157,137L162,130L164,129L167,124L176,112L175,109L172,107Z" fill="#5eead4" fill-opacity="0.6" stroke="#5eead4" stroke-width="2" stroke-linejoin="round"></path>
+<g font-size="15" font-weight="700" fill="#e8edf2" stroke="#0e1216" stroke-width="5" paint-order="stroke" stroke-linejoin="round" text-anchor="middle">
+<text x="199" y="152">1</text><text x="227" y="274">2</text><text x="434" y="474">3</text><text x="779" y="397">4</text><text x="790" y="521">5</text>
+</g>
+</svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="kick">Today's moves</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div class="move"><div style="display: flex; align-items: center; gap: 8px"><span class="bd" style="background: #2a2440; color: #c4b5fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"></path></svg></span><b>Florida home prices</b><span style="margin-left: auto; font-size: 11px; font-weight: 600; color: #ffb454">RECORD</span></div><div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 18px; font-weight: 700">+6.4% <span style="font-size: 13px; color: #9aa7b4; font-weight: 500">year over year</span></div></div>
+<div class="move"><div style="display: flex; align-items: center; gap: 8px"><span class="bd" style="background: #12332f; color: #5eead4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"></path></svg></span><b>US inflation</b><span style="margin-left: auto; font-size: 11px; font-weight: 600; color: #5eead4">STREAK</span></div><div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 18px; font-weight: 700">6 months <span style="font-size: 13px; color: #9aa7b4; font-weight: 500">of cooling</span></div></div>
+<div class="move"><div style="display: flex; align-items: center; gap: 8px"><span class="bd" style="background: #3a2a12; color: #ffb454"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V5h4v16z"></path></svg></span><b>Michigan factory jobs</b><span style="margin-left: auto; font-size: 11px; font-weight: 600; color: #ffb454">TURN</span></div><div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 18px; font-weight: 700">+4,200 <span style="font-size: 13px; color: #9aa7b4; font-weight: 500">after a year of losses</span></div></div>
+</div>
+</div>
+</main>
+<aside style="flex: 1 1 360px; min-width: 0; box-sizing: border-box; background: #151b22; border-left: 1px solid #27313c; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div class="kick" style="color: #5eead4">Answer</div>
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25"><span style="color: #5eead4">Idaho</span> is adding jobs fastest, about 3 times the US pace. The top five are all in the South and West.</div>
+<div style="display: grid; grid-template-columns: 20px 112px minmax(0, 1fr) 52px; gap: 10px; align-items: center">
+<b style="color: #5eead4">1</b><span>Idaho</span><span style="height: 10px; width: 100%; background: #5eead4; border-radius: 3px"></span><b style="text-align: right">+3.1%</b>
+<b style="color: #9aa7b4">2</b><span>Utah</span><span style="height: 10px; width: 84%; background: #427394; border-radius: 3px"></span><b style="text-align: right">+2.6%</b>
+<b style="color: #9aa7b4">3</b><span>Texas</span><span style="height: 10px; width: 77%; background: #427394; border-radius: 3px"></span><b style="text-align: right">+2.4%</b>
+<b style="color: #9aa7b4">4</b><span>S. Carolina</span><span style="height: 10px; width: 71%; background: #427394; border-radius: 3px"></span><b style="text-align: right">+2.2%</b>
+<b style="color: #9aa7b4">5</b><span>Florida</span><span style="height: 10px; width: 65%; background: #427394; border-radius: 3px"></span><b style="text-align: right">+2.0%</b>
+<span></span><span style="color: #9aa7b4">US average</span><span style="border-top: 2px dashed #5b6673"></span><span style="text-align: right; color: #9aa7b4">+1.0%</span>
+</div>
+<div style="font-size: 12px; color: #9aa7b4">Written by the guide from BLS data · last 12 months</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="kick">Keep going</div>
+<button type="button" class="chip" style="text-align: left; min-height: 44px; border-radius: 10px">Why the South and West?</button>
+<button type="button" class="chip" style="text-align: left; min-height: 44px; border-radius: 10px">Show my state</button>
+<button type="button" class="chip" style="text-align: left; min-height: 44px; border-radius: 10px">Which industries are hiring in Idaho?</button>
+</div>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 0; background: #e8edf2; color: #0e1216; font-weight: 600">Open Idaho</button>
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 1px solid #27313c; background: transparent; color: #e8edf2; font-weight: 600">Pin to notebook</button>
+</div>
+</aside>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+const mode = (this.state && this.state.mode) || 'explore';
+const modes = [['explore', 'Explore'], ['research', 'Research'], ['simulate', 'Simulate']].map((m) => ({
+label: m[1],
+pick: () => this.setState({ mode: m[0] }),
+bg: m[0] === mode ? '#e8edf2' : 'transparent',
+fg: m[0] === mode ? '#0e1216' : '#c5ced8'
+}));
+return { modes: modes };
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>

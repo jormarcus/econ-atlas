@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide First · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#fbfcfd}
+button,input{font:inherit}
+a{color:#3b4250;text-decoration:none}a:hover{color:#0b6b52}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 840px; box-sizing: border-box; background: #fbfcfd; color: #16181d; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; display: flex; flex-wrap: wrap">
+<aside style="flex: 1 1 220px; min-width: 0; box-sizing: border-box; background: #f0f3f5; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px">Econ Atlas</div>
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 0; background: #0b6b52; color: #ffffff; font-weight: 600">New question</button>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #3b4250">Start here</div>
+<a href="#q1">Is the economy doing well?</a>
+<a href="#q2">Why is rent so high?</a>
+<a href="#q3">What does my state make?</a>
+<a href="#q4">What does a rate cut do to me?</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #3b4250">Explore without asking</div>
+<a href="#map">Open the map</a>
+<a href="#industries">Open the industry graph</a>
+</div>
+<div style="margin-top: auto; font-size: 12px; color: #3b4250">Sample data</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; justify-content: center; padding: 32px 24px">
+<div style="width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 20px">
+<div style="align-self: flex-end; max-width: 80%; background: #16181d; color: #ffffff; border-radius: 18px 18px 4px 18px; padding: 12px 18px; font-size: 17px">Why are groceries so expensive?</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 17px">Most of what you pay at the store is not for the food itself. Follow one grocery dollar from the checkout back to the farm:</p>
+<section style="border: 1px solid #d5dbe1; border-radius: 16px; padding: 20px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px">Where one grocery dollar goes</div>
+<div style="display: flex; height: 44px; border-radius: 8px; overflow: hidden; font-size: 13px; font-weight: 600; color: #ffffff" role="img" aria-label="One dollar split into stores and restaurants 47 cents, food makers 16 cents, farms 15 cents, transport and packaging 7 cents, everything else 15 cents">
+<span style="width: 47%; background: #0b6b52; display: flex; align-items: center; padding-left: 10px; box-sizing: border-box">47c</span>
+<span style="width: 16%; background: #2f4a8a; display: flex; align-items: center; padding-left: 10px; box-sizing: border-box">16c</span>
+<span style="width: 15%; background: #8a4b12; display: flex; align-items: center; padding-left: 10px; box-sizing: border-box">15c</span>
+<span style="width: 7%; background: #5b3a7a; display: flex; align-items: center; justify-content: center">7c</span>
+<span style="width: 15%; background: #4a5260; display: flex; align-items: center; padding-left: 10px; box-sizing: border-box">15c</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #0b6b52; border-radius: 2px"></span>Stores and restaurants</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #2f4a8a; border-radius: 2px"></span>Food makers</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #8a4b12; border-radius: 2px"></span>Farms</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #5b3a7a; border-radius: 2px"></span>Trucks and packaging</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #4a5260; border-radius: 2px"></span>Everything else</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #16181d; background: #ffffff; color: #16181d; font-weight: 600">See it on the industry graph</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #16181d; background: #ffffff; color: #16181d; font-weight: 600">Pull this thread</button>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px">
+<div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0b6b52">The data</div><div>Farms keep about 15 cents of each dollar. Wages, rent and energy at stores and restaurants take the largest share.</div></div>
+<div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a4b12">The explanation</div><div>So when pay, rent or fuel go up, grocery prices follow, even in a year when crops are cheap.</div></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #d5dbe1; background: #ffffff; color: #16181d">Which foods rose the most?</button>
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #d5dbe1; background: #ffffff; color: #16181d">Is it worse in my state?</button>
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #d5dbe1; background: #ffffff; color: #16181d">Explain it like I'm 12</button>
+</div>
+<div style="margin-top: auto; display: flex; gap: 8px; border: 1px solid #16181d; border-radius: 14px; padding: 6px; background: #ffffff">
+<label for="ask" style="position: absolute; left: -9999px">Ask the guide</label>
+<input id="ask" type="text" placeholder="Ask anything about the economy" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 0; background: transparent; color: #16181d; font-size: 16px">
+<button type="button" style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #0b6b52; color: #ffffff; font-weight: 600">Ask</button>
+</div>
+</div>
+</main>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>

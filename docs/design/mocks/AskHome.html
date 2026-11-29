@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Home · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#0e1216}
+button,input{font:inherit}
+a{color:#9aa7b4;text-decoration:none}a:hover{color:#ffffff}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bd{width:32px;height:32px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.card{background:#151b22;border:1px solid #27313c;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.kick{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#9aa7b4}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 1000px; box-sizing: border-box; background: #0e1216; color: #e8edf2; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 24px; border-bottom: 1px solid #27313c; background: #151b22">
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px">Econ Atlas</div>
+<nav style="display: flex; gap: 20px">
+<a href="#home" style="color: #ffffff; font-weight: 600; border-bottom: 2px solid #5eead4; padding: 6px 0">Home</a>
+<a href="CommandMap.html" style="padding: 6px 0">Map</a>
+</nav>
+<div style="margin-left: auto; font-size: 12px; color: #9aa7b4">Sample data</div>
+</header>
+<div style="width: 100%; max-width: 1200px; box-sizing: border-box; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 24px">
+<section style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<h1 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1">Ask anything about the economy</h1>
+<div style="width: 100%; max-width: 720px; display: flex; gap: 8px; background: #151b22; border: 1px solid #3a4652; border-radius: 14px; padding: 6px">
+<label for="ask" style="position: absolute; left: -9999px">Ask a question</label>
+<input id="ask" type="text" placeholder="Which states are adding jobs the fastest?" style="flex: 1; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 0; background: transparent; color: #e8edf2; font-size: 17px">
+<button type="button" style="min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: #5eead4; color: #0e1216; font-weight: 600">Ask</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<span style="font-size: 12px; color: #9aa7b4; align-self: center">Trending:</span>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #27313c; background: transparent; color: #c5ced8">why is rent so high in florida</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #27313c; background: transparent; color: #c5ced8">what do tariffs do to car prices</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #27313c; background: transparent; color: #c5ced8">ohio vs michigan economy</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #27313c; background: transparent; color: #c5ced8">is a recession coming</button>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section class="card" style="flex: 3 1 480px">
+<div class="kick">Top answer today</div>
+<div style="font-size: 15px; color: #c5ced8">Which states are adding jobs the fastest?</div>
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25"><span style="color: #5eead4">Idaho</span> is adding jobs fastest, about 3 times the US pace. The top five are all in the South and West.</div>
+<div style="display: grid; grid-template-columns: 28px 120px minmax(0, 1fr) 56px; gap: 10px 12px; align-items: center">
+<b style="color: #5eead4">1</b><span>Idaho</span><span style="height: 12px; width: 100%; background: #5eead4; border-radius: 3px"></span><b style="text-align: right">+3.1%</b>
+<b style="color: #9aa7b4">2</b><span>Utah</span><span style="height: 12px; width: 84%; background: #427394; border-radius: 3px"></span><b style="text-align: right">+2.6%</b>
+<b style="color: #9aa7b4">3</b><span>Texas</span><span style="height: 12px; width: 77%; background: #427394; border-radius: 3px"></span><b style="text-align: right">+2.4%</b>
+<b style="color: #9aa7b4">4</b><span>South Carolina</span><span style="height: 12px; width: 71%; background: #427394; border-radius: 3px"></span><b style="text-align: right">+2.2%</b>
+<b style="color: #9aa7b4">5</b><span>Florida</span><span style="height: 12px; width: 65%; background: #427394; border-radius: 3px"></span><b style="text-align: right">+2.0%</b>
+<span></span><span style="color: #9aa7b4">US average</span><span style="height: 0; width: 100%; border-top: 2px dashed #5b6673"></span><span style="text-align: right; color: #9aa7b4">+1.0%</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px">
+<a href="CommandMap.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 16px; border-radius: 10px; background: #e8edf2; color: #0e1216; font-weight: 600">See it on the map</a>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #27313c; background: transparent; color: #e8edf2; font-weight: 600">Why the South and West?</button>
+<span style="margin-left: auto; font-size: 12px; color: #9aa7b4">Written by the guide from BLS data · last 12 months</span>
+</div>
+</section>
+<section style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="kick" style="padding: 0 4px">Today's moves</div>
+<div class="card" style="padding: 14px 16px; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px"><span class="bd" style="background: #2a2440; color: #c4b5fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"></path></svg></span><b style="font-size: 15px">Florida home prices</b><span style="margin-left: auto; font-size: 11px; font-weight: 600; color: #ffb454">RECORD</span></div>
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 20px; font-weight: 700">+6.4% <span style="font-size: 14px; color: #9aa7b4; font-weight: 500">year over year</span></div>
+<div style="color: #c5ced8">Highest level since records began.</div>
+</div>
+<div class="card" style="padding: 14px 16px; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px"><span class="bd" style="background: #12332f; color: #5eead4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"></path></svg></span><b style="font-size: 15px">US inflation</b><span style="margin-left: auto; font-size: 11px; font-weight: 600; color: #5eead4">STREAK</span></div>
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 20px; font-weight: 700">6 months <span style="font-size: 14px; color: #9aa7b4; font-weight: 500">of cooling in a row</span></div>
+<div style="color: #c5ced8">Longest run of slowing prices in three years.</div>
+</div>
+<div class="card" style="padding: 14px 16px; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px"><span class="bd" style="background: #3a2a12; color: #ffb454"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V5h4v16z"></path></svg></span><b style="font-size: 15px">Michigan factory jobs</b><span style="margin-left: auto; font-size: 11px; font-weight: 600; color: #ffb454">TURN</span></div>
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 20px; font-weight: 700">+4,200 <span style="font-size: 14px; color: #9aa7b4; font-weight: 500">after a year of losses</span></div>
+<div style="color: #c5ced8">First three-month rise since 2024.</div>
+</div>
+</section>
+</div>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px">
+<div class="card">
+<div class="kick">Fastest-growing economies</div>
+<div style="display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px 10px; align-items: center">
+<b style="color: #5eead4">1</b><span>Idaho</span><b>4.2%</b>
+<b style="color: #9aa7b4">2</b><span>Texas</span><b>3.8%</b>
+<b style="color: #9aa7b4">3</b><span>Utah</span><b>3.6%</b>
+</div>
+</div>
+<div class="card">
+<div class="kick">Most factory-powered</div>
+<div style="display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px 10px; align-items: center">
+<b style="color: #ffb454">1</b><span>Indiana</span><b>27% of output</b>
+<b style="color: #9aa7b4">2</b><span>Michigan</span><b>19%</b>
+<b style="color: #9aa7b4">3</b><span>Ohio</span><b>17%</b>
+</div>
+</div>
+<div class="card">
+<div class="kick">Rent eats the most pay</div>
+<div style="display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px 10px; align-items: center">
+<b style="color: #c4b5fd">1</b><span>Florida</span><b>36% of income</b>
+<b style="color: #9aa7b4">2</b><span>California</span><b>34%</b>
+<b style="color: #9aa7b4">3</b><span>New York</span><b>33%</b>
+</div>
+</div>
+<a href="CommandMap.html" class="card" style="padding: 0; overflow: hidden; color: #e8edf2; gap: 0">
+<div style="position: relative; aspect-ratio: 975 / 520; background: #0e1216; overflow: hidden"><img src="us-map.svg" alt="" style="width: 100%; display: block"></div>
+<div style="padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 600">Explore the map<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+</section>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>

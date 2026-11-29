@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro Lines · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#f4f6f8}
+button,input{font:inherit}
+a{color:#4a5262;text-decoration:none}a:hover{color:#12151c}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 840px; box-sizing: border-box; background: #f4f6f8; color: #12151c; font-family: Barlow, system-ui, sans-serif; font-size: 16px; line-height: 1.4; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 16px 32px; background: #12151c; color: #ffffff">
+<div style="font-weight: 700; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase">Econ Atlas</div>
+<nav style="display: flex; gap: 20px">
+<a href="#network" style="color: #ffffff; font-weight: 600">Network map</a>
+<a href="#states" style="color: #c5cbd6">States</a>
+<a href="#tours" style="color: #c5cbd6">Tours</a>
+</nav>
+<div style="margin-left: auto; font-size: 13px; color: #c5cbd6">Sample data</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px 32px; flex: 1">
+<aside style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.1">Every product rides a line to reach you.</h1>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; margin-top: 6px; width: 28px; height: 10px; border-radius: 5px; background: #2e9e6b"></span><div><b>Food line</b><br><span style="color: #4a5262">From farms to your plate</span></div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; margin-top: 6px; width: 28px; height: 10px; border-radius: 5px; background: #f08a24"></span><div><b>Car line</b><br><span style="color: #4a5262">From mines to the dealer lot</span></div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; margin-top: 6px; width: 28px; height: 10px; border-radius: 5px; background: #1f5fbf"></span><div><b>Energy line</b><br><span style="color: #4a5262">From wells to your tank</span></div></div>
+</div>
+<button type="button" style="min-height: 44px; border-radius: 8px; border: 2px solid #12151c; background: #ffffff; color: #12151c; font-weight: 600">Show all 15 lines</button>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<svg viewBox="0 0 820 380" role="img" aria-label="Three supply chains drawn as transit lines that meet at a trucking interchange. Car factories are running 10 percent slower, which delays car parts and steel." style="width: 100%; max-width: 860px; height: auto; background: #ffffff; border-radius: 12px; font-family: Barlow, system-ui, sans-serif">
+<g fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 90H276L380 194H460L564 90H760" stroke="#2e9e6b"></path>
+<path d="M60 210H700" stroke="#f08a24"></path>
+<path d="M60 330H276L380 226H460L564 330H760" stroke="#1f5fbf"></path>
+</g>
+<rect x="408" y="180" width="24" height="60" rx="12" fill="#ffffff" stroke="#12151c" stroke-width="3"></rect>
+<g fill="#ffffff" stroke="#12151c" stroke-width="3">
+<circle cx="60" cy="90" r="8"></circle><circle cx="180" cy="90" r="8"></circle><circle cx="640" cy="90" r="8"></circle><circle cx="760" cy="90" r="8"></circle>
+<circle cx="60" cy="210" r="8"></circle><circle cx="700" cy="210" r="8"></circle>
+<circle cx="60" cy="330" r="8"></circle><circle cx="180" cy="330" r="8"></circle><circle cx="640" cy="330" r="8"></circle><circle cx="760" cy="330" r="8"></circle>
+</g>
+<g fill="#ffffff" stroke="#b4460a" stroke-width="4"><circle cx="180" cy="210" r="9"></circle><circle cx="300" cy="210" r="9"></circle></g>
+<circle cx="560" cy="210" r="12" fill="#12151c"></circle>
+<rect x="500" y="228" width="124" height="24" rx="12" fill="#12151c"></rect>
+<g font-size="14" font-weight="600" fill="#12151c" text-anchor="middle">
+<text x="72" y="68">Farms</text><text x="180" y="68">Food makers</text><text x="640" y="68">Grocery stores</text><text x="748" y="68">Restaurants</text>
+<text x="72" y="188">Mines</text><text x="180" y="188">Steel</text><text x="300" y="188">Car parts</text><text x="420" y="170">Trucking</text><text x="560" y="188">Car factories</text><text x="700" y="188">Car dealers</text>
+<text x="72" y="360">Oil wells</text><text x="180" y="360">Refineries</text><text x="640" y="360">Gas stations</text><text x="740" y="360">Home power</text>
+</g>
+<text x="562" y="245" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Running 10% slow</text>
+<g font-size="14" font-weight="700" fill="#b4460a" text-anchor="middle"><text x="180" y="242">-4%</text><text x="300" y="242">-6%</text></g>
+</svg>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<section style="background: #ffffff; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b4460a">Service change</div>
+<label for="slow" style="font-weight: 600; font-size: 18px">Car factories run 10% slower</label>
+<input id="slow" type="range" min="-30" max="30" value="-10" style="width: 100%; accent-color: #f08a24">
+</section>
+<section style="background: #ffffff; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4a5262">Knock-on delays</div>
+<div style="display: flex; justify-content: space-between"><span>Car parts</span><b>-6%</b></div>
+<div style="display: flex; justify-content: space-between"><span>Steel</span><b>-4%</b></div>
+<div style="display: flex; justify-content: space-between"><span>Trucking</span><b>-2%</b></div>
+</section>
+<section style="background: #12151c; color: #ffffff; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c5cbd6">Guide</div>
+<div>Steel and car parts sit upstream on the same line, so they slow down too. The food line keeps running on time.</div>
+<div style="display: flex; gap: 8px; margin-top: auto">
+<label for="ask" style="position: absolute; left: -9999px">Ask the guide</label>
+<input id="ask" type="text" placeholder="Ask about a station" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; border: 0; background: #ffffff; color: #12151c">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; background: #f08a24; color: #12151c; font-weight: 700">Ask</button>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>

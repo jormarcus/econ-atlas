@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toy Town · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap">
+<style>
+body{margin:0;background:#e9f3ff}
+button,input{font:inherit}
+a{color:#1f2a44}a:hover{color:#3f79c4}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 700px; box-sizing: border-box; background: #e9f3ff; color: #1f2a44; font-family: Nunito, system-ui, sans-serif; font-size: 16px; line-height: 1.4; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 32px">
+<div style="font-weight: 900; font-size: 22px">Econ Atlas</div>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 3px solid #1f2a44; background: #ffffff; color: #1f2a44; font-weight: 700">Ohio, change state</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 3px solid #1f2a44; background: #ffe38a; color: #1f2a44; font-weight: 700; margin-left: auto">Surprise me</button>
+<div style="font-size: 13px; font-weight: 700; color: #44506b">Sample data</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 0 32px 32px; flex: 1">
+<main style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 40px; font-weight: 900; line-height: 1.1">Welcome to Ohio</h1>
+<p style="margin: 0; font-size: 18px; font-weight: 500; color: #44506b">The taller the building, the bigger the industry. Tap one to ask about it.</p>
+<svg viewBox="0 -28 640 390" role="img" aria-label="Ohio drawn as a toy town on a green tile. Six buildings stand for its industries, and the factory is the tallest. A dashed outline shows the factory was 10 percent taller before." style="width: 100%; max-width: 760px; height: auto; align-self: center; font-family: Nunito, system-ui, sans-serif">
+<polygon points="152,205 390,324 390,342 152,223" fill="#7ab866"></polygon><polygon points="558,240 390,324 390,342 558,258" fill="#63a350"></polygon><polygon points="320,121 558,240 390,324 152,205" fill="#b9e3a6"></polygon>
+<polygon points="274,40 320,63 320,193 274,170" fill="#f08a24"></polygon><polygon points="366,40 320,63 320,193 366,170" fill="#c96a10"></polygon><polygon points="320,17 366,40 320,63 274,40" fill="#ffb347"></polygon>
+<polygon points="320,4 366,27 320,50 274,27" fill="none" stroke="#1f2a44" stroke-width="2" stroke-dasharray="6 5"></polygon>
+<polygon points="344,115 390,138 390,228 344,205" fill="#9f86e0"></polygon><polygon points="436,115 390,138 390,228 436,205" fill="#7c62c4"></polygon><polygon points="390,92 436,115 390,138 344,115" fill="#c9b6f5"></polygon>
+<polygon points="204,130 250,153 250,228 204,205" fill="#f07a84"></polygon><polygon points="296,130 250,153 250,228 296,205" fill="#cc5560"></polygon><polygon points="250,107 296,130 250,153 204,130" fill="#ffb3b8"></polygon>
+<polygon points="414,180 460,203 460,263 414,240" fill="#55bfb0"></polygon><polygon points="506,180 460,203 460,263 506,240" fill="#2f9486"></polygon><polygon points="460,157 506,180 460,203 414,180" fill="#9fe0d6"></polygon>
+<polygon points="274,195 320,218 320,263 274,240" fill="#f2c53d"></polygon><polygon points="366,195 320,218 320,263 366,240" fill="#c99a14"></polygon><polygon points="320,172 366,195 320,218 274,195" fill="#ffe38a"></polygon>
+<polygon points="344,245 390,268 390,298 344,275" fill="#6aa3e8"></polygon><polygon points="436,245 390,268 390,298 436,275" fill="#3f79c4"></polygon><polygon points="390,222 436,245 390,268 344,245" fill="#a9cdf7"></polygon>
+<g font-size="15" font-weight="700" fill="#1f2a44">
+<text x="320" y="-10" text-anchor="middle">Factories</text>
+<text x="444" y="110">Homes and offices</text>
+<text x="196" y="126" text-anchor="end">Hospitals</text>
+<text x="514" y="176">Banks</text>
+<text x="320" y="286" text-anchor="middle">Shops</text>
+<text x="446" y="266">Trucks</text>
+</g>
+</svg>
+</main>
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #ffffff; border: 3px solid #1f2a44; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 900; font-size: 20px">Try it: shrink the factory</div>
+<label for="shrink" style="font-weight: 500">You made factories <b>10% smaller</b>. See the dashed outline?</label>
+<input id="shrink" type="range" min="-30" max="30" value="-10" style="width: 100%; accent-color: #f08a24">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-weight: 700; font-size: 14px">
+<span style="background: #a9cdf7; border-radius: 999px; padding: 4px 12px">Trucks shrink a little</span>
+<span style="background: #ffe38a; border-radius: 999px; padding: 4px 12px">Shops barely change</span>
+</div>
+</section>
+<section style="background: #1f2a44; color: #ffffff; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 900; font-size: 20px">Guide</div>
+<div style="font-weight: 500">Factories need trucks to carry what they build. Fewer cars made means fewer truck trips, so the truck depot shrinks too.</div>
+<div style="display: flex; gap: 8px">
+<label for="ask" style="position: absolute; left: -9999px">Ask the guide</label>
+<input id="ask" type="text" placeholder="Ask anything" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 999px; border: 0; background: #ffffff; color: #1f2a44">
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #ffb347; color: #1f2a44; font-weight: 900">Ask</button>
+</div>
+</section>
+<section style="background: #ffffff; border: 3px solid #1f2a44; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 900; font-size: 20px">Today's puzzle</div>
+<div style="font-weight: 500">Which state has this skyline?</div>
+<div style="display: flex; align-items: flex-end; gap: 6px; height: 56px" aria-hidden="true">
+<span style="width: 22px; height: 100%; background: #55bfb0; border-radius: 4px 4px 0 0"></span><span style="width: 22px; height: 70%; background: #9f86e0; border-radius: 4px 4px 0 0"></span><span style="width: 22px; height: 45%; background: #f07a84; border-radius: 4px 4px 0 0"></span><span style="width: 22px; height: 30%; background: #f2c53d; border-radius: 4px 4px 0 0"></span><span style="width: 22px; height: 18%; background: #f08a24; border-radius: 4px 4px 0 0"></span>
+</div>
+<button type="button" style="min-height: 44px; border-radius: 999px; border: 3px solid #1f2a44; background: #b9e3a6; color: #1f2a44; font-weight: 900">Take a guess</button>
+</section>
+</aside>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>

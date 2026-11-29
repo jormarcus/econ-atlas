@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Cards · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap">
+<style>
+body{margin:0;background:#f2efff}
+button,input{font:inherit}
+a{color:#3a3560;text-decoration:none}a:hover{color:#5b3df5}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #f2efff; color: #17152b; font-family: Outfit, system-ui, sans-serif; font-size: 16px; line-height: 1.35; padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 16px">
+<header style="display: flex; align-items: center; justify-content: space-between; min-height: 44px">
+<div style="font-size: 30px; font-weight: 800">Today</div>
+<div style="font-size: 13px; font-weight: 500; color: #3a3560">Econ Atlas, sample data</div>
+</header>
+<section style="background: #5b3df5; color: #ffffff; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #dcd5ff">Daily puzzle</div>
+<div style="font-size: 26px; font-weight: 800; line-height: 1.15">Which state has this economy?</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; height: 90px" role="img" aria-label="Bar chart of a mystery state's industries: hotels and fun is the tallest, then real estate, shops, building, and mining">
+<div style="height: 100%; background: #ffd23f; border-radius: 8px 8px 0 0"></div>
+<div style="height: 52%; background: #ffffff; border-radius: 8px 8px 0 0"></div>
+<div style="height: 40%; background: #ffffff; border-radius: 8px 8px 0 0"></div>
+<div style="height: 30%; background: #ffffff; border-radius: 8px 8px 0 0"></div>
+<div style="height: 16%; background: #ffffff; border-radius: 8px 8px 0 0"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; font-size: 12px; font-weight: 500; text-align: center; margin-top: -8px">
+<span>Hotels and fun</span><span>Real estate</span><span>Shops</span><span>Building</span><span>Mining</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="min-height: 48px; border-radius: 14px; border: 0; background: #ffffff; color: #17152b; font-weight: 700">Ohio</button>
+<button type="button" style="min-height: 48px; border-radius: 14px; border: 0; background: #ffffff; color: #17152b; font-weight: 700">Nevada</button>
+<button type="button" style="min-height: 48px; border-radius: 14px; border: 0; background: #ffffff; color: #17152b; font-weight: 700">Iowa</button>
+</div>
+</section>
+<section style="background: #ffffff; border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5b3df5">New this week</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="font-size: 20px; font-weight: 700; line-height: 1.2; flex: 1">Inflation has cooled six months in a row.</div>
+<svg viewBox="0 0 72 40" aria-hidden="true" style="width: 72px; height: 40px; flex: none"><polyline points="2,6 16,10 30,16 44,22 58,28 70,34" fill="none" stroke="#5b3df5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1; min-height: 44px; border-radius: 14px; border: 0; background: #17152b; color: #ffffff; font-weight: 700">Explain this</button>
+<button type="button" style="flex: 1; min-height: 44px; border-radius: 14px; border: 2px solid #17152b; background: #ffffff; color: #17152b; font-weight: 700">Share card</button>
+</div>
+</section>
+<nav style="margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; background: #17152b; border-radius: 20px; padding: 8px">
+<a href="#today" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #ffd23f; color: #17152b; font-weight: 700">Today</a>
+<a href="#map" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 14px; color: #ffffff; font-weight: 700">Map</a>
+<a href="#ask" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 14px; color: #ffffff; font-weight: 700">Ask</a>
+</nav>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>

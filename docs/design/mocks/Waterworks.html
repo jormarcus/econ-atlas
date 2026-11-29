@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterworks · Econ Atlas mock</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+<style>
+body{margin:0;background:#eef7f8}
+button,input{font:inherit}
+a{color:#3f6470;text-decoration:none}a:hover{color:#12323c}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 840px; box-sizing: border-box; background: #eef7f8; color: #12323c; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 16px 32px">
+<div style="font-family: Sora, system-ui, sans-serif; font-weight: 700; font-size: 18px">Econ Atlas</div>
+<nav style="display: flex; gap: 20px">
+<a href="#machine" style="color: #12323c; font-weight: 600; border-bottom: 3px solid #2aa3b8; padding: 4px 0">The machine</a>
+<a href="#states" style="padding: 4px 0">States</a>
+<a href="#tours" style="padding: 4px 0">Tours</a>
+</nav>
+<div style="margin-left: auto; font-size: 12px; color: #3f6470; border: 1px solid #a9cfd6; border-radius: 999px; padding: 4px 10px">Sample data</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; flex: 1; gap: 24px; padding: 8px 32px 32px">
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.15">Money flows like water. Turn a valve and watch.</h1>
+<svg viewBox="0 0 800 480" role="img" aria-label="Six industries drawn as water tanks joined by pipes. Turning down the car factory valve lowers the steel and car parts tanks." style="width: 100%; max-width: 800px; height: auto; font-family: Inter, system-ui, sans-serif">
+<g fill="none" stroke-linecap="butt">
+<path d="M200 160H320M480 160H600M760 160H800M200 400H320M480 400H600M760 400H800" stroke="#12323c" stroke-width="22"></path>
+<path d="M200 160H320M480 160H600M760 160H800M200 400H320M480 400H600M760 400H800" stroke="#2aa3b8" stroke-width="16"></path>
+<path d="M254 154l8 6l-8 6M534 154l8 6l-8 6M254 394l8 6l-8 6M534 394l8 6l-8 6" stroke="#ffffff" stroke-width="2.5"></path>
+</g>
+<g fill="#ffffff" stroke="#12323c" stroke-width="3">
+<rect x="40" y="50" width="160" height="150" rx="12"></rect><rect x="320" y="50" width="160" height="150" rx="12"></rect><rect x="600" y="50" width="160" height="150" rx="12"></rect>
+<rect x="40" y="290" width="160" height="150" rx="12"></rect><rect x="320" y="290" width="160" height="150" rx="12"></rect><rect x="600" y="290" width="160" height="150" rx="12"></rect>
+</g>
+<g fill="#2aa3b8">
+<rect x="43" y="111" width="154" height="86" rx="9"></rect><rect x="323" y="118" width="154" height="79" rx="9"></rect><rect x="603" y="96" width="154" height="101" rx="9"></rect>
+<rect x="43" y="365" width="154" height="72" rx="9"></rect><rect x="323" y="372" width="154" height="65" rx="9"></rect><rect x="603" y="351" width="154" height="86" rx="9"></rect>
+</g>
+<g stroke="#e4572e" stroke-width="2.5" stroke-dasharray="7 5">
+<path d="M43 359H197M323 364H477M603 336H757"></path>
+</g>
+<circle cx="780" cy="400" r="13" fill="#e4572e" stroke="#12323c" stroke-width="3"></circle>
+<path d="M780 392V408" stroke="#ffffff" stroke-width="4" stroke-linecap="round"></path>
+<g font-size="15" font-weight="600" fill="#12323c">
+<text x="40" y="40">Farms</text><text x="320" y="40">Food makers</text><text x="600" y="40">Stores and restaurants</text>
+<text x="40" y="280">Steel and metals</text><text x="320" y="280">Car parts</text><text x="600" y="280">Car factories</text>
+</g>
+<g font-size="15" font-weight="700" fill="#b23a16" text-anchor="end">
+<text x="200" y="280">-4%</text><text x="480" y="280">-6%</text><text x="760" y="280">-10%</text>
+<text x="796" y="466">Valve turned down 10%</text>
+</g>
+<g font-size="12" fill="#3f6470" text-anchor="end"><text x="796" y="188">to shoppers</text></g>
+</svg>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: #3f6470">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 12px; background: #2aa3b8; border-radius: 3px"></span>Water level is how much each industry makes</div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; border-top: 3px dashed #e4572e"></span>Level before you turned the valve</div>
+</div>
+</main>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #ffffff; border: 2px solid #12323c; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Sora, system-ui, sans-serif; font-weight: 700; font-size: 18px">Your valve</div>
+<label for="valve" style="font-size: 14px">Car factories make <b>10% less</b></label>
+<input id="valve" type="range" min="-30" max="30" value="-10" style="width: 100%; accent-color: #e4572e">
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 2px solid #12323c; background: #ffffff; color: #12323c; font-weight: 600">Pick a different valve</button>
+</section>
+<section style="background: #ffffff; border: 2px solid #12323c; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="font-family: Sora, system-ui, sans-serif; font-weight: 700; font-size: 18px">Guide</div>
+<div style="display: flex; border: 1px solid #a9cfd6; border-radius: 999px; overflow: hidden; font-size: 12px">
+<button type="button" style="min-height: 32px; padding: 0 10px; border: 0; background: #12323c; color: #ffffff">Age 12</button>
+<button type="button" style="min-height: 32px; padding: 0 10px; border: 0; background: #ffffff; color: #12323c">News</button>
+<button type="button" style="min-height: 32px; padding: 0 10px; border: 0; background: #ffffff; color: #12323c">Econ major</button>
+</div>
+</div>
+<p style="margin: 0">Car factories buy lots of car parts, and parts makers buy lots of steel. When the factory needs less, the tanks upstream drain a little too.</p>
+<p style="margin: 0; color: #3f6470; font-size: 13px">Farms and food makers barely move, because cars and groceries run on different pipes.</p>
+<div style="margin-top: auto; display: flex; gap: 8px">
+<label for="ask" style="position: absolute; left: -9999px">Ask the guide</label>
+<input id="ask" type="text" placeholder="Ask why a tank moved" style="flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 2px solid #12323c; background: #ffffff; color: #12323c">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #12323c; color: #ffffff; font-weight: 600">Ask</button>
+</div>
+</section>
+</aside>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-src">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+
+<script>
+(function(){
+class DCLogic{constructor(){this.props={};this.state={};}setState(s){this.state=Object.assign({},this.state,s);render();}forceUpdate(){render();}}
+var Comp=new Function('DCLogic',document.getElementById('dc-src').textContent+'\nreturn Component;')(DCLogic);
+var inst=new Comp();var tpl=document.getElementById('dc-tpl').content;var root=document.getElementById('dc-root');
+function get(s,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},s);}
+function interp(str,s){return str.replace(/\{\{([^}]+)\}\}/g,function(_,p){var v=get(s,p);return v==null?'':v;});}
+function build(node,s,out){node.childNodes.forEach(function(ch){
+ if(ch.nodeType===3){out.appendChild(document.createTextNode(interp(ch.nodeValue,s)));return;}
+ if(ch.nodeType!==1)return;var t=ch.localName.toLowerCase();
+ if(t==='sc-for'){var list=get(s,ch.getAttribute('list').replace(/[{}]/g,''))||[];var as=ch.getAttribute('as');list.forEach(function(it,i){var n=Object.assign({},s);n[as]=it;n.$index=i;build(ch,n,out);});return;}
+ if(t==='sc-if'){if(get(s,ch.getAttribute('value').replace(/[{}]/g,'')))build(ch,s,out);return;}
+ var el=document.importNode(ch,false);
+ Array.prototype.slice.call(ch.attributes).forEach(function(a){if(a.value.indexOf('{{')<0)return;var m=a.value.match(/^\{\{([^}]+)\}\}$/);
+  if(/^on/i.test(a.name)&&m){el.removeAttribute(a.name);var fn=get(s,m[1]);if(typeof fn==='function')el.addEventListener(a.name.slice(2).toLowerCase(),fn);}
+  else el.setAttribute(a.name,interp(a.value,s));});
+ build(ch,s,el);out.appendChild(el);});}
+function render(){var v=inst.renderVals();root.textContent='';build(tpl,v,root);}
+render();})();
+</script>
+</body>
+</html>
