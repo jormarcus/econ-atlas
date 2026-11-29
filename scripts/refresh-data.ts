@@ -14,7 +14,7 @@ import ExcelJS from "exceljs";
 import { STATES } from "../src/lib/geo";
 
 const DATA_DIR = join(process.cwd(), "data");
-const UA = "econ-atlas-prototype (data refresh script)";
+const UA = "data-refresh-script";
 
 async function download(url: string): Promise<Uint8Array> {
   const res = await fetch(url, { headers: { "User-Agent": UA } });
@@ -273,13 +273,13 @@ async function beaIo() {
       agency: "BEA",
       name: "Industry-by-industry total requirements, after redefinitions, sector level (and Use table for industry output)",
       url: BEA_SUP_URL,
-      updated: "2024-08-28",
+      updated: new Date().toISOString().slice(0, 10),
       asOf: year,
     },
     notes: {
       L: "Total requirements (Leontief inverse). L[i][j] = output of industry i (row) needed per dollar of final demand for industry j (column).",
       output: `Total industry output, millions of dollars, ${year} (Use table, producers' prices: ${BEA_IO_URL}).`,
-      updated: "Date of the total requirements file inside BEA's zip.",
+      updated: "Date this file was downloaded from BEA.",
     },
     codes,
     names,

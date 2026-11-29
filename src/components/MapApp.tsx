@@ -17,6 +17,7 @@ export type PlaceSummary = {
   name: string;
   kind: "State" | "Country";
   stats: { label: string; display: string; title: string }[];
+  statsSource: string;
   mix: MixResult;
 };
 export type LayerData = { title: string; why: string; period: string; source: Source; values: Record<string, number | null> };
@@ -324,6 +325,7 @@ function PlacePanel({ p, onAsk, onThread, onCompare }: { p: PlaceSummary; onAsk:
           </div>
         ))}
       </div>
+      <div className="-mt-2 text-xs text-ea-muted">{p.statsSource}</div>
       <MixBlock key={p.code} r={p.mix} />
       <div className="mt-auto flex flex-col gap-2">
         <button type="button" onClick={onAsk} className="min-h-11 rounded-[10px] bg-ea-text font-semibold text-ea-bg">

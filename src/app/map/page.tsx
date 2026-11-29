@@ -30,6 +30,7 @@ export default async function MapPage({ searchParams }: { searchParams: Promise<
         { label: "Jobless", display: u == null ? "n/a" : METRICS.unemployment.format(u), title: `Unemployment rate, ${METRICS.unemployment.period} (BLS)` },
         { label: "Job growth", display: j == null ? "n/a" : METRICS.jobs_growth.format(j), title: `Nonfarm jobs, ${METRICS.jobs_growth.period} (BLS)` },
       ],
+      statsSource: `Growth: BEA · ${METRICS.gdp_growth.period}. Jobless and job growth: BLS · ${METRICS.unemployment.period}.`,
       mix: industry_mix({ place: code, top: 4 }),
     };
   }

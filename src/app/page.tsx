@@ -121,7 +121,7 @@ function RankCard({ title, r, color, firstSuffix = "", href }: { title: string; 
           </div>
         ))}
       </div>
-      <div className="mt-auto text-xs text-ea-muted">{r.period}</div>
+      <div className="mt-auto text-xs text-ea-muted">{r.source.agency} · {r.period}</div>
     </Link>
   );
 }

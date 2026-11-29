@@ -175,7 +175,7 @@ export function industry_mix(args: { place: string; top?: number }): MixResult {
   if (!mix) throw new QueryError(`unknown place ${args.place}`);
   const all = Object.entries(mix)
     .map(([line, share]) => ({ ...lineByCode.get(line)!, share, display: `${share.toFixed(0)}%` }))
-    .filter((r) => r.name && r.line !== "83") // government is shown separately; it is not something a place "makes"
+    .filter((r) => r.name)
     .sort((a, b) => b.share - a.share);
   const top = Math.min(Math.max(args.top ?? 4, 1), 8);
   const rows = all.slice(0, top);

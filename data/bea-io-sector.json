@@ -3,13 +3,13 @@
   "agency": "BEA",
   "name": "Industry-by-industry total requirements, after redefinitions, sector level (and Use table for industry output)",
   "url": "https://apps.bea.gov/industry/iTables%20Static%20Files/AllTablesSUP.zip",
-  "updated": "2024-08-28",
+  "updated": "2026-11-29",
   "asOf": "2023"
  },
  "notes": {
   "L": "Total requirements (Leontief inverse). L[i][j] = output of industry i (row) needed per dollar of final demand for industry j (column).",
   "output": "Total industry output, millions of dollars, 2023 (Use table, producers' prices: https://apps.bea.gov/industry/iTables%20Static%20Files/AllTablesIO.zip).",
-  "updated": "Date of the total requirements file inside BEA's zip."
+  "updated": "Date this file was downloaded from BEA."
  },
  "codes": [
   "11",

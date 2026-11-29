@@ -64,7 +64,7 @@ export async function POST(req: Request) {
     // Server-side fallback: if the model declines, the API retries on a fallback model in the same call.
     const response = await client.beta.messages.parse({
       model: MODEL,
-      max_tokens: 4000,
+      max_tokens: 16000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       output_config: { effort: "low", format: betaZodOutputFormat(GuidePlanSchema) },
