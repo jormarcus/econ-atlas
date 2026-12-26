@@ -8,7 +8,7 @@
 ## Product and design
 
 - Read [docs/product/vision.md](docs/product/vision.md) before product decisions and [docs/design/README.md](docs/design/README.md) before design decisions.
-- Match the chosen mocks: `docs/design/mocks/AskHome.html` (Home) and `docs/design/mocks/CommandMap.html` (Map).
+- Match the chosen 3D mocks, Raised Map and Globe: `docs/design/screenshots/3d/`.
 
 ## Data
 

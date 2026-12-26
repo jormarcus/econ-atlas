@@ -1,12 +1,13 @@
 # Plan 001: Prototype
 
-- **Status:** Active
-- **Created:** 2026-11-29 · **Updated:** 2026-11-29
+- **Status:** Superseded by [002 3D Atlas](../active/002_3d-atlas.plan.md)
+- **Created:** 2026-11-29 · **Updated:** 2026-12-26
 - **Supersedes:** none
 - **Context:** [product vision](../../product/vision.md) · [design direction and mocks](../../design/README.md)
 
 ## Changelog
 
+- 2026-12-26 · v2 · Superseded by Plan 002 after the move to a 3D design.
 - 2026-11-29 · v1 · Created from the product vision and the chosen mocks (Ask Home, Command Map).
 
 ## What we're building
