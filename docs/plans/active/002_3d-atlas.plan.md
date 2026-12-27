@@ -7,12 +7,22 @@
 
 ## Changelog
 
+- 2026-12-26 · v3 · After Jordan's call and five research tracks: a realistic world comes first and the ask box is a secondary feature. Projects become the main hook, with public megaprojects added. Added a look spike, a data storage policy, and "find my place". Politics and elections are out.
 - 2026-12-26 · v2 · After design research, the Globe and Raised Map become one scene (the Atlas mock). Added the flat or raised switch and the timeline to milestone 1, design rules for the 3D, and a test of the mock before building.
 - 2026-12-26 · v1 · Created after Jordan picked the Raised Map and Globe from six 3D mocks.
 
 ## What we're building
 
-A 3D atlas of the US economy for regular people. It shows economic data and trends across the country, and the big money projects changing it. Every number is real, sourced and dated.
+A realistic 3D world of the US economy for regular people. You fly in from space, land on your own place, and see how it is doing and what is being built there. Every number is real, sourced and dated.
+
+Priorities, in order (Jordan, Dec 26):
+
+1. **A prettier, more realistic world.** This is what gets people in.
+2. **Major projects:** what was promised, what was spent, what is built, and what is blocking it.
+3. **Economic data and trends** by place.
+4. **Asking questions** is a feature, not the front door. General AI assistants already answer questions.
+
+Not doing: politics, elections or what officials are doing.
 
 What Jordan asked for:
 
@@ -69,26 +79,68 @@ Each rule comes from something I looked at, not from taste alone.
 | The globe is a plain lit model, not a dotted one. | Dotted globes copy a 2020 look (Stripe, GitHub) |
 | Alaska and Hawaii sit at their real places. | It is a globe. See question 4. |
 
+## The look: more realism
+
+The Atlas mock is clean, but it is blocks on a dark model globe. The next step is a real-looking Earth. What the research found:
+
+- **How good-looking AI-built 3D scenes get made:** a reference image or video comes first, and the model compares its own screenshots against it over hours of iteration. Lighting effects (color grade, glow, fog, warm light) do more than fancier shapes.
+- **Step 1, in this plan:** a photoreal globe in the existing three.js scene. NASA Blue Marble imagery by day, city lights at night, a cloud layer, shiny oceans, relief, an atmosphere rim and stars. The states rise out of it as the camera comes down. Cost: $0. Phone risk: low.
+- **Step 2, in this plan if step 1 runs well:** real US terrain relief from free USGS-based elevation tiles, and a better sky. Phone risk: medium.
+- **Not in this plan:** street-level zoom with Google's Photorealistic 3D Tiles. It is paid past 1,000 sessions a month, may not be stored or cached, and is heavy on phones.
+
+The data rules in "Design rules for the 3D" still apply on top of the realistic globe. The flat view stays one tap away.
+
 ## Projects layer
 
-**Working definition (please correct):** a project is big money tied to a place. That means federal awards, such as infrastructure and chip grants, and large private builds, such as factories and data centers.
+**Definition (updated after Jordan's call):** a project is big money tied to a place. Three kinds:
 
-| Kind | Source | Notes |
-| --- | --- | --- |
-| Federal awards | [USAspending API](https://api.usaspending.gov/docs/endpoints) | No key or account needed. Refreshed by script into `/data`. |
-| Private builds | A hand-checked file, `data/projects.json` | About 25 to start. Each needs a primary source (company filing, company or state announcement) and a date checked. |
+| Kind | Examples | Source | Notes |
+| --- | --- | --- | --- |
+| Public megaprojects | High-speed rail, transit lines, bridges, highways | Agency and inspector-general reports, [FTA project profiles](https://www.transit.dot.gov/CIG), [FHWA major projects](https://www.fhwa.dot.gov/majorprojects/), the [Permitting Dashboard](https://www.permits.performance.gov/projects) | Mostly PDFs, so each card is checked by hand. |
+| Federal awards | Infrastructure and chip grants | [USAspending API](https://api.usaspending.gov/docs/endpoints) | No key needed. Refreshed by script into `/data`. Recipient fields carry Dun & Bradstreet limits, so we keep amounts and places, not bulk recipient data. |
+| Private builds | Factories, data centers | A hand-checked file, `data/projects.json` | Each needs a primary source and a date checked. Private trackers are copyrighted. |
 
-I found no free, open dataset of private builds that is clearly safe to reuse. The trackers I found are commercial, sign-up based or published by a political office. So we start small and check each entry by hand.
+Start with about 25 projects in total, checked by hand.
+
+**The project card.** Every project uses the same template:
+
+1. What was promised (cost and date, with the year of the promise)
+2. What has been spent
+3. What is built
+4. When it is now due
+5. What is blocking it, according to the project's own overseers
+6. What each side says, with a source for each
+
+A test case, California High-Speed Rail (figures to be re-checked against primary reports before shipping): about $16.2 billion spent through October 2026; more than 90 of 119 miles of guideway built; no steel rail laid yet; opening now put at 2032 to 2034. So "billions spent and not a mile built" is true for finished track and false for the concrete.
 
 Rules:
 
-- **Announced is not built.** Every private project shows a status: announced, under construction, open, paused or canceled.
+- **Announced is not built.** Every project shows a status: announced, under construction, open, paused or canceled.
 - **Awarded is not spent.** Federal figures are labeled as money committed, not money paid out.
-- **Don't add the two kinds together.** A factory can also have a federal grant, so a total would count money twice.
-- **Neutral.** Name the program and the agency. Don't credit or blame a party or politician. Use the same size cutoff for every administration.
+- **Don't add the kinds together.** A factory can also have a federal grant, so a total would count money twice.
+- **Neutral.** Name the program and the agency. Don't credit or blame a party or politician. Where a project is disputed, show each side's claim with its source and let people judge.
 - **No claimed effects.** Don't say a project caused a change in jobs. Show them side by side.
+- **Date everything.** Each figure shows when it was checked.
 
-On the map: a beacon per project, sized by dollars. Tapping one shows what it is, who pays, how much, its status and its source.
+On the map: a beacon per project, sized by dollars. Tapping one opens its card. A question about a project goes to the guide, which answers from the card's fields only.
+
+## What we may store
+
+From each source's own terms page, read on Dec 26, 2026. This is what the terms say, not legal advice.
+
+| Group | Sources | Rule |
+| --- | --- | --- |
+| Store freely, with credit | Treasury Fiscal Data, Federal Reserve Board, EIA, SEC EDGAR, IRS migration data, BTS freight data, Natural Earth, NASA imagery | Credit the source. No agency logos, no implied endorsement. |
+| Store, and show a set notice | BEA, Census, BLS, FHFA | Each requires its own "not endorsed or certified" wording. BLS also wants the retrieval date. |
+| Store with limits | USAspending (recipient fields), OpenStreetMap (share-alike), Redfin (non-commercial only), Zillow (attribution) | Check before the app goes public or earns money. |
+| Live calls only, never stored | FRED, Google 3D Tiles | Their terms prohibit storing or caching. We don't use either. |
+
+What we do:
+
+- Pull every series from the agency that makes it, never from FRED.
+- Keep one "Sources and notices" page in the app with each required notice word for word.
+- Host our own base map from Natural Earth, Census boundaries and NASA imagery.
+- Not yet verified on a primary page: Census boundary files, USDA, HUD and Mapbox terms.
 
 ## The analyst
 
@@ -115,17 +167,20 @@ No forecasts and no investment advice.
 
 Each one is its own PR with screenshots.
 
-### 0. Test the mock
+### 0. Look spike
 
-Five people try the Atlas mock on the canvas, including a kid and an adult who never studied economics. This costs nothing to build.
+A throwaway mock of the realistic globe, on the design canvas, before any app code.
 
-- **Done when:** most of them can say which state is highest within ten seconds and find the play button unprompted. If not, fix the design before milestone 1.
+- Jordan picks or approves a reference image for the target look first.
+- Photoreal Earth, night lights, clouds, atmosphere, and the fly-in from space to the US.
+- **Done when:** Jordan says the look is right, and it runs smoothly on his phone. Then five people try it, including a kid and an adult who never studied economics.
 
 ### 1. The world
 
 The Atlas scene in the real app, on the existing data.
 
-- Globe to map in one scene, the Flat or Raised switch, and the timeline.
+- The realistic globe from the look spike, globe to map in one scene, the Flat or Raised switch, and the timeline.
+- "Find my place": the app opens on the visitor's own state. Counties need new data and come later.
 - Layers: Growth, Hiring, Jobless, Comeback, Watch, Size.
 - State card, ranking, ask box and Today's moves carried over from the prototype.
 - Phone layout, reduced-motion support, and a plain 2D map with the same ranking when 3D can't run.
@@ -135,7 +190,8 @@ The Atlas scene in the real app, on the existing data.
 
 ### 2. Projects
 
-- First, a short spike on USAspending: which filters give real projects rather than routine payments, and what dollar cutoff leaves a readable map.
+- First, write five project cards by hand, starting with California High-Speed Rail, to prove the template.
+- A short spike on USAspending: which filters give real projects rather than routine payments, and what dollar cutoff leaves a readable map.
 - Then the refresh script, `data/projects.json`, beacons and project cards.
 - **Done when:** every project has a source link and a date, and Jordan has checked the private list.
 
@@ -146,7 +202,12 @@ The Atlas scene in the real app, on the existing data.
 - A "What changed" list after each data refresh.
 - **Done when:** the guide has run with a real API key and answers ten set questions with no wrong number. The live model call has never been run.
 
-### 4. Pull a thread
+### 4. One live layer
+
+- Power flowing between grid regions by source, from EIA's hourly grid monitor. It is the only hourly economic feed found. Everything else is monthly or yearly and is labeled as a replay.
+- **Done when:** the layer updates on its own and shows its time stamp.
+
+### 5. Pull a thread
 
 - The Machine opens from a state card, inside the same scene.
 - **Done when:** it opens from the map and returns to it without a page change.
@@ -162,21 +223,22 @@ The Atlas scene in the real app, on the existing data.
 
 ## Not in this plan
 
-Prices and housing layers, counties, other countries' data, stocks, accounts, share cards and deployment. The [vision](../../product/vision.md) still covers them.
+Politics, elections and officials. Street-level 3D tiles. A daily guessing game (a good idea for later). Prices and housing layers, counties, other countries' data, stocks, accounts, share cards and deployment. The [vision](../../product/vision.md) still covers them.
 
 ## Risks
 
 | Risk | What we do |
 | --- | --- |
 | 3D is pretty but harder to read than a flat map | The ranking always sits beside it. The five-person test checks whether people read it correctly. |
-| People look once and leave | Projects and "What changed" give new things to see between monthly releases |
+| People look once and leave | Projects, "What changed" and the live power layer give new things to see between monthly releases |
+| A realistic globe makes the data harder to read | Data rules stay; the flat view is one tap away; the look spike is tested with five people |
+| Project cards go wrong or read as biased | One template, primary sources, each side's claim sourced, every figure dated |
 | Slow on older phones | Test on a real phone in milestone 1. The mocks have only been checked in a test browser without a graphics card. |
 | Alaska sits on the horizon and Hawaii off-screen in the default view | Small labels point to them, and the ranking flies to them. See question 4. |
 | Project list goes stale | Show the date checked, and hide entries not checked in six months |
 
 ## Questions for Jordan
 
-1. Is the definition of a project right? The plan assumes federal awards plus large private builds.
-2. Is the combined Atlas mock the right look, with the ask bar in its header? It replaces the Ask Home page you chose in November.
-3. Is it OK to start private builds as a list of about 25, checked by hand?
-4. Is it OK that Alaska and Hawaii sit at their real places, not in boxes under the map?
+1. What should the world look like? Send or pick a reference image for the look spike.
+2. Which five projects should get the first cards, besides California High-Speed Rail?
+3. Is it OK that Alaska and Hawaii sit at their real places, not in boxes under the map?
