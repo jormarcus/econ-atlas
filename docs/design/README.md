@@ -1,6 +1,8 @@
 # Design
 
-**Current direction (Dec 2026, [Plan 002](../plans/active/002_3d-atlas.plan.md)): the Atlas mock, one 3D scene that combines the Globe, Raised Map and Time Machine mocks.** It uses real data from `/data`. The interactive mocks are on a [design canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan). The design rules at the end of this page still apply.
+**Not finalized (Dec 27, 2026).** Jordan has not picked a look. He rejected the realistic Earth mock and wants the USA only for now. [Plan 002](../plans/active/002_3d-atlas.plan.md) lists what was tried and what he said.
+
+**Last direction he liked the options in (Dec 2026): the Atlas mock, one 3D scene that combines the Globe, Raised Map and Time Machine mocks.** It uses real data from `/data`. The interactive mocks are on a [design canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan). The design rules at the end of this page still apply.
 
 | Atlas, map view | Atlas, globe view |
 | --- | --- |

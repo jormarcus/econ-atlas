@@ -1,12 +1,13 @@
 # Plan 002: 3D Atlas
 
 - **Status:** Draft (becomes Active when Jordan merges it)
-- **Created:** 2026-12-26 · **Updated:** 2026-12-26
+- **Created:** 2026-12-26 · **Updated:** 2026-12-27
 - **Supersedes:** [001 Prototype](../archive/001_prototype.plan.md)
 - **Context:** [product vision](../../product/vision.md) · [design direction](../../design/README.md) · [3D mock canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan)
 
 ## Changelog
 
+- 2026-12-27 · v6 · **The design is not finalized.** Jordan saw the realistic Earth mock and did not like it. Recorded his feedback, dropped the photoreal globe and real terrain, and listed the looks and page layouts tried so far. Nothing visual is locked until he picks.
 - 2026-12-26 · v5 · Projects now span industries and highlight achievements as well as delays.
 - 2026-12-26 · v4 · Added a Building layer: new homes permitted, by city and town.
 - 2026-12-26 · v3 · After Jordan's call and five research tracks: a realistic world comes first and the ask box is a secondary feature. Projects become the main hook, with public megaprojects added. Added a look spike, a data storage policy, and "find my place". Politics and elections are out.
@@ -15,11 +16,13 @@
 
 ## What we're building
 
-A realistic 3D world of the US economy for regular people. You fly in from space, land on your own place, and see how it is doing and what is being built there. Every number is real, sourced and dated.
+A good-looking 3D map of the US economy for regular people. You land on your own place and see how it is doing and what is being built there. Every number is real, sourced and dated.
+
+**The design is not finalized.** What is settled is the content: projects, data and trends, the storage rules and the milestones' order. The look and the page layout are still open. See "The look: not finalized".
 
 Priorities, in order (Jordan, Dec 26):
 
-1. **A prettier, more realistic world.** This is what gets people in.
+1. **A prettier world.** This is what gets people in. Jordan asked for more realism on Dec 26, then rejected the satellite-photo Earth on Dec 27, so what "prettier" means is still open.
 2. **Major projects:** what was promised, what was spent, what is built, and what is blocking it.
 3. **Economic data and trends** by place.
 4. **Asking questions** is a feature, not the front door. General AI assistants already answer questions.
@@ -52,6 +55,8 @@ What Jordan asked for:
 
 ## The experience
 
+**Not finalized.** This describes the Atlas mock, the last layout Jordan liked the options in. He has since said he wants the USA only for now, not the full Earth, so step 1 below is on hold.
+
 One world, one scene. The Atlas mock (artboard 7 on the canvas) combines three of the six mocks: Globe, Raised Map and Time Machine.
 
 1. **Globe.** The opening view. The US is lit and other countries stay dark until they have data. Zooming in is continuous; the page never changes.
@@ -78,19 +83,39 @@ Each rule comes from something I looked at, not from taste alone.
 | Lighter means more, on every layer. | [Research on dark-mode maps](https://link.springer.com/article/10.1007/s42489-024-00171-z) and Esri's guidance for dark basemaps |
 | Color follows the value, not the rank. Below zero turns rust. | So the legend is honest |
 | Height is linear in the value and never capped. The timeline uses one fixed scale for every month. | So April 2020 visibly rises past the top of the scale |
-| The globe is a plain lit model, not a dotted one. | Dotted globes copy a 2020 look (Stripe, GitHub) |
-| Alaska and Hawaii sit at their real places. | It is a globe. See question 3. |
+| If a globe returns, it is a plain lit model, not a dotted one. | Dotted globes copy a 2020 look (Stripe, GitHub) |
+| Alaska and Hawaii: real places on a globe, boxes under the map on a USA-only view. | The USA-only mocks use the boxed layout. See question 3. |
 
-## The look: more realism
+## The look: not finalized
 
-The Atlas mock is clean, but it is blocks on a dark model globe. The next step is a real-looking Earth. What the research found:
+No look has been chosen. This section records what was tried and what Jordan said, so the next attempt starts from there.
 
-- **How good-looking AI-built 3D scenes get made:** a reference image or video comes first, and the model compares its own screenshots against it over hours of iteration. Lighting effects (color grade, glow, fog, warm light) do more than fancier shapes.
-- **Step 1, in this plan:** a photoreal globe in the existing three.js scene. NASA Blue Marble imagery by day, city lights at night, a cloud layer, shiny oceans, relief, an atmosphere rim and stars. The states rise out of it as the camera comes down. Cost: $0. Phone risk: low.
-- **Step 2, in this plan if step 1 runs well:** real US terrain relief from free USGS-based elevation tiles, and a better sky. Phone risk: medium.
-- **Not in this plan:** street-level zoom with Google's Photorealistic 3D Tiles. It is paid past 1,000 sessions a month, may not be stored or cached, and is heavy on phones.
+**What Jordan has said**
 
-The data rules in "Design rules for the 3D" still apply on top of the realistic globe. The flat view stays one tap away.
+- Dec 26: wants it prettier, with more realism, three.js quality like the best work on X, "space coming into the planet", Google Maps style zooming.
+- Dec 27, three screen recordings as references: a neural-network visual for its colors, animation and lines; a star-field site for its scrolling; "Explore our planet" as "pretty cool but not exactly what I want". Earth could be a space shot, but only the United States for now.
+- Dec 27, after the Earth mock: "Don't really like the earth look. Maybe not the full earth. Just USA. USA is OK. Feel like it could be better." What felt off: the satellite photo look, blocks that look cheap, too dark and glowy.
+- Dec 27: no real terrain.
+- Dec 27, after three page-layout mocks: he does not care for the new design.
+
+**What was tried** (all on the [mock canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy), all throwaway)
+
+| Mock | What it is | Jordan's reaction |
+| --- | --- | --- |
+| 1 to 6 | Six first directions | Liked Raised Map and Globe |
+| 7 · Atlas | Globe and raised map in one scene, with a timeline | Liked the options, asked for better looking |
+| 8 · Earth | The Atlas scene on a photoreal Earth with night lights and clouds | Rejected |
+| 9 · USA, two looks | USA only. "Model": a lit physical model with bevelled states. "Light": glowing lines and arcs. | "USA is OK", could be better. No pick between the two. |
+| 10 · Story, 11 · My place, 12 · Projects | Three page layouts on the USA model: a guided story, a report on your own state, a projects board | Not wanted |
+
+**Where that leaves the look**
+
+- USA only for now. No full Earth, no satellite imagery, no real terrain.
+- Avoid: cheap-looking blocks, and scenes that are too dark and glowy.
+- Still open: what would make the USA view look better than "OK".
+- What the research found still holds: good AI-built 3D scenes start from a reference image, and lighting does more than fancier shapes. Street-level Google 3D Tiles stay out (paid, may not be stored, heavy on phones).
+
+The data rules in "Design rules for the 3D" apply to whatever look is chosen. The flat view stays one tap away.
 
 ## Projects layer
 
@@ -183,17 +208,17 @@ Each one is its own PR with screenshots.
 
 ### 0. Look spike
 
-A throwaway mock of the realistic globe, on the design canvas, before any app code.
+Throwaway mocks on the design canvas, before any app code. **Still open:** mocks 8 to 12 did not land.
 
 - Jordan picks or approves a reference image for the target look first.
-- Photoreal Earth, night lights, clouds, atmosphere, and the fly-in from space to the US.
+- USA only. Keep trying looks until one lands.
 - **Done when:** Jordan says the look is right, and it runs smoothly on his phone. Then five people try it, including a kid and an adult who never studied economics.
 
 ### 1. The world
 
 The Atlas scene in the real app, on the existing data.
 
-- The realistic globe from the look spike, globe to map in one scene, the Flat or Raised switch, and the timeline.
+- The look Jordan approves in the look spike, the Flat or Raised switch, and the timeline.
 - "Find my place": the app opens on the visitor's own state. Counties need new data and come later.
 - Layers: Growth, Hiring, Jobless, Comeback, Watch, Size.
 - State card, ranking, ask box and Today's moves carried over from the prototype.
@@ -253,7 +278,8 @@ Politics, elections and officials. Street-level 3D tiles. A daily guessing game 
 | --- | --- |
 | 3D is pretty but harder to read than a flat map | The ranking always sits beside it. The five-person test checks whether people read it correctly. |
 | People look once and leave | Projects, "What changed" and the live power layer give new things to see between monthly releases |
-| A realistic globe makes the data harder to read | Data rules stay; the flat view is one tap away; the look spike is tested with five people |
+| The look never lands | Keep mocks cheap and throwaway; ask for a reference image; do not build app code on an unapproved look |
+| A prettier scene makes the data harder to read | Data rules stay; the flat view is one tap away; the look spike is tested with five people |
 | Project cards go wrong or read as biased | One template, primary sources, each side's claim sourced, every figure dated |
 | Slow on older phones | Test on a real phone in milestone 1. The mocks have only been checked in a test browser without a graphics card. |
 | Alaska sits on the horizon and Hawaii off-screen in the default view | Small labels point to them, and the ranking flies to them. See question 3. |
@@ -261,6 +287,6 @@ Politics, elections and officials. Street-level 3D tiles. A daily guessing game 
 
 ## Questions for Jordan
 
-1. What should the world look like? Send or pick a reference image for the look spike.
+1. What should it look like? The USA model is "OK, could be better". A reference image of something you'd call great would help most.
 2. Which five projects should get the first cards, besides California High-Speed Rail? At least two should be finished ones.
-3. Is it OK that Alaska and Hawaii sit at their real places, not in boxes under the map?
+3. On a USA-only view, are Alaska and Hawaii fine in boxes under the map?
