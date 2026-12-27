@@ -8,7 +8,7 @@
 ## Product and design
 
 - Read [docs/product/vision.md](docs/product/vision.md) before product decisions and [docs/design/README.md](docs/design/README.md) before design decisions.
-- Match the chosen mocks: `docs/design/mocks/AskHome.html` (Home) and `docs/design/mocks/CommandMap.html` (Map).
+- The look is not finalized. Follow the design rules in the active plan, and do not treat any mock as the approved look until the plan says Jordan picked one.
 
 ## Data
 

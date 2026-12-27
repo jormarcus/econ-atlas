@@ -1,12 +1,28 @@
 # Design
 
-The chosen direction is **Ask Home** for the home page and **Command Map** for the map page: a dark, calm, modern strategy-game look with a real map. Build from these two mocks. The rest are earlier explorations, kept for reference.
+**Not finalized (Dec 27, 2026).** Jordan has not picked a look. He rejected the realistic Earth mock and wants the USA only for now. [Plan 002](../plans/active/002_3d-atlas.plan.md) lists what was tried and what he said.
 
-Open any `.html` file in a browser. They are self-contained (the fonts load from Google Fonts), and buttons with a Play behavior work, such as "Pull a thread" on Command Map. Screenshots are in `screenshots/`. All numbers in the mocks are sample data.
+**Last direction he liked the options in (Dec 2026): the Atlas mock, one 3D scene that combines the Globe, Raised Map and Time Machine mocks.** It uses real data from `/data`. The interactive mocks are on a [design canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan). The design rules at the end of this page still apply.
+
+| Atlas, map view | Atlas, globe view |
+| --- | --- |
+| ![Atlas map](screenshots/3d/atlas.png) | ![Atlas globe](screenshots/3d/atlas-globe.png) |
+
+The two mocks it grew from:
+
+| Raised Map | Globe |
+| --- | --- |
+| ![Raised Map](screenshots/3d/raised-map.png) | ![Globe](screenshots/3d/globe.png) |
+
+## First direction (Nov 2026, replaced)
+
+The first direction was **Ask Home** for the home page and **Command Map** for the map page: a dark, calm, modern strategy-game look with a real map. The fonts, colors and card style carry over to the 3D design.
+
+Open any `.html` file in a browser. They are self-contained (the fonts load from Google Fonts), and buttons with a Play behavior work, such as "Pull a thread" on Command Map. Screenshots are in `screenshots/`. All numbers in these 2D mocks are sample data.
 
 The live design canvas: https://claude.ai/artifact/MgwKHGZvUJeQJo2DFwSqNP
 
-## Chosen
+## Chosen in November
 
 | Mock | Page | Notes |
 | --- | --- | --- |
