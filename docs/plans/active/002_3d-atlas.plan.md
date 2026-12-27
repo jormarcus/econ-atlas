@@ -1,6 +1,6 @@
 # Plan 002: 3D Atlas
 
-- **Status:** Draft (becomes Active when Jordan merges it)
+- **Status:** Active (approved by Jordan 2026-12-27; the design is not finalized)
 - **Created:** 2026-12-26 · **Updated:** 2026-12-27
 - **Supersedes:** [001 Prototype](../archive/001_prototype.plan.md)
 - **Context:** [product vision](../../product/vision.md) · [design direction](../../design/README.md) · [3D mock canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan)
