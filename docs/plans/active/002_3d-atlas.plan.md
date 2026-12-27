@@ -7,6 +7,7 @@
 
 ## Changelog
 
+- 2026-12-26 · v5 · Projects now span industries and highlight achievements as well as delays.
 - 2026-12-26 · v4 · Added a Building layer: new homes permitted, by city and town.
 - 2026-12-26 · v3 · After Jordan's call and five research tracks: a realistic world comes first and the ask box is a secondary feature. Projects become the main hook, with public megaprojects added. Added a look spike, a data storage policy, and "find my place". Politics and elections are out.
 - 2026-12-26 · v2 · After design research, the Globe and Raised Map become one scene (the Atlas mock). Added the flat or raised switch and the timeline to milestone 1, design rules for the 3D, and a test of the mock before building.
@@ -101,7 +102,19 @@ The data rules in "Design rules for the 3D" still apply on top of the realistic 
 | Federal awards | Infrastructure and chip grants | [USAspending API](https://api.usaspending.gov/docs/endpoints) | No key needed. Refreshed by script into `/data`. Recipient fields carry Dun & Bradstreet limits, so we keep amounts and places, not bulk recipient data. |
 | Private builds | Factories, data centers | A hand-checked file, `data/projects.json` | Each needs a primary source and a date checked. Private trackers are copyrighted. |
 
-Start with about 25 projects in total, checked by hand.
+Start with about 25 projects in total, checked by hand, spread across industries:
+
+| Industry | Examples of what goes on the map |
+| --- | --- |
+| Transport | Rail and transit lines, tunnels, bridges, airports, ports |
+| Energy | Power plants, transmission lines, LNG terminals, nuclear |
+| Chips and factories | Semiconductor plants, battery and car plants |
+| Data centers | AI and cloud campuses |
+| Connections | Broadband build-outs |
+
+**Achievements get equal weight.** The map has two filters, "Finished" and "Stuck", and the first list picks from both. A finished project's card leads with what opened and when, and whether it came in on its promised cost and date. Showing wins beside delays is also fairer than showing only failures.
+
+Explainer channels such as The B1M and Practical Engineering show the format works: one project, one story. Each card can link to a good outside explainer; we don't copy their content.
 
 **The project card.** Every project uses the same template:
 
@@ -249,5 +262,5 @@ Politics, elections and officials. Street-level 3D tiles. A daily guessing game 
 ## Questions for Jordan
 
 1. What should the world look like? Send or pick a reference image for the look spike.
-2. Which five projects should get the first cards, besides California High-Speed Rail?
+2. Which five projects should get the first cards, besides California High-Speed Rail? At least two should be finished ones.
 3. Is it OK that Alaska and Hawaii sit at their real places, not in boxes under the map?
