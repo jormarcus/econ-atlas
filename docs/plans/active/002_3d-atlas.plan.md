@@ -77,7 +77,7 @@ Each rule comes from something I looked at, not from taste alone.
 | Color follows the value, not the rank. Below zero turns rust. | So the legend is honest |
 | Height is linear in the value and never capped. The timeline uses one fixed scale for every month. | So April 2020 visibly rises past the top of the scale |
 | The globe is a plain lit model, not a dotted one. | Dotted globes copy a 2020 look (Stripe, GitHub) |
-| Alaska and Hawaii sit at their real places. | It is a globe. See question 4. |
+| Alaska and Hawaii sit at their real places. | It is a globe. See question 3. |
 
 ## The look: more realism
 
@@ -234,7 +234,7 @@ Politics, elections and officials. Street-level 3D tiles. A daily guessing game 
 | A realistic globe makes the data harder to read | Data rules stay; the flat view is one tap away; the look spike is tested with five people |
 | Project cards go wrong or read as biased | One template, primary sources, each side's claim sourced, every figure dated |
 | Slow on older phones | Test on a real phone in milestone 1. The mocks have only been checked in a test browser without a graphics card. |
-| Alaska sits on the horizon and Hawaii off-screen in the default view | Small labels point to them, and the ranking flies to them. See question 4. |
+| Alaska sits on the horizon and Hawaii off-screen in the default view | Small labels point to them, and the ranking flies to them. See question 3. |
 | Project list goes stale | Show the date checked, and hide entries not checked in six months |
 
 ## Questions for Jordan
