@@ -7,6 +7,7 @@
 
 ## Changelog
 
+- 2026-12-26 · v4 · Added a Building layer: new homes permitted, by city and town.
 - 2026-12-26 · v3 · After Jordan's call and five research tracks: a realistic world comes first and the ask box is a secondary feature. Projects become the main hook, with public megaprojects added. Added a look spike, a data storage policy, and "find my place". Politics and elections are out.
 - 2026-12-26 · v2 · After design research, the Globe and Raised Map become one scene (the Atlas mock). Added the flat or raised switch and the timeline to milestone 1, design rules for the 3D, and a test of the mock before building.
 - 2026-12-26 · v1 · Created after Jordan picked the Raised Map and Globe from six 3D mocks.
@@ -202,12 +203,20 @@ The Atlas scene in the real app, on the existing data.
 - A "What changed" list after each data refresh.
 - **Done when:** the guide has run with a real API key and answers ten set questions with no wrong number. The live model call has never been run.
 
-### 4. One live layer
+### 4. Building: what's going up in each town
+
+- New homes authorized by building permits, from the Census Bureau's [Building Permits Survey](https://www.census.gov/construction/bps/about.html). It covers about 19,900 permit offices, mostly cities and towns, with monthly figures for states, metro areas, counties and places.
+- This is the first layer below state level, so it also brings county and place shapes into the app.
+- On the map: towns glow and rise where homes are being approved, with a timeline to watch booms and busts.
+- Say on screen: homes only, not offices or factories; a permit is not a finished home; small places are surveyed yearly and their monthly figures are estimated.
+- **Done when:** a visitor can find their own town and see its permits against its county and state.
+
+### 5. One live layer
 
 - Power flowing between grid regions by source, from EIA's hourly grid monitor. It is the only hourly economic feed found. Everything else is monthly or yearly and is labeled as a replay.
 - **Done when:** the layer updates on its own and shows its time stamp.
 
-### 5. Pull a thread
+### 6. Pull a thread
 
 - The Machine opens from a state card, inside the same scene.
 - **Done when:** it opens from the map and returns to it without a page change.
