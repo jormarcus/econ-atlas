@@ -1,6 +1,12 @@
 # Design
 
-**Current direction (Dec 2026, [Plan 002](../plans/active/002_3d-atlas.plan.md)): Raised Map and Globe, in 3D.** Both use real data from `/data`. The interactive mocks are on a [design canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan). The design rules at the end of this page still apply.
+**Current direction (Dec 2026, [Plan 002](../plans/active/002_3d-atlas.plan.md)): the Atlas mock, one 3D scene that combines the Globe, Raised Map and Time Machine mocks.** It uses real data from `/data`. The interactive mocks are on a [design canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan). The design rules at the end of this page still apply.
+
+| Atlas, map view | Atlas, globe view |
+| --- | --- |
+| ![Atlas map](screenshots/3d/atlas.png) | ![Atlas globe](screenshots/3d/atlas-globe.png) |
+
+The two mocks it grew from:
 
 | Raised Map | Globe |
 | --- | --- |

@@ -8,7 +8,7 @@
 ## Product and design
 
 - Read [docs/product/vision.md](docs/product/vision.md) before product decisions and [docs/design/README.md](docs/design/README.md) before design decisions.
-- Match the chosen 3D mocks, Raised Map and Globe: `docs/design/screenshots/3d/`.
+- Match the Atlas mock and the design rules in the active plan: `docs/design/screenshots/3d/atlas.png`.
 
 ## Data
 
