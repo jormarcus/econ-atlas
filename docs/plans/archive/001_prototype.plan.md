@@ -1,6 +1,6 @@
 # Plan 001: Prototype
 
-- **Status:** Superseded by [002 3D Atlas](../active/002_3d-atlas.plan.md)
+- **Status:** Superseded by [002 3D Atlas](../archive/002_3d-atlas.plan.md)
 - **Created:** 2026-11-29 · **Updated:** 2026-12-26
 - **Supersedes:** none
 - **Context:** [product vision](../../product/vision.md) · [design direction and mocks](../../design/README.md)

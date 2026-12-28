@@ -16,5 +16,7 @@ Versioned build plans for Econ Atlas. The product thinking behind them is in [..
 
 | # | Plan | Status | Updated |
 | --- | --- | --- | --- |
-| 002 | [3D Atlas](active/002_3d-atlas.plan.md) | Active, design not finalized | 2026-12-27 |
+| 004 | [State comparison](active/004_state-comparison.plan.md) | Active | 2026-12-28 |
+| 003 | [From a headline to a place](archive/003_discovery.plan.md) | Superseded | 2026-12-28 |
+| 002 | [3D Atlas](archive/002_3d-atlas.plan.md) | Superseded | 2026-12-28 |
 | 001 | [Prototype](archive/001_prototype.plan.md) | Superseded | 2026-12-26 |

@@ -1,6 +1,10 @@
 # Design
 
-**Not finalized (Dec 27, 2026).** Jordan has not picked a look. He rejected the realistic Earth mock and wants the USA only for now. [Plan 002](../plans/active/002_3d-atlas.plan.md) lists what was tried and what he said.
+**Working direction · 2026-12-27.** Jordan chose the frosted state comparison for now. See the [desktop](screenshots/compare/Compare.png), [phone](screenshots/compare/CompareMobile.png) and [product decisions](../product/decisions.md). The [search example](screenshots/compare/search.png) is a separate experiment.
+
+## Earlier explorations
+
+**Not finalized (Dec 27, 2026).** Jordan has not picked a look. He rejected the realistic Earth mock and wants the USA only for now. [Plan 002](../plans/archive/002_3d-atlas.plan.md) lists what was tried and what he said.
 
 **Last direction he liked the options in (Dec 2026): the Atlas mock, one 3D scene that combines the Globe, Raised Map and Time Machine mocks.** It uses real data from `/data`. The interactive mocks are on a [design canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan). The design rules at the end of this page still apply.
 
