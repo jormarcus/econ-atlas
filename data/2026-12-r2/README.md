@@ -48,4 +48,4 @@ The [BLS release extract](../labor/2026-12-28.json) was retrieved December 28, 2
 - `jobsPrior` and `jobsCurrent` are nonfarm payroll levels in thousands of jobs. November 2026 is preliminary everywhere.
 - `unemploymentPrior` and `unemploymentCurrent` are rates in percent. November 2026 is preliminary for states and DC. The national rate carries no preliminary marker.
 
-This candidate awaits the [publication checks](../../docs/plans/004-delivery.md), including source clearance, independent QA and reader testing.
+On December 28, the lead replayed all seven complete Census downloads and reproduced this snapshot byte for byte. Independent extraction matched all 832 updated values and margins. Census Summary File, BLS and BEA aggregate figures use agency credits and the [reuse review](../../docs/research/profile-release.md#reuse-and-integration). Econ Atlas calculates homeownership, educational attainment and labor changes. This edition stays in [review](../../docs/plans/004-delivery.md).

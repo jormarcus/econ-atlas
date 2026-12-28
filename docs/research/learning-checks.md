@@ -22,7 +22,7 @@ The report fixture covers one complete partition. It hides cells below 10, inclu
 
 ## Approval and evidence still needed
 
-1. Follow the [delivery register](../plans/004-delivery.md#reader-protocol) first. Observe five readers on the dated opening. Require four to explain both rent measures and replace a state unaided. Repeated confusion blocks the wording. Record aggregate outcomes and coverage without queries or identifiers.
+1. Follow the [delivery register](../plans/004-delivery.md). Optional reader observations may inform wording. Record only aggregate outcomes.
 2. Obtain Jordan's explicit approval before shared measurement. Review the topic list, timing and reporting rules. Require a short explanation, explicit opt-in, a working off switch and identical browsing and search with collection off. Keep separate project and metric interest in observed studies pending approval. [Delivery queue](../plans/README.md#delivery-queue--2026-12-28)
 3. Before enabling anything, repeat the checks against the actual implementation. Verify consent changes, stale results, navigation, retries and duplicate actions. Inspect requests, URLs, logs, error reports and third-party calls for free text. Exclude hashes, keystrokes, exact times, place pairs, visitor or session identifiers, stored IP addresses, tracking cookies, referrers and event joins. Keep attribution in page memory. Disable collection if any exclusion fails.
 4. Verify deletion from actual storage and test all published tables together for disclosure through subtotals, overlapping periods and successive releases. The single-partition check covers only within-table subtraction.

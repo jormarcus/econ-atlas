@@ -98,6 +98,7 @@ export function profileFor(code: string, places: Record<string, Place> = snapsho
     largestCovered: selected?.kind === "largestCovered",
     stateJobs,
     usJobs,
+    missingIndustries: missingLocal.map((id) => industries[id] ?? id),
     missingLocal: missingLocal.length,
     missingUS: missingUS.length,
     poverty,

@@ -51,11 +51,3 @@
   column-gap: 1.25rem;
   font-variant-numeric: tabular-nums;
 }
-
-.rates p:first-child {
-  color: #1658c7;
-}
-
-.rates p:last-child {
-  color: #00756f;
-}

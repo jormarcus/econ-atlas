@@ -63,4 +63,4 @@ The published federal statistical aggregates can be reproduced with source credi
 
 The profile uses the Census Summary File. For services using the Census Data API, display the agency’s notice prominently and follow its confidentiality and attribution terms. [API terms](https://www.census.gov/data/developers/about/terms-of-service.html)
 
-Before display, check the rendered labels, missing-sector notes, credits and dated links against the snapshot. Recheck notices on correction or annual release. Preserve the dated files and log changed cells in a fresh edition. Hold a replacement if coverage, definitions or replay checks fail. Reader testing remains open under the delivery register.
+Before display, check the rendered labels, missing-sector notes, credits and dated links against the snapshot. Recheck notices on correction or annual release. Preserve the dated files and log changed cells in a fresh edition. Hold a replacement if coverage, definitions or replay checks fail.

@@ -14,7 +14,7 @@ export default function ProfileContext({ code }: { code: string }) {
   if (!profile) return <p>Profile unavailable for this place.</p>
 
   const { name, area, industry, largestCovered, stateJobs, usJobs,
-    missingLocal, missingUS, poverty, usPoverty, overlap } = profile
+    missingIndustries, missingLocal, missingUS, poverty, usPoverty, overlap } = profile
   const { qcew, acs } = sources
 
   return (
@@ -42,6 +42,9 @@ export default function ProfileContext({ code }: { code: string }) {
                 ? "This was the largest local industry with available figures. No comparable industry had both at least 5% of local private jobs and a higher share than in the US."
                 : "Among comparable industries with at least 5% of local private jobs, this one had the largest lead over the US share."}
             </p>
+            {missingIndustries.length > 0 && (
+              <p>Figures for {name} are unavailable for {missingIndustries.join(", ").toLowerCase()}.</p>
+            )}
           </details>
         </>
       ) : <p>Industry figures are unavailable for {name}.</p>}
@@ -56,7 +59,7 @@ export default function ProfileContext({ code }: { code: string }) {
         <a href={qcew.url.replace("{}", area)} rel="noreferrer">BLS QCEW</a>
         {" · "}<a href={qcew.url.replace("{}", "US")} rel="noreferrer">US data</a>
         {" · "}Annual averages for private jobs covered by unemployment insurance.
-        Jobs are counted where people work. One person can hold several jobs.
+        Jobs are counted where people work. One person can hold several jobs. Econ Atlas calculated the shares and selected the industry.
       </p>
 
       <h3>People below the poverty level · {acs.year}</h3>
@@ -66,7 +69,7 @@ export default function ProfileContext({ code }: { code: string }) {
       </div>
       <p className={styles.note}>
         <a href={acs.url} rel="noreferrer">Census ACS 1-year · {acs.table}</a>
-        {" · "}Share of people whose poverty status was determined for the past 12 months.
+        {" · "}Econ Atlas calculated the share below the poverty level among people whose poverty status was determined for the past 12 months.
         {poverty || usPoverty ? " The ± values are approximate 90% margins of error in percentage points." : ""}
         {overlap && " The ranges overlap or touch, so the comparison is inconclusive."}
         {overlap === false && " The US includes this place, so these estimates alone cannot establish a statistically significant difference."}

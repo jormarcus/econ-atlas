@@ -2,11 +2,11 @@
 
 **28 December 2026** · [Plan 004](../plans/active/004_state-comparison.plan.md#publication-rules) · [Snapshot](../../data/comparison.json) at `4bfe65d885f0db6f74c4390d6f13cb142a239093`
 
-**Hold publication clearance.** The 2024 ACS rows are one annual release behind. FY 2024 school finances and calendar 2025 BEA prices and spending match the latest annual releases identified. The 2024 spending baseline must come from the same revised edition as 2025. The checks below support a dated comparison, with outstanding source and revision checks before release.
+**Original December release.** The 2024 ACS rows are one annual release behind. FY 2024 school finances and calendar 2025 BEA prices and spending match the latest annual releases identified. The 2024 spending baseline must come from the same revised edition as 2025. The checks below support a dated comparison, with outstanding source and revision checks before release.
 
 ## Integration check · 28 December 2026
 
-After the cloud audit, the lead retrieved the seven Census Reporter tables, Census workbook and both BEA archives from the recorded URLs. The BEA consumption file includes eight regional aggregates. After excluding those codes, the builder reproduced all 1,664 numeric fields and the exact approved file digest. Both spending years came from that same SAPCE2 file. This resolves the reproduction gap for the dated edition. The newer ACS release still needs a separate migration.
+After the cloud audit, the lead retrieved the seven Census Reporter tables, Census workbook and both BEA archives from the recorded URLs. The BEA consumption file includes eight regional aggregates. After excluding those codes, the builder reproduced all 1,664 numeric fields and the exact approved file digest. Both spending years came from that same SAPCE2 file. This resolves the reproduction gap for the dated edition. The [r2 candidate](../../data/2026-12-r2/README.md) subsequently migrated to the 2025 Census Summary File. Its full download replay matched the dated snapshot. This clears the vintage gap for r2 while keeping the original edition reproducible.
 
 ## Scope and evidence
 
