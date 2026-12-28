@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import regions from "../regions.json";
 import {
   places,
@@ -27,7 +27,23 @@ const shapes = Object.entries(regions).map(([k, s]) => {
   const [x, y, ...points] = s.split(" ").map(Number);
   return { k, x: x / 16.71, y: y / 9.41, points: points.join(" ") };
 });
+function insideBadge(pin: Element, x: number, y: number) {
+  const { left, right, top, bottom } = pin.getBoundingClientRect();
+  const dx = Math.min(x - left, right - x);
+  const dy = Math.min(y - top, bottom - y);
+  if (dx < 0 || dy < 0) return false;
+
+  // CSS scales the uniform corner radius down for short or narrow badges.
+  const radius = Math.min(
+    parseFloat(getComputedStyle(pin).borderTopLeftRadius),
+    (right - left) / 2,
+    (bottom - top) / 2,
+  );
+  return Math.hypot(Math.max(0, radius - dx), Math.max(0, radius - dy)) <= radius;
+}
+
 function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
+  const badgePress = useRef<number | null>(null);
   const { a, b, story } = view;
   const active = shapes
     .filter((p) => [a, b].includes(p.k))
@@ -67,7 +83,19 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
         {selector(b, false)}
       </div>
       <p>Pick a state on the map to compare it with {places[a].name}.</p>
-      <div id="map">
+      <div
+        id="map"
+        onPointerDownCapture={({ currentTarget, pointerId, clientX, clientY }) => {
+          // Chromium can move the click into or out of a label during touch adjustment.
+          const pins = currentTarget.querySelectorAll(".pin");
+          badgePress.current = Array.from(pins).some((pin) =>
+            insideBadge(pin, clientX, clientY),
+          ) ? pointerId : null;
+        }}
+        onPointerCancelCapture={({ pointerId }) => {
+          if (badgePress.current === pointerId) badgePress.current = null;
+        }}
+      >
         <Image
           src="/frosted.png"
           alt="Frosted United States map"
@@ -82,7 +110,16 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
               key={p.k}
               data-state={p.k}
               points={p.points}
-              onClick={() => go(replace(view, p.k))}
+              onClick={({ detail, nativeEvent }) => {
+                const press = badgePress.current;
+                badgePress.current = null;
+                if (
+                  detail &&
+                  "pointerId" in nativeEvent &&
+                  press === nativeEvent.pointerId
+                ) return;
+                go(replace(view, p.k));
+              }}
             >
               <title>{places[p.k].name}</title>
             </polygon>

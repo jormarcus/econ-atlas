@@ -47,6 +47,29 @@ function target(point: Point) {
   return matches[matches.length - 1];
 }
 
+function renderMap(inspect?: (props: Record<string, unknown>) => void) {
+  // tsx uses the classic JSX transform outside Next.
+  const globals = globalThis as typeof globalThis & { React?: typeof React };
+  const previous = globals.React;
+  globals.React = {
+    ...React,
+    createElement: ((
+      type: React.ElementType,
+      props: Record<string, unknown> | null,
+      ...children: React.ReactNode[]
+    ) => {
+      if (props && inspect) inspect(props);
+      return React.createElement(type, props, ...children);
+    }) as typeof React.createElement,
+  };
+  try {
+    return renderToStaticMarkup(React.createElement(Atlas));
+  } finally {
+    if (previous) globals.React = previous;
+    else Reflect.deleteProperty(globals, "React");
+  }
+}
+
 test("the audited artwork and rendered SVG share a frame and paint order", () => {
   const png = readFileSync("public/frosted.png");
   assert.equal(
@@ -56,17 +79,7 @@ test("the audited artwork and rendered SVG share a frame and paint order", () =>
   );
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1671, 941]);
 
-  // tsx uses the classic JSX transform outside Next.
-  const globals = globalThis as typeof globalThis & { React?: typeof React };
-  const previous = globals.React;
-  globals.React = React;
-  let html: string;
-  try {
-    html = renderToStaticMarkup(React.createElement(Atlas));
-  } finally {
-    if (previous) globals.React = previous;
-    else Reflect.deleteProperty(globals, "React");
-  }
+  const html = renderMap();
   assert.match(html, /<img [^>]*src="\/frosted.png"/);
   assert.match(html, /<svg id="hit" viewBox="0 0 1671 941"/);
   const polygons = [...html.matchAll(/<polygon data-state="(\w+)" points="([^"]+)"/g)];
@@ -146,4 +159,54 @@ test("nearby phone taps can cross from DC into Delaware or miss a raised label",
 test("a map selection replaces the right place or swaps when tapping the left", () => {
   assert.deepEqual(replace(initial, "DC"), { ...initial, b: "DC" });
   assert.deepEqual(replace(initial, "WA"), { ...initial, a: "IN", b: "WA" });
+});
+
+test("polygon clicks use the original press and consume badge suppression once", (t) => {
+  let map!: React.HTMLAttributes<HTMLDivElement>;
+  let polygon!: React.SVGAttributes<SVGPolygonElement>;
+  renderMap((props) => {
+    if (props.id === "map") map = props;
+    if (props["data-state"] === "NJ") polygon = props;
+  });
+  const pin = {
+    getBoundingClientRect: () => ({ left: 255, right: 281, top: 262, bottom: 279 }),
+  };
+  const currentTarget = { querySelectorAll: () => [pin] };
+  const selections = t.mock.fn();
+  const install = (key: string, value: unknown) => {
+    Object.defineProperty(globalThis, key, { value, configurable: true });
+    t.after(() => Reflect.deleteProperty(globalThis, key));
+  };
+  install("getComputedStyle", () => ({ borderTopLeftRadius: "15px" }));
+  install("location", { set hash(value: string) { selections(value); } });
+
+  function press(clientX: number, clientY: number) {
+    map.onPointerDownCapture!({
+      currentTarget, clientX, clientY, pointerId: 2,
+    } as unknown as React.PointerEvent<HTMLDivElement>);
+  }
+  function click(detail = 1, pointerId = 2) {
+    polygon.onClick!({
+      detail, nativeEvent: { pointerId, clientX: 268, clientY: 278 },
+    } as unknown as React.MouseEvent<SVGPolygonElement>);
+    const selected = selections.mock.callCount() > 0;
+    selections.mock.resetCalls();
+    return selected;
+  }
+
+  press(268, 271);
+  assert.equal(click(), false);
+  assert.equal(click(), true);
+  press(256, 263); // Outside the rounded corner
+  assert.equal(click(), true);
+  press(268, 271);
+  press(268, 281); // Exposed dot, even when the click moves into the label
+  assert.equal(click(), true);
+  press(268, 271);
+  map.onPointerCancelCapture!({ pointerId: 2 } as React.PointerEvent<HTMLDivElement>);
+  assert.equal(click(), true);
+  press(268, 271);
+  assert.equal(click(0), true);
+  press(268, 271);
+  assert.equal(click(1, 3), true);
 });
