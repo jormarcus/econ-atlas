@@ -1,5 +1,7 @@
 # Econ Atlas: working rules
 
+@AGENTS.md
+
 ## Product ownership
 
 Use the [product owner role](.codex/agents/product_owner.toml) and [decision record](docs/product/decisions.md) for product decisions. Jordan chose state comparison as the working design.
