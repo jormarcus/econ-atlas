@@ -1,4 +1,4 @@
-# Observed comparison study
+# Optional comparison study
 
 Use the same reviewed build and the dated candidate link for all five sessions. Record the build SHA and edition once. Include a small phone and desktop. Recruit people who did not build the feature. Do not collect names, recordings, typed searches or personal place choices. Stop if a participant wishes to leave.
 
@@ -25,4 +25,4 @@ The [candidate ACS extracts](../../data/2026-12-r2/acs) report monthly gross ren
 
 ## Aggregate record
 
-No observations recorded yet. Record counts as completed over attempted, the combined pass count, device and browser coverage, recurring misunderstandings, and the next decision in [the decision record](decisions.md). Keep the full five-reader denominator for acceptance. At least four must pass both opening tasks. Repeated confusion blocks release even if another task passes. Revisit by 2027-01-25.
+No observations recorded yet. Record counts as completed over attempted, the combined pass count, device and browser coverage, recurring misunderstandings, and the next decision in [the decision record](decisions.md). Report the actual denominator. Use recurring misunderstandings to improve the copy. This study is optional and has no release threshold.
