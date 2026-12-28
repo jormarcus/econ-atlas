@@ -149,7 +149,9 @@ class ReleaseTests(unittest.TestCase):
                 archive.writestr("SAPCE2__ALL.csv", "\n".join(rows))
             return snapshot.bea(archive_path, "SAPCE2__ALL", "SAPCE2", {1}, {"2024", "2025"})
 
+        rows.append("91000,1,SAPCE2,Dollars,1,2")
         parsed = read_rows()
+        self.assertEqual(len(parsed), 52)
         for code, (fips, _) in release.PLACES.items():
             for year, field in (("2024", "totalPrior"), ("2025", "total")):
                 self.assertEqual(int(parsed[fips, 1][year]), self.data["places"][code][field])

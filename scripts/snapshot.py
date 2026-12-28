@@ -1,9 +1,11 @@
-"""Build a staged comparison from downloaded agency files, without network access."""
+"""Build a staged comparison from downloaded agency files, with optional source retrieval."""
 import argparse
 import csv
 import io
 from pathlib import Path
 import re
+import subprocess
+from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -49,6 +51,9 @@ def bea(path, prefix, table, lines, years):
                     continue
                 fips = row["GeoFIPS"].strip()
                 if not re.fullmatch(r"[0-9]{2}000", fips):
+                    continue
+                # SAPCE includes eight BEA regional aggregates alongside the states.
+                if re.fullmatch(r"9[1-8]000", fips):
                     continue
                 key = (fips[:2], line)
                 if key in rows or row["TableName"] != table:
@@ -126,13 +131,34 @@ def build(directory, retrieved):
     return release.encode(dict(retrieved=retrieved, sources=release.SOURCES, places=places))
 
 
+def download(directory):
+    """Keep the source files for replay. Never replace an existing capture."""
+    directory.mkdir(parents=True, exist_ok=False)
+    tables = [table for table, _ in release.ACS.values()] + ["B25003", "B15003"]
+    sources = {table + ".json": release.SOURCES["acs"].format(table[1:]) for table in tables}
+    for name in ("price", "spending", "edu"):
+        url = release.SOURCES[name]
+        sources[url.rsplit("/", 1)[1]] = url
+    for name, url in sources.items():
+        subprocess.run(["curl", "-fsSL", "--retry", "2", "--max-time", "60",
+                        "--output", str(directory / name), url], check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path, nargs="?")
     parser.add_argument("store", type=Path, nargs="?")
     parser.add_argument("--retrieved", help="actual download date (YYYY-MM-DD)")
+    parser.add_argument("--download", action="store_true", help="fetch into a new inputs directory")
     args = parser.parse_args()
     try:
+        if args.download:
+            if not args.inputs or not args.store or args.retrieved:
+                parser.error("--download needs inputs and store and sets its own retrieval date")
+            if args.inputs.resolve().is_relative_to(release.ROOT):
+                parser.error("download outside the checkout")
+            download(args.inputs)
+            args.retrieved = datetime.now(timezone.utc).date().isoformat()
         if not any((args.inputs, args.store, args.retrieved)):
             release.check()
             return
@@ -140,7 +166,7 @@ def main():
             parser.error("staging requires inputs, store and --retrieved")
         raw = build(args.inputs, args.retrieved)
         print(release.stage(raw, release.manifest(raw, args.retrieved), args.store))
-    except (OSError, ValueError, KeyError, IndexError, TypeError, ArithmeticError,
+    except (subprocess.CalledProcessError, OSError, ValueError, KeyError, IndexError, TypeError, ArithmeticError,
             zipfile.BadZipFile, ET.ParseError) as error:
         parser.error(str(error))
 

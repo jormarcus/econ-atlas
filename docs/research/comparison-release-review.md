@@ -4,6 +4,10 @@
 
 **Hold publication clearance.** The 2024 ACS rows are one annual release behind. FY 2024 school finances and calendar 2025 BEA prices and spending match the latest annual releases identified. The 2024 spending baseline must come from the same revised edition as 2025. The checks below support a dated comparison, with outstanding source and revision checks before release.
 
+## Integration check · 28 December 2026
+
+After the cloud audit, the lead retrieved the seven Census Reporter tables, Census workbook and both BEA archives from the recorded URLs. The BEA consumption file includes eight regional aggregates. After excluding those codes, the builder reproduced all 1,664 numeric fields and the exact approved file digest. Both spending years came from that same SAPCE2 file. This resolves the reproduction gap for the dated edition. The newer ACS release still needs a separate migration.
+
 ## Scope and evidence
 
 The file records retrieval on 28 December 2026. Each of the 50 states, DC and the US has the same 32 numeric fields, all finite and nonnegative. The [extractor](../../scripts/snapshot.py) selects a separate national record. The [measure definitions](../../src/atlas.ts) supply the years, which the JSON itself omits. Compare places within each row and period. A fiscal year, an ACS survey year and a calendar year describe different windows.

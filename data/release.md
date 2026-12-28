@@ -33,6 +33,9 @@ the actual common download date. These commands use shell variables
 `inputs`, `store` and `retrieved` set by the reviewer.
 
 ```sh
+# Fetch into a new directory with curl, or replay existing inputs below.
+python3 -B scripts/snapshot.py --download "$inputs" "$store"
+# Offline replay
 python3 -B scripts/snapshot.py "$inputs" "$store" --retrieved "$retrieved"
 ```
 
