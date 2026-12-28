@@ -37,3 +37,7 @@ Check the selectors, map, swap, reset, both project timelines and trend fallback
 The owner found no remaining code blocker for this correction pass. In local checks, the comparison rebuild matched the committed snapshot and all payroll endpoints matched the prototype extract. Browser tasks covered selectors, swap, reset, Back, unavailable editions, ranking order, sources, both milestones, keyboard search and trend fallback. Narrow-screen review exposed colliding pins for DC and Rhode Island. The raised label now has a leader and both names fit at 320 CSS pixels. All 51 label anchors hit their intended controls at 390 pixels. Full boundary accuracy remains unverified.
 
 Reader outcomes are still unknown. Keep the first edition in review and the defaults unchanged. Next review follows the [delivery queue](../plans/README.md#delivery-queue--2026-12-28).
+
+### Parallel delivery review · 2026-12-28
+
+At `4bfe65d`, the owner prioritized publication checks, labor verification and map accessibility. Industry, poverty and California rail research can proceed independently. Keep the Washington–Indiana opening and collection off. No new visitor evidence is available. Follow the [task register](../plans/004-delivery.md) for acceptance. Hold unsupported figures and retain the dated edition if refresh checks fail. Review reader outcomes by 2027-01-25.
