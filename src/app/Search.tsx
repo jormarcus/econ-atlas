@@ -124,7 +124,11 @@ export default function Search({
           setOpen(true);
         }}
       />
-      <button aria-label="Search">→</button>
+      <button aria-label="Search">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18">
+          <path d="M2 9h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" fill="none" />
+        </svg>
+      </button>
       {open && (!q.trim() || submitted) && (
         <div className="choices">
           <small>
