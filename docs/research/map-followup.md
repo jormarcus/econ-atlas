@@ -26,6 +26,8 @@ The three default captures and doubled desktop capture match the earlier PNGs by
 
 Transformed the first coordinate pair of each [region](../../src/regions.json) with the SVG screen matrix and rounded to CSS pixels. All 51 points returned their own polygon via `elementFromPoint` in each of the six views. This lookup passes through labels. With the opening pair restored between taps, 49 of 49 unselected anchors changed the second place at 390 and 48 of 49 at 320. At 320 the Indiana badge covers Michigan's point (225, 266). The click reached MI but badge protection kept Indiana. The Michigan selector provides access.
 
+In the follow-up at `5f4a491`, a leader lifts Indiana on maps up to 380 pixels wide when the pair has no other raised pin. An independent Chromium replay selected all 49 unselected anchors at 320 and all 49 at 390. A follow-up at 381 pixels and with doubled text at 390 exposed additional obstruction. The candidate now applies the lift through 850 pixels and scales it with the mobile map.
+
 Replayed the four desktop mouse samples from the earlier audit against the [PNG](../../public/frosted.png). Coordinates below are viewport pixels. The changes follow visible faces and bevels.
 
 | Point | Outcome | Adjustment |

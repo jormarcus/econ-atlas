@@ -18,7 +18,7 @@ export default function ProfileContext({ code }: { code: string }) {
   const { qcew, acs } = sources
 
   return (
-    <section aria-label={name + " jobs and poverty"} className={styles.profile}>
+    <div role="region" aria-label={name + " jobs and poverty"} className={styles.profile}>
       <h3>Annual average private jobs in {name} · {qcew.year}</h3>
       {stateJobs && industry ? (
         <>
@@ -77,6 +77,6 @@ export default function ProfileContext({ code }: { code: string }) {
         {overlap && " The ranges overlap or touch, so the comparison is inconclusive."}
         {overlap === false && " The US includes this place, so these estimates alone cannot establish a statistically significant difference."}
       </p>
-    </section>
+    </div>
   )
 }
