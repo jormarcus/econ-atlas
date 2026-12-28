@@ -26,3 +26,11 @@ Base `4bfe65d` includes the merged first edition. [PR #6](https://github.com/jor
 At `4811b73`, all 38 TypeScript and 29 Python tests passed in Cloud. Both edition checks and the Next.js production build passed. Independent QA reproduced 624 Census values and margins and 208 November endpoints. It checked all 52 poverty estimates and margins, all 51 industry selections, 59 edition-specific rankings and 198,900 link round trips. The original and candidate openings showed $720 and $686 respectively.
 
 At `677ffb5`, [mobile follow-up](https://github.com/jormarcus/econ-atlas/blob/cfc237b2f32e19b8bc02e8f58b1e947388761c36/docs/research/r2-final.md) verified all 98 opening-map taps at 320 and 390 pixels. Both text sizes passed the Michigan and Massachusetts checks at 320, 380, 381, 390, 600 and 850 pixels. The profile used the full panel width. At `9f0244a`, the selected industry explanation gained a restorable URL and November labor sources gained a dated download.
+
+## Candidate handoff
+
+**Technical checks passed. Release in review.** The [production layout check](../research/r2-layout.md) at `27e94b2` covered 24 views and six captures. The 28 focused tests, lint, typecheck and production build passed. Back and Forward restored the industry explanation. The downloaded labor extract matched the checked-in file.
+
+At `6ec8688` the enlarged DC badge moved away from RI. All eight map tests and 80 targeted Chromium taps passed across both editions, 320 and 390 pixels, normal and doubled text. Both orders of DC and RI swapped on the first dot and preserved the pair on the second. Badge presses preserved the pair. Massachusetts and Michigan replaced Indiana on the opening map. Local lint, typecheck and diff checks passed. These results cover the named cases in Chromium. Artwork boundaries remain approximate.
+
+Keep the original edition as the default. The rail evidence hold and separate approval for shared measurement remain in place. Reader and device studies are optional.

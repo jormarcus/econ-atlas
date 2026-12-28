@@ -34,3 +34,7 @@ All 24 views fit the viewport. The opening, expanded Indiana and DC profiles and
 The focused atlas, edition, map and profile tests passed 28 of 28. Lint, typecheck and production build passed. pnpm reported an ignored esbuild install script. The installed binaries ran the checks directly.
 
 The topic strip can still scroll horizontally with enlarged text. Map borders remain approximate. Other browsers, all pair combinations, physical devices and reader outcomes remain untested. The candidate stays in review.
+
+## Follow-up at 6ec8688
+
+The final change moves the enlarged DC badge left and resolves touches on a selected dot to its own state. All eight map tests passed. A read-only Next dev Chromium replay after the change passed 80 of 80 taps across both December editions, both phone widths and both text sizes. This resolves the RI/DC exception above. The six captured routes do not use that pair.
