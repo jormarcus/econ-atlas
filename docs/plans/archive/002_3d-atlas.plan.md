@@ -1,12 +1,13 @@
 # Plan 002: 3D Atlas
 
-- **Status:** Active (approved by Jordan 2026-12-27; the design is not finalized)
-- **Created:** 2026-12-26 · **Updated:** 2026-12-27
-- **Supersedes:** [001 Prototype](../archive/001_prototype.plan.md)
+- **Status:** Superseded by [004](../active/004_state-comparison.plan.md) on 2026-12-28
+- **Created:** 2026-12-26 · **Updated:** 2026-12-28
+- **Supersedes:** Plan 001.
 - **Context:** [product vision](../../product/vision.md) · [design direction](../../design/README.md) · [3D mock canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan)
 
 ## Changelog
 
+- 2026-12-28 · Archived on approval of Plan 004.
 - 2026-12-27 · v6 · **The design is not finalized.** Jordan saw the realistic Earth mock and did not like it. Recorded his feedback, dropped the photoreal globe and real terrain, and listed the looks and page layouts tried so far. Nothing visual is locked until he picks.
 - 2026-12-26 · v5 · Projects now span industries and highlight achievements as well as delays.
 - 2026-12-26 · v4 · Added a Building layer: new homes permitted, by city and town.

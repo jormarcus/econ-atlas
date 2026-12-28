@@ -1,6 +1,6 @@
 # What we can test with the existing prototype
 
-2026-12-27 · [Plan 003](../plans/active/003_discovery.plan.md) · [Snapshot reviewed](https://github.com/jormarcus/econ-atlas/tree/6fc5870b9a64e77031c7056fcedaba50a9eec14f)
+2026-12-27 · [Plan 003](../plans/archive/003_discovery.plan.md) · [Snapshot reviewed](https://github.com/jormarcus/econ-atlas/tree/6fc5870b9a64e77031c7056fcedaba50a9eec14f)
 
 The approved planning branch at `55ff4b4` contains documentation and mock files. [PR #1](https://github.com/jormarcus/econ-atlas/pull/1) contains the application and data. This is a source and data review, without a live model call, phone benchmark or user study. Lint and typecheck passed on an isolated copy of the prototype. Neither checks economic interpretation.
 

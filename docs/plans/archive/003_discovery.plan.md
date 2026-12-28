@@ -1,12 +1,13 @@
 # Plan 003 · From a headline to a place
 
-- **Status:** Draft for discussion. No build or visual approval.
-- **Created:** 2026-12-27 · **Updated:** 2026-12-27
-- **Supersedes:** Nothing yet. [002 · 3D Atlas](002_3d-atlas.plan.md) stays active pending review.
+- **Status:** Superseded by [004](../active/004_state-comparison.plan.md) on 2026-12-28
+- **Created:** 2026-12-28 · **Updated:** 2026-12-28
+- **Supersedes:** None. Retained as research.
 - **Context:** [Vision](../../product/vision.md) · [001](../archive/001_prototype.plan.md) · [Design history](../../design/README.md) · [Prototype PR](https://github.com/jormarcus/econ-atlas/pull/1)
 
 ## Changelog
 
+- 2026-12-28 · Archived on approval of Plan 004.
 - 2026-12-27 · v1 · Proposed a linked project and state story, a mock sequence and evidence needed before implementation.
 
 ## The bet

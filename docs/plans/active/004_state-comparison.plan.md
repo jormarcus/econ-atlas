@@ -1,11 +1,13 @@
 # Plan 004 · Compare life across states
 
-- **Status:** Draft for review. Jordan selected the Compare mock as the working direction. Implementation awaits plan approval.
-- **Created:** 2026-12-27 · **Updated:** 2026-12-27
-- **Supersedes:** Nothing until approved. Would replace [002](002_3d-atlas.plan.md) as the build plan and close [003](003_discovery.plan.md) as research.
+- **Status:** Active. Jordan approved the Compare design and implementation.
+- **Created:** 2026-12-27 · **Updated:** 2026-12-28
+- **Supersedes:** Replaces [002](../archive/002_3d-atlas.plan.md) as the build plan and closes [003](../archive/003_discovery.plan.md) as research.
 - **Context:** [Desktop](../../design/screenshots/compare/Compare.png) · [Phone](../../design/screenshots/compare/CompareMobile.png) · [Decision record](../../product/decisions.md) · [Product research](../../research/product-landscape.md) · [Economic evidence](../../research/economic-content.md)
 
 ## Changelog
+
+- 2026-12-28 · v2 · Approved for implementation with the original frosted map.
 
 - 2026-12-27 · v1 · Chose a state comparison as the opening, defined the first editorial edition and set a process for revising it from search evidence.
 
@@ -47,7 +49,7 @@ Build the profile's industry observation from a common annual snapshot of privat
 
 ### What’s changing on the ground
 
-Lead with **Lynnwood Link** in Washington and **the first Kokomo battery plant** in Indiana. Use the [dated claims and source trail](003_discovery.plan.md#walk-through-the-first-visit) and [Lynnwood schedule history](../../research/economic-content.md#did-the-train-they-promised-ever-open). Show the opening of passenger service versus successive targets, and separately the manufacturer's report of production starting. Neither establishes final cost, sustained output or jobs created.
+Lead with **Lynnwood Link** in Washington and **the first Kokomo battery plant** in Indiana. Use the [dated claims and source trail](../archive/003_discovery.plan.md#walk-through-the-first-visit) and [Lynnwood schedule history](../../research/economic-content.md#did-the-train-they-promised-ever-open). Show the opening of passenger service versus successive targets, and separately the manufacturer's report of production starting. Neither establishes final cost, sustained output or jobs created.
 
 Select subsequent initiatives for clear local relevance, a consequential public or private commitment and a checkable milestone. Seek a delayed or scaled-back case next. Cover transport, housing, energy and industry across regions. Record scope, sponsor, original and revised targets, actual event, funding versus spending, unknowns, links, last review and next expected update. Check open cases monthly and at milestones. Check closed historical cases on each quarterly editorial review. When overdue, show the last verified event and date without implying current status.
 

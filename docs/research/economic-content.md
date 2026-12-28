@@ -1,6 +1,6 @@
 # What would make someone look twice?
 
-Research for discussion · 2026-12-27 · [Plan 002](../plans/active/002_3d-atlas.plan.md)
+Research for discussion · 2026-12-27 · [Plan 002](../plans/archive/002_3d-atlas.plan.md)
 
 **Test a question with two defensible answers, then a project with two defensible dates.** Both teach readers to ask what a claim measures. The former gives every state a way in. The latter makes the atlas worth revisiting when a local promise comes due. Neither requires an opinion about which state is “winning.”
 

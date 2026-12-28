@@ -1,6 +1,6 @@
 # When should the map move?
 
-Discovery notes · 2026-12-27 · [Proposal](../plans/active/003_discovery.plan.md)
+Discovery notes · 2026-12-27 · [Proposal](../plans/archive/003_discovery.plan.md)
 
 A state is a good handle for a person to grab. Its land area is a poor proxy for how many people work there. Give geography the job of locating and connecting things. Give a common baseline the job of comparing them.
 
