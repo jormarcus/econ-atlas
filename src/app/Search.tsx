@@ -1,30 +1,7 @@
 import { useRef, useState } from "react";
-import { type View, measures, tabs } from "../atlas";
-import { search, unsupported, missingTopics, type Result } from "../search";
+import { type View, catalog } from "../atlas";
+import { search, unsupported, missingTopics, type Result, type Pick, historyKey, recentPicks } from "../search";
 
-const key = "atlas.picks.v1";
-type Pick = { id: string; time: number };
-function recent(): Pick[] {
-  try {
-    const p: Pick[] = JSON.parse(localStorage.getItem(key) ?? "[]");
-    return p
-      .filter(
-        (x) =>
-          Object.hasOwn(measures, x.id) &&
-          Number.isFinite(x.time) &&
-          x.time <= Date.now() &&
-          Date.now() - x.time < 30 * 86400000,
-      )
-      .slice(-30);
-  } catch {
-    return [];
-  }
-}
-function save(p: Pick[]) {
-  try {
-    localStorage.setItem(key, JSON.stringify(p.slice(-30)));
-  } catch {}
-}
 export default function Search({
   view,
   go,
@@ -32,6 +9,20 @@ export default function Search({
   view: View;
   go: (v: View) => void;
 }) {
+  const { measures, tabs } = catalog(view.edition);
+  const key = historyKey(view.edition);
+  function recent() {
+    try {
+      return recentPicks(localStorage.getItem(key) ?? "[]", view.edition);
+    } catch {
+      return [];
+    }
+  }
+  function save(picks: Pick[]) {
+    try {
+      localStorage.setItem(key, JSON.stringify(picks.slice(-30)));
+    } catch {}
+  }
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState(""),
     [submitted, setSubmitted] = useState(""),
