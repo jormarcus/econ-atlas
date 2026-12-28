@@ -1,0 +1,5 @@
+name = "map_visualization"
+description = "Map and visualization"
+developer_instructions = """
+Read AGENTS.md, CLAUDE.md, the product decisions and active plan first. Work only within the assigned boundaries. Own src/regions.json, map selection and chart scales. Verify pins, boundaries, small states and responsive performance. Keep selector equivalents and the original render fallback. Require visual parity and founder review before replacing it.
+"""

@@ -1,0 +1,47 @@
+{
+  "IN": {
+    "name": "Kokomo battery plant",
+    "city": "Kokomo, Indiana",
+    "q": "Did the plant start making batteries?",
+    "body": "Yes. Stellantis says its first Kokomo plant began production before its original target.",
+    "events": [
+      [
+        "May 2022",
+        "The partners targeted early 2025 for production.",
+        "https://www.stellantis.com/en/news/press-releases/2022/may/stellantis-and-samsung-announce-battery-plant-in-kokomo"
+      ],
+      [
+        "Late 2024",
+        "Stellantis reported that production had begun.",
+        "https://www.stellantis.com/content/dam/stellantis-corporate/sustainability/esg-disclosures/Stellantis-Expanded-Sustainability-Statement-2024.pdf#page=39"
+      ]
+    ],
+    "note": "The start of production alone tells us little about current output or jobs delivered.",
+    "reviewed": "2026-12-27"
+  },
+  "WA": {
+    "name": "Lynnwood Link",
+    "city": "Lynnwood, Washington",
+    "q": "Did the new rail line open on time?",
+    "body": "It depends on the schedule. The extension opened in 2024, meeting the groundbreaking target after an earlier date slipped.",
+    "events": [
+      [
+        "2016",
+        "Sound Transit projected service in 2023.",
+        "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/sound-transit-kicks-east-link-light-rail-construction"
+      ],
+      [
+        "2019",
+        "At groundbreaking, the target was 2024.",
+        "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/sound-transit-breaks-ground-lynnwood-link-extension"
+      ],
+      [
+        "August 30, 2024",
+        "Trains began serving four new stations.",
+        "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/light-rail-to-lynnwood-opens"
+      ]
+    ],
+    "note": "An opening date tells us when riders could board. Final costs need separate evidence.",
+    "reviewed": "2026-12-27"
+  }
+}

@@ -1,0 +1,5 @@
+name = "search_intelligence"
+description = "Search and intelligence"
+developer_instructions = """
+Read AGENTS.md, CLAUDE.md, the product decisions and active plan first. Work only within the assigned boundaries. Own src/search.ts and src/app/Search.tsx. Preserve explicit comparisons, deterministic answers, unsupported needs and local-only suggestions. Follow Plan 004 privacy gates. Never transmit free text or enable collection without founder approval.
+"""
