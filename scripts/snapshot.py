@@ -70,13 +70,26 @@ def bea(path, prefix, table, lines, years):
     return rows
 
 
+def check_school_headers(headers):
+    expected = {
+        "A1": "Table 8.", "B2": "Fiscal Year 2024", "A3": "(Dollars.)",
+        "F6": "Instruction", "I6": "Support services",
+        "C9": "Total 1", "F9": "Total 1", "I9": "Total 1",
+    }
+    if not headers.get("B1", "").startswith("Per Pupil Amounts for Current Spending"):
+        raise ValueError("expected current spending per pupil in B1")
+    for cell, label in expected.items():
+        if headers.get(cell) != label:
+            raise ValueError(f"expected {label} in {cell}")
+
+
 def schools(path):
     with zipfile.ZipFile(path) as archive:
         strings = ["".join(item.itertext()) for item in ET.fromstring(archive.read("xl/sharedStrings.xml"))]
         sheet = ET.fromstring(archive.read("xl/worksheets/sheet9.xml"))
     result = {}
     names = {name for _, name in release.PLACES.values()}
-    headings = []
+    headings = {}
     for row in sheet.findall(".//{*}row"):
         cells = {}
         for cell in row.findall("{*}c"):
@@ -87,14 +100,12 @@ def schools(path):
             cells[column] = strings[int(value)] if cell.get("t") == "s" else value
         name = cells.get("A", "").strip().rstrip(".")
         if name not in names:
-            headings.extend(cells.values())
+            headings.update({col + row.attrib["r"]: val.strip() for col, val in cells.items()})
             continue
         if name in result:
             raise ValueError(f"duplicate school row {name}")
         result[name] = {key: round(float(cells[column])) for key, column in release.SCHOOL.items()}
-    title = " ".join(headings).lower()
-    if not all(term in title for term in ("2024", "pupil", "instruction", "support")):
-        raise ValueError("expected FY 2024 per-pupil school finance table")
+    check_school_headers(headings)
     return result
 
 

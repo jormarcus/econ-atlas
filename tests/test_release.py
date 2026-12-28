@@ -18,6 +18,15 @@ class ReleaseTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.store = Path(temporary.name) / "revisions"
 
+    def test_school_columns_match_their_own_headings(self):
+        headers = {"A1": "Table 8.", "B1": "Per Pupil Amounts for Current Spending",
+                   "B2": "Fiscal Year 2024", "A3": "(Dollars.)", "C9": "Total 1",
+                   "F6": "Instruction", "I6": "Support services", "F9": "Total 1", "I9": "Total 1"}
+        snapshot.check_school_headers(headers)
+        headers["F6"], headers["I6"] = headers["I6"], headers["F6"]
+        with self.assertRaisesRegex(ValueError, "Instruction in F6"):
+            snapshot.check_school_headers(headers)
+
     def test_approved_edition(self):
         self.assertEqual(len(self.data["places"]), 52)
         self.assertEqual(len(self.metadata["measures"]), 32)
