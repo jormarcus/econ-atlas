@@ -1,0 +1,61 @@
+.profile {
+  min-width: 0;
+  padding: 1rem;
+  border-radius: 18px;
+  background: #ffffffed;
+  color: #102d55;
+  overflow-wrap: anywhere;
+}
+
+.profile h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.profile h3:not(:first-child) {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e4ebf4;
+}
+
+.profile p {
+  font-size: 0.9375rem;
+  margin: 0.4rem 0;
+}
+
+.profile .note {
+  font-size: 0.875rem;
+}
+
+.profile details {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.profile summary {
+  padding: 0.625rem 0;
+  color: #1658c7;
+  font-weight: 600;
+}
+
+.profile a:focus-visible,
+.profile summary:focus-visible {
+  outline: 2px solid #1658c7;
+  outline-offset: 2px;
+}
+
+.rates {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rates p:first-child {
+  color: #1658c7;
+}
+
+.rates p:last-child {
+  color: #00756f;
+}
