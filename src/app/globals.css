@@ -140,6 +140,10 @@ polygon:hover {
   font-weight: 700;
   color: white;
   box-shadow: 0 3px 10px #1235;
+}
+/* Only the badge shields the map. Keep the anchor and leader transparent to taps. */
+.pin::before,
+.pin::after {
   pointer-events: none;
 }
 .pin:after {
