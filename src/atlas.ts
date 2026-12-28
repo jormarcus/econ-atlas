@@ -3,7 +3,7 @@ import labor from "../data/labor.json";
 import stories from "../data/projects.json";
 export const places: Record<
   string,
-  { name: string; [key: string]: number | string }
+  { name: string; [key: string]: number | string | null }
 > = snapshot.places;
 export const projects: Record<string, typeof stories.WA> = stories;
 export const states = Object.keys(places)
@@ -153,20 +153,24 @@ for (const [id, label] of Object.entries({
     note: "Change in spending per person in current dollars, including inflation.",
   };
 }
-export function value(k: string, id: string) {
+export function value(k: string, id: string): number {
   const p = places[k];
   if (!p) return NaN;
   if (id === "jobs" || id === "count") {
-    const jobs = labor.places[k as keyof typeof labor.places].jobs;
-    const at = (month: string) =>
-      Number(jobs.find(([date]) => date === month)?.[1]);
+    const jobs = labor.places[k as keyof typeof labor.places]?.jobs;
+    const at = (month: string) => jobs?.find(([date]) => date === month)?.[1];
     const prev = at("2025-10"),
-      delta = at("2026-10") - prev;
-    return id === "count" ? Math.round(delta * 1000) : (100 * delta) / prev;
+      current = at("2026-10");
+    if (typeof prev !== "number" || typeof current !== "number") return NaN;
+    const delta = current - prev;
+    if (id === "count") return Math.round(delta * 1000);
+    return prev > 0 ? (100 * delta) / prev : NaN;
   }
   if (id.endsWith("Change")) {
     const key = id.slice(0, -6);
-    return 100 * (Number(p[key]) / Number(p[key + "Prior"]) - 1);
+    const current = value(k, key),
+      prior = value(k, key + "Prior");
+    return prior > 0 ? 100 * (current / prior - 1) : NaN;
   }
   return p[id] == null ? NaN : Number(p[id]);
 }
@@ -175,6 +179,10 @@ export function format(id: string, x: number, gap = false) {
   const unit = measures[id].unit,
     sign = !gap && x > 0 ? "+" : "";
   if (unit === "money") return "$" + Math.round(x).toLocaleString("en-US");
+  if (gap && x > 0 && x < 0.05 && (unit === "growth" || unit === "index"))
+    return unit === "growth"
+      ? "less than 0.1 percentage points"
+      : "less than 0.1 index points";
   if (unit === "index") return x.toFixed(1);
   if (unit === "count") return sign + Math.round(x).toLocaleString("en-US");
   return (
@@ -187,16 +195,18 @@ export function headline(a: string, b: string, id: string) {
   const x = value(a, id),
     y = value(b, id),
     label = measures[id].label;
-  if (!Number.isFinite(x + y))
+  const missing = [a, b].filter((k) => !Number.isFinite(value(k, id)));
+  if (missing.length)
     return (
       label +
       " unavailable for " +
-      places[Number.isFinite(x) ? b : a].name +
+      missing.map((k) => places[k].name).join(" and ") +
       "."
     );
   const gap = Math.abs(x - y),
-    error = Number(places[a][id + "Error"]) + Number(places[b][id + "Error"]);
-  if (gap <= error)
+    error = value(a, id + "Error") + value(b, id + "Error");
+  // Decimal ACS endpoints can touch despite binary rounding.
+  if (gap <= error + 1e-9)
     return (
       "The " +
       label.toLowerCase() +
@@ -204,7 +214,7 @@ export function headline(a: string, b: string, id: string) {
     );
   if (format(id, x) === format(id, y))
     return label + " matches at the precision shown.";
-  if (id === "rent")
+  if (id === "rent" && Number.isFinite(error))
     return (
       "Monthly rent is " +
       format(id, gap) +
@@ -233,6 +243,8 @@ export type View = {
   tab: string;
   id: string;
   story: string;
+  ranking?: "high" | "low";
+  sources?: boolean;
 };
 export const initial: View = {
   a: "WA",
@@ -241,9 +253,21 @@ export const initial: View = {
   id: "rent",
   story: "",
 };
+export const edition = "2026-12";
+export function unavailableEdition(hash: string) {
+  const requested = /^#(\d{4}-\d{2})\//.exec(hash)?.[1];
+  return requested && requested !== edition ? requested : "";
+}
+export function link(v: View) {
+  const path = [edition, v.a, v.b, v.tab, v.id];
+  if (v.story) path.push(v.story);
+  const detail = [v.ranking, v.sources && "sources"].filter(Boolean);
+  return "#" + path.join("/") + (detail.length ? "?" + detail.join("&") : "");
+}
 export function parse(hash: string): View {
-  const [a, b, tab, id, story = ""] = hash
-    .replace(/^#(2026-12\/)?/, "")
+  const [path, detail = ""] = hash.split("?");
+  const [a, b, tab, id, story = ""] = path
+    .replace(/^#(\d{4}-\d{2}\/)?/, "")
     .split("/");
   if (
     ![a, b].every((k) => states.includes(k) || k === "US") ||
@@ -252,11 +276,17 @@ export function parse(hash: string): View {
     !tabs[tab].includes(id)
   )
     return initial;
+  const options = detail.split("&");
+  const ranking = options.find(
+    (option) => option === "high" || option === "low",
+  );
   return {
     a,
     b,
     tab,
     id,
+    ...(options.includes("sources") && { sources: true }),
+    ...(ranking && { ranking }),
     story:
       [a, b].includes(story) && Object.hasOwn(projects, story) ? story : "",
   };
@@ -264,4 +294,11 @@ export function parse(hash: string): View {
 export function replace(v: View, k: string, left = false) {
   const [a, b] = left ? [k, v.b] : [v.a, k];
   return { ...v, ...(a === b ? { a: v.b, b: v.a } : { a, b }), story: "" };
+}
+
+export function alternative({ a, b, tab, id }: View) {
+  const available = (row: string) =>
+    [a, b].every((k) => Number.isFinite(value(k, row)));
+  if (available(id)) return;
+  return tabs[tab].find(available);
 }

@@ -2,6 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   initial,
+  alternative,
+  link,
+  unavailableEdition,
   parse,
   replace,
   states,
@@ -12,7 +15,7 @@ import {
   headline,
   ranks,
 } from "../src/atlas";
-import { search } from "../src/search";
+import { search, unsupported } from "../src/search";
 import regions from "../src/regions.json";
 test("the selected opening reproduces Census rent and independently published burden", () => {
   assert.equal(
@@ -73,4 +76,56 @@ test("local search disambiguates topics, projects, profiles and pairs", () => {
     ["total", "school"],
   );
   assert.equal(find("childcare").length, 0);
+});
+
+test("touching intervals and tiny gaps never imply false precision", () => {
+  assert.match(headline("CT", "MS", "burden"), /overlap/);
+  assert.match(headline("US", "NE", "jobs"), /less than 0.1 percentage points/);
+  assert.equal(format("jobs", 0), "0.0%");
+});
+test("missing estimates keep the comparison and offer a supported row", () => {
+  const before = { ...places.WA };
+  try {
+    places.WA.rent = null;
+    assert.match(headline("WA", "IN", "rent"), /unavailable for Washington/);
+    assert.equal(ranks("rent").length, 50);
+    assert.ok(alternative(initial));
+    places.WA.totalPrior = 0;
+    assert.ok(Number.isNaN(value("WA", "totalChange")));
+    places.WA.totalPrior = before.totalPrior;
+    places.WA.total = null;
+    assert.ok(Number.isNaN(value("WA", "totalChange")));
+  } finally {
+    places.WA = before;
+  }
+});
+test("edition fallback preserves the request and detail links round trip", () => {
+  const old = "#2026-11/OH/MI/Housing/home?low&sources";
+  assert.equal(unavailableEdition(old), "2026-11");
+  assert.equal(link(parse(old)), old.replace("2026-11", "2026-12"));
+  for (const story of ["WA", "IN"]) {
+    const v = { ...initial, story, sources: true, ranking: "high" as const };
+    assert.deepEqual(parse(link(v)), v);
+  }
+});
+test("search preserves context and distinguishes measure picks from place changes", () => {
+  const v = parse("#WA/OH/Housing/home");
+  const first = (q: string) => search(q, v)[0];
+  assert.deepEqual(first("Lynnwood Link").view, { ...v, story: "WA" });
+  assert.equal(first("Kokomo").view.a, "IN");
+  assert.equal(first("Rent as a share of income").view.id, "burden");
+  assert.equal(first("California vs Texas cost of living").view.id, "prices");
+  assert.equal(first("Ohio vs Michigan").measure, undefined);
+  assert.equal(first("Indiana").view.id, "income");
+  assert.equal(first("Ohio vs US rent").measure, true);
+  assert.equal(first("Ohio vs US rent").view.b, "US");
+  assert.equal(
+    first("Which states spend the most on education?").view.ranking,
+    "high",
+  );
+  assert.equal(search("Where is housing most affordable?", v).length, 3);
+  assert.equal(unsupported("child care in Indiana"), "Childcare");
+  assert.equal(unsupported("wages"), "Wages");
+  assert.equal(unsupported("insurance"), "Insurance");
+  assert.equal(unsupported("my personal question"), undefined);
 });

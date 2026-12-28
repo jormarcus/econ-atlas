@@ -9,7 +9,7 @@ import {
 } from "./atlas";
 const aliases: Record<string, string> = {
   rent: "rent apartment",
-  burden: "rent share rent burden affordability",
+  burden: "rent share rent burden rent as a share of income",
   home: "house prices home prices",
   income: "income",
   tax: "taxes property taxes",
@@ -20,26 +20,61 @@ const aliases: Record<string, string> = {
   jobs: "jobs hiring",
   total: "consumer spending",
 };
-export function search(text: string, v: View) {
+export const missingTopics = ["Childcare", "Insurance", "Wages"] as const;
+export function unsupported(text: string) {
+  if (/\bchild\s?care\b/i.test(text)) return "Childcare";
+  if (/\binsurance\b/i.test(text)) return "Insurance";
+  if (/\bwages?\b/i.test(text)) return "Wages";
+}
+export type Result = { title: string; view: View; measure?: boolean };
+export function search(text: string, v: View): Result[] {
   let query = text
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9 ]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  const results: { title: string; view: View }[] = [];
+  const results: Result[] = [];
   if (!query) return results;
+  if (query === "which states spend the most on education")
+    return [
+      {
+        title: "Rank public school spending per pupil",
+        measure: true,
+        view: {
+          ...v,
+          tab: "Education",
+          id: "school",
+          ranking: "high",
+          story: "",
+        },
+      },
+    ];
+  if (query === "where is housing most affordable" || query === "affordability")
+    return ["burden", "rent", "home"].map((id) => ({
+      title: "Lowest " + measures[id].label.toLowerCase(),
+      measure: true,
+      view: { ...v, tab: "Housing", id, ranking: "low", story: "" },
+    }));
   for (const [k, p] of Object.entries(projects)) {
-    if (
-      (p.name + " " + p.city).toLowerCase().includes(query) &&
-      query.length >= 3
-    )
-      results.push({ title: p.name, view: { ...initial, story: k } });
+    if (p.name.toLowerCase().includes(query) && query.length >= 3)
+      results.push({
+        title: p.name,
+        view: {
+          ...v,
+          ...([v.a, v.b].includes(k) ? {} : { a: k, b: "US" }),
+          story: k,
+        },
+      });
   }
+  if (results.length) return results;
   const found: { k: string; i: number }[] = [];
   const codes = [...states, "US"].sort(
     (a, b) => places[b].name.length - places[a].name.length,
   );
+  query = query
+    .replace(/\bu s\b|\bus\b/g, "united states")
+    .replace(/\bd c\b|\bdc\b/g, "district of columbia");
   for (const k of codes) {
     const match = new RegExp("\\b" + places[k].name.toLowerCase() + "\\b").exec(
       query,
@@ -50,6 +85,7 @@ export function search(text: string, v: View) {
     }
   }
   const selection = found.sort((x, y) => x.i - y.i).map((x) => x.k);
+  if (selection.length > 2) return [];
   query = query
     .replace(/\b(vs|versus|compare|in|and)\b/g, "")
     .replace(/\s+/g, " ")
@@ -57,9 +93,9 @@ export function search(text: string, v: View) {
   if (
     !selection.length &&
     text.trim().length === 2 &&
-    codes.includes(text.toUpperCase())
+    codes.includes(text.trim().toUpperCase())
   ) {
-    selection.push(text.toUpperCase());
+    selection.push(text.trim().toUpperCase());
     query = "";
   }
   const [a, b] = selection.length
@@ -81,6 +117,7 @@ export function search(text: string, v: View) {
   if (!query || a === b) return results;
   if (query === "spending")
     return ["total", "school"].map((id) => ({
+      measure: true,
       title:
         (id === "total"
           ? "Consumer spending per person"
@@ -119,6 +156,7 @@ export function search(text: string, v: View) {
       continue;
     const tab = Object.keys(tabs).find((t) => tabs[t].includes(id))!;
     results.push({
+      measure: true,
       title:
         m.label + " · " + (tab === "Trends" ? "Trend · " : "") + a + " vs " + b,
       view: { a, b, tab, id, story: "" },

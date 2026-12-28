@@ -14,6 +14,9 @@ import {
   headline,
   ranks,
   parse,
+  link,
+  unavailableEdition,
+  alternative,
   replace,
   type View,
 } from "../atlas";
@@ -26,18 +29,25 @@ const shapes = Object.entries(regions).map(([k, s]) => {
 });
 function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
   const { a, b, story } = view;
-  const active = shapes.filter((p) => [a, b].includes(p.k));
-  const first = active[0];
+  const active = shapes
+    .filter((p) => [a, b].includes(p.k))
+    .sort((x, y) => x.y - y.y);
+  const [north, south] = active;
+  const close =
+    south && Math.abs(north.x - south.x) < 11 && south.y - north.y < 16;
+  const profile = a === "US" || b === "US";
+  const cards = [a, b].filter((k) => !profile || projects[k]);
   function selector(k: string, left: boolean) {
     return (
       <select
         aria-label={left ? "First place" : "Second place"}
+        className={places[k].name.length > 10 ? "long" : ""}
         value={k}
         onChange={(e) => go(replace(view, e.target.value, left))}
       >
         {codes.map((code) => (
           <option key={code} value={code}>
-            {places[code].name}
+            {code === "DC" ? "Washington, DC" : places[code].name}
           </option>
         ))}
       </select>
@@ -79,18 +89,14 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
           ))}
         </svg>
         {active.map((p, i) => {
-          const near =
-            i > 0 &&
-            Math.abs(p.x - first.x) < 10 &&
-            Math.abs(p.y - first.y) < 12;
           return (
             <span
               key={p.k}
-              className="pin"
+              className={close && i === 0 ? "pin raised" : "pin"}
               style={{
                 background: p.k === a ? "#154da9" : "#006f68",
                 left: p.x + "%",
-                top: p.y - (near ? 13 : 0) + "%",
+                top: p.y + "%",
               }}
             >
               {p.k}
@@ -101,64 +107,81 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
       <p className="caption">
         Switch states above. Map colors are illustrative.
       </p>
-      <small>What’s changing on the ground</small>
-      <div className="stories">
-        {[a, b].map((k) => {
-          const p = projects[k];
-          if (!p)
-            return (
-              <div key={k} className="story">
-                <button
-                  className="line"
-                  onClick={() =>
-                    go({ ...view, tab: "Trends", id: "jobs", story: "" })
-                  }
-                >
-                  <span>
-                    <small>{places[k].name} · Payroll trend</small>
-                    {format("jobs", value(k, "jobs"))} over the year to Oct 2026
-                    →
-                  </span>
-                </button>
-              </div>
-            );
-          return (
-            <div key={k} className="story">
-              <button
-                className="line"
-                aria-expanded={story === k}
-                onClick={() => go({ ...view, story: story === k ? "" : k })}
-              >
-                <Image
-                  alt=""
-                  unoptimized
-                  src={"/" + k + ".jpg"}
-                  width={83}
-                  height={75}
-                />
-                <span>
-                  <small>{p.city}</small>
-                  {p.name} {story === k ? "−" : "↗"}
-                </span>
-              </button>
-              {story === k && (
-                <div>
-                  <p>
-                    <strong>{p.q}</strong> {p.body}
-                  </p>
-                  {p.events.map(([date, t, url]) => (
-                    <a key={date} href={url} target="_blank" rel="noreferrer">
-                      {date} · {t} ↗
-                    </a>
-                  ))}
-                  <p>{p.note}</p>
-                  <p>Illustration · Reviewed {p.reviewed}</p>
+      {cards.length > 0 && (
+        <>
+          <small>What’s changing on the ground</small>
+          <div className="stories">
+            {cards.map((k) => {
+              const p = projects[k];
+              if (!p)
+                return (
+                  <div key={k} className="story">
+                    <button
+                      className="line"
+                      onClick={() =>
+                        go({ ...view, tab: "Trends", id: "jobs", story: "" })
+                      }
+                    >
+                      <span>
+                        <small>{places[k].name} · Payroll trend</small>
+                        {format("jobs", value(k, "jobs"))} over the year to Oct
+                        2026 →
+                      </span>
+                    </button>
+                  </div>
+                );
+              return (
+                <div key={k} className="story">
+                  <button
+                    className="line"
+                    aria-expanded={story === k}
+                    onClick={() => go({ ...view, story: story === k ? "" : k })}
+                  >
+                    <Image
+                      alt=""
+                      unoptimized
+                      src={"/" + k + ".jpg"}
+                      width={83}
+                      height={75}
+                    />
+                    <span>
+                      <small>{p.city}</small>
+                      {p.name} {story === k ? "−" : "↗"}
+                    </span>
+                  </button>
+                  {story === k && (
+                    <div>
+                      <p>
+                        <strong>{p.q}</strong> {p.body}
+                      </p>
+                      {p.events.map(([date, t, url]) => (
+                        <a
+                          key={date}
+                          href={url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {date} · {t} ↗
+                        </a>
+                      ))}
+                      <p>{p.note}</p>
+                      <button
+                        className="action"
+                        onClick={() =>
+                          go({ ...initial, a: k, b: "US", id: "income" })
+                        }
+                      >
+                        Explore {places[k].name} vs the US →
+                      </button>
+                      <p>Illustration · Reviewed {p.reviewed}</p>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+              );
+            })}
+          </div>
+        </>
+      )}
     </section>
   );
 }
@@ -166,11 +189,17 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
 function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
   const { a, b, id, tab } = view,
     m = measures[id];
-  const [ascending, setAscending] = useState(false);
+  const profile = a === "US" ? b : b === "US" ? a : "";
+  const ascending = view.ranking === "low";
+  const fallback = alternative(view);
+  const showBurden = [a, b].every((k) => Number.isFinite(value(k, "burden")));
+  const missingMargin = [a, b].some(
+    (k) => !Number.isFinite(value(k, id + "Error")),
+  );
   const sorted = ranks(id);
   const source = m.source + " · " + m.year + " · " + m.note;
   function select(t: string, row: string) {
-    go({ ...view, tab: t, id: row, story: "" });
+    go({ a, b, tab: t, id: row, story: "" });
   }
   function cell(k: string, row: string) {
     const x = value(k, row);
@@ -215,16 +244,22 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
       <div id="lead" aria-live="polite">
         <h2>{headline(a, b, id)}</h2>
         <p>
-          {id === "rent" ? (
+          {id === "rent" && showBurden ? (
             <>
-              The median renter spends {format("burden", value(a, "burden"))} of
-              income on rent in {places[a].name} and{" "}
-              {format("burden", value(b, "burden"))} in {places[b].name}.
+              In {m.year}, the median renter spent{" "}
+              {format("burden", value(a, "burden"))} of income on rent in{" "}
+              {places[a].name} and {format("burden", value(b, "burden"))} in{" "}
+              {places[b].name}.
             </>
           ) : (
             source
           )}
         </p>
+        {fallback && (
+          <button className="action" onClick={() => select(tab, fallback)}>
+            Compare {measures[fallback].label.toLowerCase()} instead →
+          </button>
+        )}
       </div>
       <div className="row head">
         <span>Choose a measure ↓</span>
@@ -252,13 +287,33 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
             ? "Bars extend left for declines and right for gains."
             : "Each row compares the two places on its own scale."}
       </p>
-      <details key={id}>
-        <summary>Rank all 50 states and DC by {m.label.toLowerCase()}</summary>
+      {profile && tab !== "Trends" && (
+        <button
+          className="action profile"
+          onClick={() => select("Trends", "jobs")}
+        >
+          Payroll jobs · Oct 2025–26
+          <br />
+          {places[profile].name} {format("jobs", value(profile, "jobs"))} · US{" "}
+          {format("jobs", value("US", "jobs"))} →
+        </button>
+      )}
+      <details open={!!view.ranking}>
+        <summary
+          onClick={(e) => {
+            e.preventDefault();
+            go({ ...view, ranking: view.ranking ? undefined : "high" });
+          }}
+        >
+          Rank all 50 states and DC by {m.label.toLowerCase()}
+        </summary>
         <p>
           Ranks use displayed estimates. Equal values share a rank. Small
           differences may reflect sampling error.
         </p>
-        <button onClick={() => setAscending(!ascending)}>
+        <button
+          onClick={() => go({ ...view, ranking: ascending ? "high" : "low" })}
+        >
           {ascending ? "Lowest first ↑" : "Highest first ↓"}
         </button>
         <div id="board">
@@ -280,9 +335,29 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           .map((k) => (
             <p key={k}>{places[k].name} unavailable</p>
           ))}
+        <button
+          className="action"
+          onClick={() =>
+            id === "rent"
+              ? select("Housing", "burden")
+              : select("Overview", "rent")
+          }
+        >
+          {id === "rent"
+            ? "How much income goes to rent?"
+            : "How do monthly rents compare?"}{" "}
+          →
+        </button>
       </details>
-      <details>
-        <summary>Sources & definitions</summary>
+      <details open={!!view.sources}>
+        <summary
+          onClick={(e) => {
+            e.preventDefault();
+            go({ ...view, sources: !view.sources });
+          }}
+        >
+          Sources & definitions
+        </summary>
         <p>
           <a href={m.url} target="_blank" rel="noreferrer">
             {source} ↗
@@ -291,7 +366,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
         {m.source === "ACS" && (
           <p>
             2024 American Community Survey one-year estimates.{" "}
-            {Number.isFinite(value(a, id + "Error")) ? (
+            {!missingMargin ? (
               <>
                 {[a, b]
                   .map(
@@ -303,7 +378,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
                 inconclusive.
               </>
             ) : (
-              "Calculated from published counts. Sampling uncertainty applies."
+              "Margins unavailable for this comparison. Sampling uncertainty applies."
             )}
           </p>
         )}
@@ -321,8 +396,10 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
 
 export default function Atlas() {
   const [view, setView] = useState(initial);
+  const [unavailable, setUnavailable] = useState("");
   useEffect(() => {
     function restore() {
+      setUnavailable(unavailableEdition(location.hash));
       setView(parse(location.hash));
     }
     restore();
@@ -330,19 +407,37 @@ export default function Atlas() {
     return () => window.removeEventListener("hashchange", restore);
   }, []);
   useEffect(() => {
+    if (unavailable) return;
     if (view.story)
       document
         .querySelector(".story [aria-expanded=true]")
         ?.closest(".story")
         ?.scrollIntoView({ block: "nearest" });
-  }, [view.story]);
+    else if (view.ranking)
+      document
+        .querySelector("details summary")
+        ?.scrollIntoView({ block: "nearest" });
+  }, [view.story, view.ranking, unavailable]);
   function go(next: View) {
-    const { a, b, tab, id, story } = next;
-    location.hash = ["2026-12", a, b, tab, id, ...(story ? [story] : [])].join(
-      "/",
-    );
+    location.hash = link(next);
+    setUnavailable("");
     setView(next);
   }
+  if (unavailable)
+    return (
+      <main>
+        <aside>
+          <h2>The {unavailable} edition is unavailable.</h2>
+          <p>
+            Published estimates may have changed since this link was shared.
+          </p>
+          <button className="action" onClick={() => go(view)}>
+            Open {places[view.a].name} vs {places[view.b].name} ·{" "}
+            {measures[view.id].label} in the December 2026 edition →
+          </button>
+        </aside>
+      </main>
+    );
   return (
     <>
       <header>
