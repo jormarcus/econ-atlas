@@ -33,6 +33,14 @@ const shapes = Object.entries(regions).map(([k, s]) => {
   const [x, y, ...points] = s.split(" ").map(Number);
   return { k, x: x / 16.71, y: y / 9.41, points: points.join(" ") };
 });
+function ExternalArrow() {
+  return (
+    <svg aria-hidden="true" className="external-arrow" width="0.85em" height="0.85em" viewBox="0 0 16 16">
+      <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" strokeWidth="2" fill="none" />
+    </svg>
+  );
+}
+
 function insideBadge(pin: Element, x: number, y: number) {
   const { left, right, top, bottom } = pin.getBoundingClientRect();
   const dx = Math.min(x - left, right - x);
@@ -216,7 +224,7 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
                     />
                     <span>
                       <small>{p.city}</small>
-                      {p.name} {story === k ? "−" : "↗"}
+                      {p.name} {story === k ? "−" : <ExternalArrow />}
                     </span>
                   </button>
                   {story === k && (
@@ -231,7 +239,7 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          {date} · {t} ↗
+                          {date} · {t} <ExternalArrow />
                         </a>
                       ))}
                       <p>{p.note}</p>
@@ -450,17 +458,17 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
         <p>
           {labor ? source : (
             <a href={m.url} target="_blank" rel="noreferrer">
-              {source} ↗
+              {source} <ExternalArrow />
             </a>
           )}
         </p>
         {labor && (
           <p>
             <a href={m.url} target="_blank" rel="noreferrer">
-              {labor.local} ↗
+              {labor.local} <ExternalArrow />
             </a>{" · "}
             <a href={labor.url} target="_blank" rel="noreferrer">
-              {labor.national} ↗
+              {labor.national} <ExternalArrow />
             </a>
             <br />
             <a href="/data/labor/2026-12-28.json" download>
@@ -490,7 +498,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           </p>
         )}
         {id === "rent" && (
-          <a href={measures.burden.url}>Rent share · ACS B25071 ↗</a>
+          <a href={measures.burden.url}>Rent share · ACS B25071 <ExternalArrow /></a>
         )}
         <p>
           December 2026 {edition === review ? "review candidate" : "edition"}.
