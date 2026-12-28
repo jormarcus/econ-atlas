@@ -13,9 +13,9 @@ Base `4bfe65d` includes the merged first edition. Track implementation separatel
 | E · California rail | [Research complete](../research/california-rail.md) · `8c87019`, second reading pending | Reconstruct segment scope, dates, revisions, funding, spending and verified events from dated sources. Require a second reading and estimate upkeep before publication. |
 | F · Release review | [Held](../research/comparison-release-review.md) · migrate ACS to 2025 and confirm terms | Check agency release dates, latest common periods, rights, national estimates and revision policy. Verify each label, source note and edition link against the data before scheduling refreshes. |
 | G · Profiles and trends | November labor ready for edition work. Profiles await F | Show counts and shares, profile poverty context, payroll and supported unemployment changes. Preserve the question, dated links and missing-value alternatives. Check interpretation before expansion. |
-| H · Accessibility | Pin fix in review. Massachusetts touch and polygon gaps open | Recheck reported defects on physical phones, including DC and neighboring states. Test keyboard, enlarged text and selectors. Preserve approved artwork and provide desktop and phone captures for visible changes. |
+| H · Accessibility | Hold `932c4eb` on `delivery/004-pins`. Shielding badges blocks adjacent anchors and a 320px DC tap. Retest Massachusetts, badge edges and polygon gaps | Recheck reported defects on physical phones, including DC and neighboring states. Test keyboard, enlarged text and selectors. Preserve approved artwork and provide desktop and phone captures for visible changes. |
 | I · Reader study | Open | Follow the protocol below. Review by 2027-01-25. |
-| J · Independent QA | Data review at `4ca9d4b`, integrated gate pending | Review a pinned revision read-only. Run cloud tests and build, check arithmetic, ties, missing values, ranks, search privacy and link restoration. Record any untested gates. |
+| J · Independent QA | Data review at `4ca9d4b` led to school header fix `f1023db`. Record integrated gate in PR | Review a pinned revision read-only. Run cloud tests and build, check arithmetic, ties, missing values, ranks, search privacy and link restoration. Record any untested gates. |
 
 ## Reader protocol
 
