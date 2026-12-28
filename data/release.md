@@ -91,9 +91,7 @@ and release notices with the review evidence.
   evidence follow the separate process in [the snapshot notes](README.md).
 
 The repository contains the comparison extract without the original
-downloads. The retrieval date records the extract date. Agency publication
-dates, latest comparable vintages, redistribution terms and the complete
-raw rebuild remain unverified. Before publication, confirm those items
+downloads. The retrieval date records the extract date. The [release review](../docs/research/comparison-release-review.md) records a byte-for-byte rebuild and a newer ACS release. Before publication, confirm vintages, dates and redistribution terms
 against agency notices and Census Reporter terms, review each revision
 against its source and hold conflicting or missing rows. A new period
 requires coordinated review of the script, manifest, display labels,
