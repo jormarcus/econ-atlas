@@ -1,7 +1,8 @@
-"""Synthetic fixtures only. Run from the repository root."""
+"""Dated extracts and synthetic edge cases. Run from the repository root."""
 import csv
 from hashlib import sha256
 import json
+from math import sqrt
 from pathlib import Path
 import subprocess
 import sys
@@ -9,6 +10,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts import profiles
+
+EDITION = Path("data/profiles/2026-12-28")
 
 
 def row(place, code="10", jobs="100", **overrides):
@@ -103,3 +106,69 @@ class ProfilesTest(unittest.TestCase):
             self.assertEqual(snapshot["places"]["11"]["industries"]["21"]["gapPoints"], 3)
             self.assertEqual(snapshot["sources"]["qcew"]["sha256"], sha256(qcew.read_bytes()).hexdigest())
             self.assertEqual(snapshot["sources"]["us"]["year"], 2024)
+
+    def test_b17001_fallback_and_invalid_inputs(self):
+        # The subset subtraction is negative. Use the general ratio margin.
+        self.assertEqual(profiles.poverty_ratio(100, 10, 50, 3)["margin90"], 5.8)
+        lines = (EDITION / "poverty.dat").read_text().splitlines()
+        for bad in ("0100000US|0|1|0|1", "0100000US|10|1|11|1",
+                    "0100000US|10|1|5|-555555555", "0100000US|10|1|5|",
+                    "0400000US72|10|1|5|1", lines[1]):
+            with self.assertRaises(ValueError):
+                profiles.poverty_counts(lines + [bad] if bad == lines[1] else [lines[0], bad])
+        with self.assertRaises(ValueError):
+            profiles.poverty_counts([lines[0].replace("E001", "E002"), *lines[1:]])
+        with self.assertRaises(ValueError):
+            profiles.observations(profiles.employment(totals(), 2025), profiles.poverty_counts(lines[:-1]))
+
+    def test_dated_observations(self):
+        command = [sys.executable, "-B", "scripts/profile_sources.py", "--observations",
+                   EDITION, "--retrieved", "2026-12-28"]
+        output = subprocess.check_output(command)
+        self.assertEqual(output, (EDITION / "observations.json").read_bytes())
+        snapshot = json.loads(output)
+        self.assertEqual(snapshot["sources"]["acs"]["table"], "B17001")
+        self.assertNotIn("S1701", output.decode())
+        places = snapshot["places"]
+        self.assertEqual(set(places), profiles.PLACES)
+        self.assertEqual(len(places), 52)
+        self.assertIsNone(places["US"]["observation"])
+
+        jobs = {place: {} for place in places}
+        with (EDITION / "qcew.csv").open() as file:
+            for row in csv.DictReader(file):
+                if not row["disclosure_code"]:
+                    jobs[row["area_fips"][:2]][row["industry_code"]] = int(row["annual_avg_emplvl"])
+        us = jobs["US"]
+        self.assertEqual(us["10"], 133160274)
+        self.assertEqual(sum(len(p["missingLocal"]) for p in places.values()), 136)
+        self.assertIn("21", places["11"]["missingLocal"])  # absent
+        self.assertIn("11", places["11"]["missingLocal"])  # suppressed
+        for place, record in places.items():
+            local = jobs[place]
+            self.assertEqual(record["privateJobs"], local["10"])
+            self.assertEqual(record["missingLocal"], sorted(set(profiles.SECTORS) - local.keys()))
+            self.assertEqual(record["missingUS"], [])
+            if place == "US":
+                continue
+            gaps = {code: 100 * (local[code] / local["10"] - us[code] / us["10"])
+                    for code in profiles.SECTORS if local.get(code, 0) * 20 >= local["10"]}
+            code = max(gaps, key=gaps.get)
+            self.assertGreater(gaps[code], 0)
+            self.assertEqual(record["observation"], {
+                "kind": "specialization", "code": code, "jobs": local[code],
+                "sharePercent": round(100 * local[code] / local["10"], 2),
+                "gapPoints": round(gaps[code], 2), "usJobs": us[code],
+                "usSharePercent": round(100 * us[code] / us["10"], 2),
+            })
+
+        with (EDITION / "poverty.dat").open() as file:
+            next(file)
+            for geo, *fields in csv.reader(file, delimiter="|"):
+                population, total_moe, below, below_moe = map(int, fields)
+                ratio = below / population
+                margin = sqrt(below_moe ** 2 - (ratio * total_moe) ** 2) / population
+                self.assertEqual(places[geo[-2:]]["poverty"], {
+                    "population": population, "below": below,
+                    "percent": round(100 * ratio, 1), "margin90": round(100 * margin, 1),
+                })

@@ -5,6 +5,7 @@ from datetime import date
 from fractions import Fraction
 from hashlib import sha256
 import json
+from math import sqrt
 from pathlib import Path
 
 # State FIPS codes, including DC. US is a separate published geography.
@@ -82,6 +83,37 @@ def poverty(table, geography):
     return result
 
 
+def poverty_ratio(population, population_moe, below, below_moe):
+    """ACS 90% margin for a proportion whose numerator is a subset."""
+    if population <= 0 or not 0 <= below <= population or min(population_moe, below_moe) < 0:
+        raise ValueError("Invalid B17001 counts or margins")
+    ratio = Fraction(below, population)
+    variance = below_moe ** 2 - (ratio * population_moe) ** 2
+    if variance < 0:
+        variance = below_moe ** 2 + (ratio * population_moe) ** 2
+    return {
+        "population": population, "below": below,
+        "percent": round(float(100 * ratio), 1),
+        "margin90": round(100 * sqrt(variance) / population, 1),
+    }
+
+
+def poverty_counts(lines):
+    rows = csv.reader(lines, delimiter="|")
+    if next(rows, None) != ["GEO_ID", "B17001_E001", "B17001_M001", "B17001_E002", "B17001_M002"]:
+        raise ValueError("Expected B17001 total and below-poverty counts and margins")
+    geos = {"0400000US" + place: place for place in STATES}
+    geos["0100000US"] = "US"
+    result = {}
+    for geo, *fields in rows:
+        if geo not in geos or geos[geo] in result:
+            raise ValueError(f"Unexpected or duplicate B17001 geography {geo}")
+        if len(fields) != 4 or not all(field.isdecimal() for field in fields):
+            raise ValueError(f"Missing or invalid B17001 values for {geo}")
+        result[geos[geo]] = poverty_ratio(*map(int, fields))
+    return result
+
+
 def profile(jobs, national):
     total = jobs[TOTAL]
     industries = {}
@@ -126,6 +158,27 @@ def build(counts, context):
             record["observation"] = None
         record["poverty"] = context[place]
         places[place] = record
+    return places
+
+
+def observations(counts, context):
+    """Keep only the selected sector and its published US comparator."""
+    places = build(counts, context)
+    for record in places.values():
+        industries = record.pop("industries")
+        selected = record["observation"]
+        if selected is None:
+            continue
+        code = selected["code"]
+        sector = industries[code]
+        reference = counts["US"].get(code)
+        selected.update(
+            jobs=sector["jobs"], sharePercent=round(sector["sharePercent"], 2),
+            gapPoints=round(sector["gapPoints"], 2) if reference is not None else None,
+            usJobs=reference,
+            usSharePercent=round(100 * reference / counts["US"][TOTAL], 2)
+            if reference is not None else None,
+        )
     return places
 
 
