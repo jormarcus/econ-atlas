@@ -1,0 +1,206 @@
+{
+  "edition": "2026-12",
+  "retrieved": "2026-12-28",
+  "sha256": "563af0d813a64668f657e07a5da46dffebac8f4cb27dffb5b8eada099fda775c",
+  "sources": {
+    "acs": "https://api.censusreporter.org/1.0/data/show/acs2024_1yr?table_ids=B{}&geo_ids=040%7C01000US,01000US",
+    "price": "https://apps.bea.gov/regional/zip/SARPP.zip",
+    "spending": "https://apps.bea.gov/regional/zip/SAPCE.zip",
+    "edu": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/elsec24_sumtables.xlsx"
+  },
+  "geography": "50 states, DC and US",
+  "measures": {
+    "income": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "USD per household per year",
+      "series": "B19013_001 estimate"
+    },
+    "incomeError": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "USD per household per year",
+      "series": "B19013_001 90% MOE"
+    },
+    "rent": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "USD per month",
+      "series": "B25064_001 estimate"
+    },
+    "rentError": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "USD per month",
+      "series": "B25064_001 90% MOE"
+    },
+    "burden": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "percent of income",
+      "series": "B25071_001 estimate"
+    },
+    "burdenError": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "percent of income",
+      "series": "B25071_001 90% MOE"
+    },
+    "home": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "USD per owner-occupied home",
+      "series": "B25077_001 estimate"
+    },
+    "homeError": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "USD per owner-occupied home",
+      "series": "B25077_001 90% MOE"
+    },
+    "tax": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "USD per year",
+      "series": "B25103_001 estimate"
+    },
+    "taxError": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "USD per year",
+      "series": "B25103_001 90% MOE"
+    },
+    "owners": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "percent",
+      "series": "B25003 002 / 001"
+    },
+    "degree": {
+      "source": "acs",
+      "period": "2024 ACS 1-year",
+      "unit": "percent",
+      "series": "B15003 sum(022\u2013025) / 001"
+    },
+    "prices": {
+      "source": "price",
+      "period": "2025",
+      "unit": "index US=100",
+      "series": "SARPP line 1"
+    },
+    "school": {
+      "source": "edu",
+      "period": "FY 2024",
+      "unit": "USD per pupil",
+      "series": "Table 8 column C"
+    },
+    "instruction": {
+      "source": "edu",
+      "period": "FY 2024",
+      "unit": "USD per pupil",
+      "series": "Table 8 column F"
+    },
+    "support": {
+      "source": "edu",
+      "period": "FY 2024",
+      "unit": "USD per pupil",
+      "series": "Table 8 column I"
+    },
+    "total": {
+      "source": "spending",
+      "period": "2025",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 1"
+    },
+    "totalPrior": {
+      "source": "spending",
+      "period": "2024",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 1"
+    },
+    "food": {
+      "source": "spending",
+      "period": "2025",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 9"
+    },
+    "foodPrior": {
+      "source": "spending",
+      "period": "2024",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 9"
+    },
+    "housing": {
+      "source": "spending",
+      "period": "2025",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 15"
+    },
+    "housingPrior": {
+      "source": "spending",
+      "period": "2024",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 15"
+    },
+    "health": {
+      "source": "spending",
+      "period": "2025",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 16"
+    },
+    "healthPrior": {
+      "source": "spending",
+      "period": "2024",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 16"
+    },
+    "transit": {
+      "source": "spending",
+      "period": "2025",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 17"
+    },
+    "transitPrior": {
+      "source": "spending",
+      "period": "2024",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 17"
+    },
+    "fuel": {
+      "source": "spending",
+      "period": "2025",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 11"
+    },
+    "fuelPrior": {
+      "source": "spending",
+      "period": "2024",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 11"
+    },
+    "clothing": {
+      "source": "spending",
+      "period": "2025",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 10"
+    },
+    "clothingPrior": {
+      "source": "spending",
+      "period": "2024",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 10"
+    },
+    "recreation": {
+      "source": "spending",
+      "period": "2025",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 18"
+    },
+    "recreationPrior": {
+      "source": "spending",
+      "period": "2024",
+      "unit": "current USD per person",
+      "series": "SAPCE2 line 18"
+    }
+  }
+}
