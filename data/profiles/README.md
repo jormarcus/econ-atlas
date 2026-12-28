@@ -9,23 +9,27 @@ python3 -B scripts/profile_sources.py --observations data/profiles/2026-12-28 --
 python3 -B -m unittest discover -s tests -p test_profiles.py
 ```
 
-The tests compare the rebuild byte for byte and independently check counts, selection, shares, gaps and poverty arithmetic against the extracts. Keep each revision in a fresh directory. The checks establish consistency with the staged files. Replaying the original area files and Census summary file reproduced both extracts byte for byte. Agency publication dates, latest-release status, revisions and redistribution terms still need review before publication.
+The tests compare the rebuild byte for byte and independently check counts, selection, shares, gaps and poverty arithmetic against the extracts. Keep each revision in a fresh directory. The checks establish consistency with the staged files. Replaying the original area files and Census summary file reproduced both extracts byte for byte. The [profile release review](../../docs/research/profile-release.md) clears these two measures for integration with the specified labels, coverage notes and credits. The latest common year at retrieval was 2025. BLS published final annual averages on August 28, 2026. Census released the one-year estimates and Summary File on October 29, 2026.
 
 ### Private employment
 
 The [QCEW extract](2026-12-28/qcew.csv) uses the BLS 2025 annual area files. Substitute the two-digit FIPS code or US for `{}` in the URL template. See the [US file](https://data.bls.gov/cew/data/api/2025/a/area/US000.csv), [Indiana file](https://data.bls.gov/cew/data/api/2025/a/area/18000.csv) and [annual layout](https://www.bls.gov/cew/about-data/downloadable-file-layouts/annual/naics-based-annual-layout.htm).
 
-All 52 private totals are positive and disclosed. The 1,039 rows include 135 suppressed sectors. DC lacks code 21 entirely. The 136 gaps affect 22 places. All 19 tracked US sectors are available. Each state and DC has a qualifying specialization among disclosed sectors. Missing sectors could change the selection. The US record supplies the national `privateJobs` denominator and has a null observation.
+All 52 private totals are positive and disclosed. The 1,039 data rows include 52 totals and 135 sector rows flagged `N` (suppressed). Treat flagged zeros as unavailable. DC lacks code 21 entirely. The 136 gaps affect 22 places. All 19 tracked US sectors are available. Each state and DC has a qualifying specialization among disclosed sectors. Show the missing sectors for each affected place. Missing sectors could change the selection. The US record supplies the national `privateJobs` denominator and has a null observation.
 
 The selected sector carries local and US annual average job counts, their shares and the local minus US gap in percentage points. Selection uses exact ratios. Shares and gaps are rounded independently to two decimals. Indiana has 517,571 manufacturing jobs out of 2,790,648 private jobs, or 18.55%. The US has 12,579,906 out of 133,160,274, or 9.45%. The gap is 9.10 points. See the selection rules below.
 
 ### Poverty
 
-The [poverty extract](2026-12-28/poverty.dat) uses the Census Bureau's [2025 ACS one-year summary file](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat) and [B17001 definitions](https://api.census.gov/data/2025/acs/acs1/groups/B17001.html). The US geography is `0100000US` and state IDs start with `0400000US`. The denominator is the population for whom poverty status is determined (E001). The numerator is the subset below the poverty level in the past 12 months (E002). M001 and M002 are the respective 90% margins in people.
+The [poverty extract](2026-12-28/poverty.dat) uses the Census Bureau's [2025 ACS one-year summary file](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat) and [B17001 definitions](https://api.census.gov/data/2025/acs/acs1/groups/B17001.html). The US geography is `0100000US` and state IDs start with `0400000US`. The [table universe](https://data.census.gov/table/ACSDT1Y2025.B17001) and denominator are the population for whom poverty status is determined (E001). The numerator is the subset below the poverty level in the past 12 months (E002). M001 and M002 are the respective 90% margins in people.
 
 For numerator N, denominator D and margins MN and MD, the estimated percent is 100 × p where p = N / D. The derived 90% margin in percentage points is 100 × √(MN² − p² × MD²) / D. If the radicand is negative, use the conservative ratio formula with addition inside the square root. All 52 rows used subtraction. See the Census Bureau's [ACS handbook, appendix 3](https://www.census.gov/content/dam/Census/library/publications/2020/acs/acs_general_handbook_2020.pdf).
 
-The percentage and margin are rounded independently to one decimal. Use the source counts and margins for further calculations. These approximations reflect sampling uncertainty. A state and the US overlap geographically, so a difference alone cannot establish statistical significance. Missing rows, invalid counts and unavailable margins stop the rebuild.
+Label the result as people below the poverty level in the past 12 months, with the 90% margin in percentage points. The percentage and margin are rounded independently to one decimal. Use the source counts and margins for further calculations. These approximations reflect sampling uncertainty. A state and the US overlap geographically, so a difference alone cannot establish statistical significance. Missing rows, invalid counts and unavailable margins stop the rebuild.
+
+## Source credits
+
+Credit the U.S. Bureau of Labor Statistics for 2025 QCEW annual private employment by area and industry and the U.S. Census Bureau for the 2025 ACS one-year Summary File, Detailed Table B17001. Both were retrieved December 28, 2026. Identify Econ Atlas as the source of the shares, gaps, sector selection, poverty percentage and approximate margin. See [BLS reuse guidance](https://www.bls.gov/opub/copyright-information.htm) and [Census citation guidance](https://www.census.gov/about/policies/citation.html).
 
 ## Separate S1701 importer
 
