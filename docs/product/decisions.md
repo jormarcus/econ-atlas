@@ -41,3 +41,9 @@ Reader outcomes are still unknown. Keep the first edition in review and the defa
 ### Parallel delivery review · 2026-12-28
 
 At `4bfe65d`, the owner prioritized publication checks, labor verification and map accessibility. Industry, poverty and California rail research can proceed independently. Keep the Washington–Indiana opening and collection off. No new visitor evidence is available. Follow the [task register](../plans/004-delivery.md) for acceptance. Hold unsupported figures and retain the dated edition if refresh checks fail. Review reader outcomes by 2027-01-25.
+
+### 2026-12-28 · Second December candidate
+
+At `e71a0b1` the owner approved `2026-12-r2` for evaluation. Keep Washington and Indiana rent and income share as the opening. Retain working `2026-12` links with their original values and sources. Verify 2025 ACS estimates, margins, changed degree codes and terms for 52 places, November labor endpoints and preliminary flags, industry suppression, poverty uncertainty, ranks, links, Back and failed refresh recovery. Hold unverified projects. Check Massachusetts, DC and RI with touch and enlarged text. Keep shared collection off.
+
+This is a candidate. Public release requires source clearance, independent QA and four of five observed readers explaining both rent measures and changing a state unaided. Repeated confusion blocks release. Check count versus share and milestone versus forecast when shown. The study has no reported participants yet. Keep the previous edition available on failure. Record aggregate results and revisit by 2027-01-25.
