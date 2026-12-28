@@ -338,6 +338,7 @@ export type View = {
   story: string;
   ranking?: "high" | "low";
   sources?: boolean;
+  industry?: boolean;
 };
 export const initial: View = {
   a: "WA",
@@ -358,7 +359,8 @@ export function unavailableEdition(hash: string) {
 export function link(v: View) {
   const path = [v.edition ?? edition, v.a, v.b, v.tab, v.id];
   if (v.story) path.push(v.story);
-  const detail = [v.ranking, v.sources && "sources"].filter(Boolean);
+  const profile = v.edition === review && (v.a === "US" || v.b === "US");
+  const detail = [v.ranking, v.sources && "sources", profile && v.industry && "industry"].filter(Boolean);
   return "#" + path.join("/") + (detail.length ? "?" + detail.join("&") : "");
 }
 export function parse(hash: string): View {
@@ -386,6 +388,8 @@ export function parse(hash: string): View {
     b,
     tab,
     id,
+    ...(date === review && (a === "US" || b === "US") && options.includes("industry")
+      ? { industry: true } : {}),
     ...(options.includes("sources") && { sources: true }),
     ...(ranking && { ranking }),
     story:
@@ -394,7 +398,10 @@ export function parse(hash: string): View {
 }
 export function replace(v: View, k: string, left = false) {
   const [a, b] = left ? [k, v.b] : [v.a, k];
-  return { ...v, ...(a === b ? { a: v.b, b: v.a } : { a, b }), story: "" };
+  if (a === b) return { ...v, a: v.b, b: v.a, story: "" };
+  const next = { ...v, a, b, story: "" };
+  if (a !== v.a || b !== v.b) delete next.industry;
+  return next;
 }
 
 export function alternative({ a, b, tab, id, edition: date }: View) {

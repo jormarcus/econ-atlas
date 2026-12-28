@@ -103,3 +103,14 @@ test("search and recent measures respect the edition and retain the question", (
   assert.deepEqual(recentPicks(raw, undefined, 3).map(p => p.id), ["rent"]);
   assert.deepEqual(recentPicks(raw, review, 31 * 86400000), []);
 });
+
+test("only candidate profiles restore the industry explanation", () => {
+  const url = "#2026-12-r2/IN/US/Overview/income?high&sources&industry";
+  const profile = parse(url);
+  assert.equal(profile.industry, true);
+  assert.equal(link(profile), url);
+  assert.equal(replace(profile, "OH", true).industry, undefined);
+  assert.equal(replace(profile, "IN").industry, true);
+  assert.equal(parse(url.replace("US", "OH")).industry, undefined);
+  assert.equal(parse(url.replace("-r2", "")).industry, undefined);
+});

@@ -9,7 +9,11 @@ function povertyRate(value: { percent: number; margin90: number } | null) {
     : "unavailable"
 }
 
-export default function ProfileContext({ code }: { code: string }) {
+export default function ProfileContext({ code, expanded, toggle }: {
+  code: string
+  expanded: boolean
+  toggle: () => void
+}) {
   const profile = profileFor(code)
   if (!profile) return <p>Profile unavailable for this place.</p>
 
@@ -32,8 +36,8 @@ export default function ProfileContext({ code }: { code: string }) {
               <> The difference from the US was <strong>{gapPoints > 0 ? "+" : ""}{gapPoints.toFixed(2)} percentage points</strong>.</>
             )}
           </p>
-          <details key={code}>
-            <summary>How common are {industry.toLowerCase()} jobs?</summary>
+          <details key={code} open={expanded}>
+            <summary onClick={(event) => { event.preventDefault(); toggle() }}>How common are {industry.toLowerCase()} jobs?</summary>
             <p>
               In {name}, {count.format(stateJobs.count)} of {count.format(stateJobs.total)}
               {" "}private jobs were in {industry.toLowerCase()}.

@@ -379,7 +379,12 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
         </button>
       )}
       {profile && edition === review && (
-        <ProfileContext key={profile} code={profile} />
+        <ProfileContext
+          key={profile}
+          code={profile}
+          expanded={!!view.industry}
+          toggle={() => go({ ...view, industry: !view.industry })}
+        />
       )}
       <details open={!!view.ranking}>
         <summary
@@ -456,6 +461,10 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
             </a>{" · "}
             <a href={labor.url} target="_blank" rel="noreferrer">
               {labor.national} ↗
+            </a>
+            <br />
+            <a href="/data/labor/2026-12-28.json" download>
+              Download November 2026 BLS tables (JSON)
             </a>
           </p>
         )}
