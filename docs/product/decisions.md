@@ -23,3 +23,11 @@ Jordan chose the [desktop](../design/screenshots/compare/Compare.png) and [phone
 ## How to update this record
 
 For each product review append a dated decision with the page, evidence period and coverage, proposed or shipped change, success measure, reversal condition and next review. If evidence is insufficient, record the gap and keep the default. Link the relevant plan or release. Keep raw searches and visitor identifiers out of the repo.
+
+## 2026-12-28 · PR #4 review at 5d13f52
+
+The owner holds acceptance. Keep the opening pair, artwork and layout. Code review found a zero-looking growth gap, a missed ACS interval overlap, searches that lose context and unavailable editions that silently reset. No visitor report exists. These failures justify corrections without changing defaults.
+
+Before accepting, reproduce the common year and rent arithmetic, check all 52 places and exclude the US from ranks. Test touching intervals, ties, declines, named missing estimates and a usable alternative. Restore places, question, initiative, rankings and sources with links and Back. Offer the current edition explicitly. Distinguish ambiguous, unsupported and unknown searches. Remember only chosen measures locally, including US comparisons. Keep collection off.
+
+Check the selectors, map, swap, reset, both project timelines and trend fallback with keyboard, narrow layouts and enlarged text. Require four of five readers to distinguish rent from its income share and replace a state unaided. Review by 2027-01-25 and every four comparable weeks thereafter using [Plan 004](../plans/active/004_state-comparison.plan.md). Record coverage, denominator, hypothesis and outcome here. Reverse changes that impair comprehension or fail their intended measure. Hold defaults without evidence.
