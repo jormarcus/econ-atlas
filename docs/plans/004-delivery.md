@@ -6,16 +6,16 @@ Base `4bfe65d` includes the merged first edition. Track implementation separatel
 
 | Task | Status | Evidence required to close |
 | --- | --- | --- |
-| A · Publication checks | In progress | Reject inconsistent periods, units, coverage and invalid values. Reproduce arithmetic, preserve revisions and demonstrate recovery after failure. |
-| B · Labor | In progress | Verify comparable BLS endpoints and units for all states, DC and the US. Include zero, declines and revisions. Require both LAUS endpoints before showing percentage-point change. |
-| C · Industry and poverty | In progress | Verify QCEW common year and private denominators, suppressed cells, 5% threshold, tie and fallback. Check ACS poverty universe and uncertainty. |
-| D · Map | In progress | Test seams, target overlap and small states against the frosted artwork. Separate reproducible defects from unverified borders. |
-| E · California rail | In progress | Reconstruct segment scope, dates, revisions, funding, spending and verified events from dated sources. Require a second reading and estimate upkeep before publication. |
-| F · Release review | Waiting on A–C | Check agency release dates, latest common periods, rights, national estimates and revision policy. Verify each label, source note and edition link against the data before scheduling refreshes. |
-| G · Profiles and trends | Waiting on verified B and C series | Show counts and shares, profile poverty context, payroll and supported unemployment changes. Preserve the question, dated links and missing-value alternatives. Check interpretation before expansion. |
-| H · Accessibility | Waiting on D for fixes | Recheck reported defects on physical phones, including DC and neighboring states. Test keyboard, enlarged text and selectors. Preserve approved artwork and provide desktop and phone captures for visible changes. |
+| A · Publication checks | Implemented · `10ec7fc`, `2c0f350` | Reject inconsistent periods, units, coverage and invalid values. Reproduce arithmetic, preserve revisions and demonstrate recovery after failure. |
+| B · Labor | Verified · `867b364` and 418 API matches | Verify comparable BLS endpoints and units for all states, DC and the US. Include zero, declines and revisions. Require both LAUS endpoints before showing percentage-point change. |
+| C · Industry and poverty | Rebuilt · `8684bc1`, publication held for F | Verify QCEW common year and private denominators, suppressed cells, 5% threshold, tie and fallback. Check ACS poverty universe and uncertainty. |
+| D · Map | [Audited](../research/map-coverage.md) · `f4c5575`, fixes in H | Test seams, target overlap and small states against the frosted artwork. Separate reproducible defects from unverified borders. |
+| E · California rail | [Research complete](../research/california-rail.md) · `8c87019`, second reading pending | Reconstruct segment scope, dates, revisions, funding, spending and verified events from dated sources. Require a second reading and estimate upkeep before publication. |
+| F · Release review | [Held](../research/comparison-release-review.md) · migrate ACS to 2025 and confirm terms | Check agency release dates, latest common periods, rights, national estimates and revision policy. Verify each label, source note and edition link against the data before scheduling refreshes. |
+| G · Profiles and trends | November labor ready for edition work. Profiles await F | Show counts and shares, profile poverty context, payroll and supported unemployment changes. Preserve the question, dated links and missing-value alternatives. Check interpretation before expansion. |
+| H · Accessibility | Pin fix in review. Massachusetts touch and polygon gaps open | Recheck reported defects on physical phones, including DC and neighboring states. Test keyboard, enlarged text and selectors. Preserve approved artwork and provide desktop and phone captures for visible changes. |
 | I · Reader study | Open | Follow the protocol below. Review by 2027-01-25. |
-| J · Independent QA | Pending integration | Review a pinned revision read-only. Run cloud tests and build, check arithmetic, ties, missing values, ranks, search privacy and link restoration. Record any untested gates. |
+| J · Independent QA | Data review at `4ca9d4b`, integrated gate pending | Review a pinned revision read-only. Run cloud tests and build, check arithmetic, ties, missing values, ranks, search privacy and link restoration. Record any untested gates. |
 
 ## Reader protocol
 
