@@ -93,7 +93,6 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
             <span
               key={p.k}
               className={close && i === 0 ? "pin raised" : "pin"}
-              onClick={(event) => event.stopPropagation()}
               style={{
                 background: p.k === a ? "#154da9" : "#006f68",
                 left: p.x + "%",
