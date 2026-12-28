@@ -49,3 +49,9 @@ At `e71a0b1` the owner approved `2026-12-r2` for evaluation. Keep Washington and
 ### 2026-12-28 · Acceptance clarification
 
 Jordan confirmed there are no observations and asked to keep the candidate in review. Reader sessions and physical-phone testing are optional. This supersedes the earlier reader threshold and physical-device gate. Do not count automated checks as human observations or infer demand. Technical acceptance requires reproducible sources, correct edition links and Back, keyboard and enlarged-text checks, targeted mobile browser tests, a build and independent review on a pinned revision. Keep the original default until the release decision. Hold unsupported rail claims separately. Keep shared collection off.
+
+### 2026-12-28 · Candidate evidence and holds
+
+Use the 2025 Census and November labor data on r2 links. Keep industry and poverty context on state versus US profiles. Dated inputs reproduced across all 52 places. The $686 monthly rent difference clears the conservative comparison check, while the two rent-share intervals overlap. Explain both on the opening. Retain the first edition for existing links and reverse any update that loses its evidence, mislabels an estimate or changes an explicit comparison.
+
+The second California rail review confirmed a distinction between a civil contract milestone and planned service. Hold the story while direct local extracts are unavailable. The 2026-11-30 track start remains unverified. No shared search report exists. Keep defaults stable and revisit the [delivery register](../plans/004-delivery.md) at the next release review. See the [rail review](../research/california-rail.md) for the next evidence check.
