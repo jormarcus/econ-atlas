@@ -554,6 +554,24 @@ form > button {
     border-top: 2px solid white;
   }
 }
+/* The Indiana badge can cover the Michigan anchor on narrow maps.
+   Reuse the leader when the pair does not already need one. */
+@media (max-width: 380px) {
+  #map:not(:has(.raised)) .pin[data-state="IN"] {
+    margin-top: -28px;
+  }
+  #map:not(:has(.raised)) .pin[data-state="IN"]::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    height: 28px;
+    border-left: 2px solid white;
+  }
+  #map:not(:has(.raised)) .pin[data-state="IN"]::after {
+    bottom: -32px;
+  }
+}
 .pin.raised {
   margin-top: -28px;
 }

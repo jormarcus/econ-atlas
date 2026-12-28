@@ -29,7 +29,7 @@ export default function ProfileContext({ code }: { code: string }) {
               ? <> The US share was <strong>{usJobs.share.toFixed(2)}%</strong>.</>
               : " The US share is unavailable."}
             {gapPoints != null && (
-              <> {name} minus US: <strong>{gapPoints > 0 ? "+" : ""}{gapPoints.toFixed(2)} percentage points</strong>.</>
+              <> The difference from the US was <strong>{gapPoints > 0 ? "+" : ""}{gapPoints.toFixed(2)} percentage points</strong>.</>
             )}
           </p>
           <details key={code}>
