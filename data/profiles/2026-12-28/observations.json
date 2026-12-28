@@ -1,0 +1,1211 @@
+{
+  "sources": {
+    "qcew": {
+      "year": 2025,
+      "retrieved": "2026-12-28",
+      "url": "https://data.bls.gov/cew/data/api/2025/a/area/{}000.csv",
+      "input": "qcew.csv",
+      "sha256": "8c6bf76c5fc62fe22abdfffa7710f8ab0c82feb04540675fcb6b2ed3a32c6dab"
+    },
+    "acs": {
+      "year": 2025,
+      "retrieved": "2026-12-28",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat",
+      "input": "poverty.dat",
+      "sha256": "936bf95d2176d4389e70c473a191a227ccf2fbf604896660093f3bf39ebee5dd",
+      "table": "B17001"
+    }
+  },
+  "places": {
+    "01": {
+      "privateJobs": 1721931,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 284216,
+        "sharePercent": 16.51,
+        "gapPoints": 7.06,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 5049163,
+        "below": 741146,
+        "percent": 14.7,
+        "margin90": 0.6
+      }
+    },
+    "02": {
+      "privateJobs": 257911,
+      "missingLocal": [
+        "11",
+        "23",
+        "31-33",
+        "51",
+        "52",
+        "53",
+        "71",
+        "72",
+        "81"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "21",
+        "jobs": 13099,
+        "sharePercent": 5.08,
+        "gapPoints": 4.65,
+        "usJobs": 570806,
+        "usSharePercent": 0.43
+      },
+      "poverty": {
+        "population": 718873,
+        "below": 78839,
+        "percent": 11.0,
+        "margin90": 1.2
+      }
+    },
+    "04": {
+      "privateJobs": 2826668,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "23",
+        "jobs": 223800,
+        "sharePercent": 7.92,
+        "gapPoints": 1.72,
+        "usJobs": 8251002,
+        "usSharePercent": 6.2
+      },
+      "poverty": {
+        "population": 7463258,
+        "below": 880096,
+        "percent": 11.8,
+        "margin90": 0.5
+      }
+    },
+    "05": {
+      "privateJobs": 1107824,
+      "missingLocal": [
+        "21",
+        "22",
+        "23",
+        "42",
+        "51",
+        "81"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 158956,
+        "sharePercent": 14.35,
+        "gapPoints": 4.9,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 3027177,
+        "below": 454985,
+        "percent": 15.0,
+        "margin90": 0.7
+      }
+    },
+    "06": {
+      "privateJobs": 15538140,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 2960566,
+        "sharePercent": 19.05,
+        "gapPoints": 1.78,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 38634955,
+        "below": 4397101,
+        "percent": 11.4,
+        "margin90": 0.2
+      }
+    },
+    "08": {
+      "privateJobs": 2432727,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "54",
+        "jobs": 290832,
+        "sharePercent": 11.95,
+        "gapPoints": 3.88,
+        "usJobs": 10750955,
+        "usSharePercent": 8.07
+      },
+      "poverty": {
+        "population": 5892420,
+        "below": 540905,
+        "percent": 9.2,
+        "margin90": 0.4
+      }
+    },
+    "09": {
+      "privateJobs": 1468253,
+      "missingLocal": [
+        "11",
+        "21",
+        "23",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 300225,
+        "sharePercent": 20.45,
+        "gapPoints": 3.18,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 3585734,
+        "below": 326434,
+        "percent": 9.1,
+        "margin90": 0.6
+      }
+    },
+    "10": {
+      "privateJobs": 412488,
+      "missingLocal": [
+        "11",
+        "21",
+        "22",
+        "23",
+        "42",
+        "51",
+        "81"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "52",
+        "jobs": 43258,
+        "sharePercent": 10.49,
+        "gapPoints": 5.74,
+        "usJobs": 6316381,
+        "usSharePercent": 4.74
+      },
+      "poverty": {
+        "population": 1035838,
+        "below": 98483,
+        "percent": 9.5,
+        "margin90": 1.1
+      }
+    },
+    "11": {
+      "privateJobs": 514275,
+      "missingLocal": [
+        "11",
+        "21",
+        "22",
+        "23",
+        "31-33",
+        "42",
+        "48-49",
+        "51",
+        "52",
+        "53",
+        "71",
+        "72"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "54",
+        "jobs": 115138,
+        "sharePercent": 22.39,
+        "gapPoints": 14.31,
+        "usJobs": 10750955,
+        "usSharePercent": 8.07
+      },
+      "poverty": {
+        "population": 664082,
+        "below": 105481,
+        "percent": 15.9,
+        "margin90": 1.9
+      }
+    },
+    "12": {
+      "privateJobs": 8814642,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "44-45",
+        "jobs": 1149476,
+        "sharePercent": 13.04,
+        "gapPoints": 1.48,
+        "usJobs": 15391082,
+        "usSharePercent": 11.56
+      },
+      "poverty": {
+        "population": 22986513,
+        "below": 2563194,
+        "percent": 11.2,
+        "margin90": 0.3
+      }
+    },
+    "13": {
+      "privateJobs": 4206571,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "48-49",
+        "jobs": 264722,
+        "sharePercent": 6.29,
+        "gapPoints": 1.32,
+        "usJobs": 6618917,
+        "usSharePercent": 4.97
+      },
+      "poverty": {
+        "population": 11022299,
+        "below": 1355056,
+        "percent": 12.3,
+        "margin90": 0.4
+      }
+    },
+    "15": {
+      "privateJobs": 520492,
+      "missingLocal": [
+        "11",
+        "21",
+        "31-33",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "72",
+        "jobs": 106431,
+        "sharePercent": 20.45,
+        "gapPoints": 9.84,
+        "usJobs": 14119799,
+        "usSharePercent": 10.6
+      },
+      "poverty": {
+        "population": 1399781,
+        "below": 130762,
+        "percent": 9.3,
+        "margin90": 0.7
+      }
+    },
+    "16": {
+      "privateJobs": 748579,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "23",
+        "jobs": 72070,
+        "sharePercent": 9.63,
+        "gapPoints": 3.43,
+        "usJobs": 8251002,
+        "usSharePercent": 6.2
+      },
+      "poverty": {
+        "population": 1979471,
+        "below": 192162,
+        "percent": 9.7,
+        "margin90": 0.7
+      }
+    },
+    "17": {
+      "privateJobs": 5244962,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 569734,
+        "sharePercent": 10.86,
+        "gapPoints": 1.42,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 12424868,
+        "below": 1424283,
+        "percent": 11.5,
+        "margin90": 0.3
+      }
+    },
+    "18": {
+      "privateJobs": 2790648,
+      "missingLocal": [
+        "21",
+        "22",
+        "23",
+        "42",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 517571,
+        "sharePercent": 18.55,
+        "gapPoints": 9.1,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 6780884,
+        "below": 807140,
+        "percent": 11.9,
+        "margin90": 0.4
+      }
+    },
+    "19": {
+      "privateJobs": 1308323,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 216451,
+        "sharePercent": 16.54,
+        "gapPoints": 7.1,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 3136839,
+        "below": 346480,
+        "percent": 11.0,
+        "margin90": 0.5
+      }
+    },
+    "20": {
+      "privateJobs": 1185542,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 173891,
+        "sharePercent": 14.67,
+        "gapPoints": 5.22,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 2891277,
+        "below": 294734,
+        "percent": 10.2,
+        "margin90": 0.5
+      }
+    },
+    "21": {
+      "privateJobs": 1693812,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 252133,
+        "sharePercent": 14.89,
+        "gapPoints": 5.44,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 4483306,
+        "below": 714123,
+        "percent": 15.9,
+        "margin90": 0.5
+      }
+    },
+    "22": {
+      "privateJobs": 1622176,
+      "missingLocal": [
+        "11",
+        "21",
+        "22",
+        "23",
+        "31-33",
+        "42",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "44-45",
+        "jobs": 212707,
+        "sharePercent": 13.11,
+        "gapPoints": 1.55,
+        "usJobs": 15391082,
+        "usSharePercent": 11.56
+      },
+      "poverty": {
+        "population": 4495160,
+        "below": 812681,
+        "percent": 18.1,
+        "margin90": 0.8
+      }
+    },
+    "23": {
+      "privateJobs": 549511,
+      "missingLocal": [
+        "21",
+        "22",
+        "23",
+        "48-49",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 113852,
+        "sharePercent": 20.72,
+        "gapPoints": 3.45,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 1370517,
+        "below": 135814,
+        "percent": 9.9,
+        "margin90": 0.6
+      }
+    },
+    "24": {
+      "privateJobs": 2230259,
+      "missingLocal": [
+        "11",
+        "21",
+        "31-33",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "54",
+        "jobs": 273720,
+        "sharePercent": 12.27,
+        "gapPoints": 4.2,
+        "usJobs": 10750955,
+        "usSharePercent": 8.07
+      },
+      "poverty": {
+        "population": 6137038,
+        "below": 590631,
+        "percent": 9.6,
+        "margin90": 0.4
+      }
+    },
+    "25": {
+      "privateJobs": 3184467,
+      "missingLocal": [
+        "11",
+        "21",
+        "22",
+        "23",
+        "48-49",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 658441,
+        "sharePercent": 20.68,
+        "gapPoints": 3.41,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 6916681,
+        "below": 679870,
+        "percent": 9.8,
+        "margin90": 0.4
+      }
+    },
+    "26": {
+      "privateJobs": 3819548,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 582935,
+        "sharePercent": 15.26,
+        "gapPoints": 5.81,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 9914208,
+        "below": 1252598,
+        "percent": 12.6,
+        "margin90": 0.4
+      }
+    },
+    "27": {
+      "privateJobs": 2548333,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 533801,
+        "sharePercent": 20.95,
+        "gapPoints": 3.68,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 5711052,
+        "below": 515019,
+        "percent": 9.0,
+        "margin90": 0.4
+      }
+    },
+    "28": {
+      "privateJobs": 942660,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 138766,
+        "sharePercent": 14.72,
+        "gapPoints": 5.27,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 2862370,
+        "below": 516582,
+        "percent": 18.0,
+        "margin90": 0.7
+      }
+    },
+    "29": {
+      "privateJobs": 2483283,
+      "missingLocal": [
+        "11",
+        "21",
+        "23",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 281886,
+        "sharePercent": 11.35,
+        "gapPoints": 1.9,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 6100547,
+        "below": 703944,
+        "percent": 11.5,
+        "margin90": 0.4
+      }
+    },
+    "30": {
+      "privateJobs": 427082,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "72",
+        "jobs": 60168,
+        "sharePercent": 14.09,
+        "gapPoints": 3.48,
+        "usJobs": 14119799,
+        "usSharePercent": 10.6
+      },
+      "poverty": {
+        "population": 1119906,
+        "below": 123916,
+        "percent": 11.1,
+        "margin90": 0.8
+      }
+    },
+    "31": {
+      "privateJobs": 853689,
+      "missingLocal": [
+        "11",
+        "21",
+        "22",
+        "42",
+        "48-49"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 102692,
+        "sharePercent": 12.03,
+        "gapPoints": 2.58,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 1968016,
+        "below": 200232,
+        "percent": 10.2,
+        "margin90": 0.7
+      }
+    },
+    "32": {
+      "privateJobs": 1394215,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "72",
+        "jobs": 314503,
+        "sharePercent": 22.56,
+        "gapPoints": 11.95,
+        "usJobs": 14119799,
+        "usSharePercent": 10.6
+      },
+      "poverty": {
+        "population": 3241544,
+        "below": 370875,
+        "percent": 11.4,
+        "margin90": 0.6
+      }
+    },
+    "33": {
+      "privateJobs": 605591,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "44-45",
+        "jobs": 89522,
+        "sharePercent": 14.78,
+        "gapPoints": 3.22,
+        "usJobs": 15391082,
+        "usSharePercent": 11.56
+      },
+      "poverty": {
+        "population": 1375021,
+        "below": 84687,
+        "percent": 6.2,
+        "margin90": 0.6
+      }
+    },
+    "34": {
+      "privateJobs": 3704796,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "48-49",
+        "jobs": 233342,
+        "sharePercent": 6.3,
+        "gapPoints": 1.33,
+        "usJobs": 6618917,
+        "usSharePercent": 4.97
+      },
+      "poverty": {
+        "population": 9382564,
+        "below": 817486,
+        "percent": 8.7,
+        "margin90": 0.4
+      }
+    },
+    "35": {
+      "privateJobs": 690919,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "72",
+        "jobs": 88578,
+        "sharePercent": 12.82,
+        "gapPoints": 2.22,
+        "usJobs": 14119799,
+        "usSharePercent": 10.6
+      },
+      "poverty": {
+        "population": 2086495,
+        "below": 324248,
+        "percent": 15.5,
+        "margin90": 0.8
+      }
+    },
+    "36": {
+      "privateJobs": 8364122,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 1884112,
+        "sharePercent": 22.53,
+        "gapPoints": 5.26,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 19494314,
+        "below": 2686029,
+        "percent": 13.8,
+        "margin90": 0.3
+      }
+    },
+    "37": {
+      "privateJobs": 4219973,
+      "missingLocal": [
+        "11",
+        "21",
+        "23",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 461466,
+        "sharePercent": 10.94,
+        "gapPoints": 1.49,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 10908384,
+        "below": 1316451,
+        "percent": 12.1,
+        "margin90": 0.4
+      }
+    },
+    "38": {
+      "privateJobs": 353989,
+      "missingLocal": [
+        "22",
+        "48-49",
+        "51",
+        "71",
+        "72",
+        "81"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "42",
+        "jobs": 24165,
+        "sharePercent": 6.83,
+        "gapPoints": 2.29,
+        "usJobs": 6037213,
+        "usSharePercent": 4.53
+      },
+      "poverty": {
+        "population": 769513,
+        "below": 69137,
+        "percent": 9.0,
+        "margin90": 0.9
+      }
+    },
+    "39": {
+      "privateJobs": 4796137,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 675735,
+        "sharePercent": 14.09,
+        "gapPoints": 4.64,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 11598494,
+        "below": 1437642,
+        "percent": 12.4,
+        "margin90": 0.3
+      }
+    },
+    "40": {
+      "privateJobs": 1362967,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "44-45",
+        "jobs": 184497,
+        "sharePercent": 13.54,
+        "gapPoints": 1.98,
+        "usJobs": 15391082,
+        "usSharePercent": 11.56
+      },
+      "poverty": {
+        "population": 4003087,
+        "below": 577984,
+        "percent": 14.4,
+        "margin90": 0.5
+      }
+    },
+    "41": {
+      "privateJobs": 1692261,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 314889,
+        "sharePercent": 18.61,
+        "gapPoints": 1.34,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 4188083,
+        "below": 490120,
+        "percent": 11.7,
+        "margin90": 0.6
+      }
+    },
+    "42": {
+      "privateJobs": 5375570,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 1146795,
+        "sharePercent": 21.33,
+        "gapPoints": 4.06,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 12640589,
+        "below": 1419062,
+        "percent": 11.2,
+        "margin90": 0.3
+      }
+    },
+    "44": {
+      "privateJobs": 438005,
+      "missingLocal": [
+        "11",
+        "21",
+        "23",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "61",
+        "jobs": 23524,
+        "sharePercent": 5.37,
+        "gapPoints": 2.93,
+        "usJobs": 3246686,
+        "usSharePercent": 2.44
+      },
+      "poverty": {
+        "population": 1074962,
+        "below": 102428,
+        "percent": 9.5,
+        "margin90": 1.0
+      }
+    },
+    "45": {
+      "privateJobs": 1947536,
+      "missingLocal": [
+        "11",
+        "21",
+        "23",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 262216,
+        "sharePercent": 13.46,
+        "gapPoints": 4.02,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 5430173,
+        "below": 720328,
+        "percent": 13.3,
+        "margin90": 0.5
+      }
+    },
+    "46": {
+      "privateJobs": 383895,
+      "missingLocal": [
+        "11",
+        "21",
+        "22",
+        "23",
+        "48-49",
+        "51",
+        "52",
+        "53"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "44-45",
+        "jobs": 53919,
+        "sharePercent": 14.05,
+        "gapPoints": 2.49,
+        "usJobs": 15391082,
+        "usSharePercent": 11.56
+      },
+      "poverty": {
+        "population": 904677,
+        "below": 106660,
+        "percent": 11.8,
+        "margin90": 0.9
+      }
+    },
+    "47": {
+      "privateJobs": 2837182,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 354636,
+        "sharePercent": 12.5,
+        "gapPoints": 3.05,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 7153813,
+        "below": 901438,
+        "percent": 12.6,
+        "margin90": 0.4
+      }
+    },
+    "48": {
+      "privateJobs": 12064054,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "23",
+        "jobs": 901963,
+        "sharePercent": 7.48,
+        "gapPoints": 1.28,
+        "usJobs": 8251002,
+        "usSharePercent": 6.2
+      },
+      "poverty": {
+        "population": 31076147,
+        "below": 3944498,
+        "percent": 12.7,
+        "margin90": 0.3
+      }
+    },
+    "49": {
+      "privateJobs": 1473262,
+      "missingLocal": [
+        "11",
+        "22",
+        "23",
+        "42",
+        "51"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "54",
+        "jobs": 133317,
+        "sharePercent": 9.05,
+        "gapPoints": 0.98,
+        "usJobs": 10750955,
+        "usSharePercent": 8.07
+      },
+      "poverty": {
+        "population": 3483411,
+        "below": 300470,
+        "percent": 8.6,
+        "margin90": 0.6
+      }
+    },
+    "50": {
+      "privateJobs": 254712,
+      "missingLocal": [
+        "11",
+        "21",
+        "22",
+        "23",
+        "48-49",
+        "51",
+        "52",
+        "53",
+        "71",
+        "72",
+        "81"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 52353,
+        "sharePercent": 20.55,
+        "gapPoints": 3.28,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 621778,
+        "below": 57320,
+        "percent": 9.2,
+        "margin90": 0.8
+      }
+    },
+    "51": {
+      "privateJobs": 3404966,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "54",
+        "jobs": 464538,
+        "sharePercent": 13.64,
+        "gapPoints": 5.57,
+        "usJobs": 10750955,
+        "usSharePercent": 8.07
+      },
+      "poverty": {
+        "population": 8641926,
+        "below": 812739,
+        "percent": 9.4,
+        "margin90": 0.4
+      }
+    },
+    "53": {
+      "privateJobs": 3005728,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "51",
+        "jobs": 161260,
+        "sharePercent": 5.37,
+        "gapPoints": 3.22,
+        "usJobs": 2850904,
+        "usSharePercent": 2.14
+      },
+      "poverty": {
+        "population": 7869942,
+        "below": 810880,
+        "percent": 10.3,
+        "margin90": 0.4
+      }
+    },
+    "54": {
+      "privateJobs": 560986,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "62",
+        "jobs": 136740,
+        "sharePercent": 24.37,
+        "gapPoints": 7.1,
+        "usJobs": 22997661,
+        "usSharePercent": 17.27
+      },
+      "poverty": {
+        "population": 1712050,
+        "below": 274202,
+        "percent": 16.0,
+        "margin90": 0.8
+      }
+    },
+    "55": {
+      "privateJobs": 2560272,
+      "missingLocal": [
+        "21",
+        "22",
+        "23",
+        "48-49",
+        "51",
+        "81"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "31-33",
+        "jobs": 458245,
+        "sharePercent": 17.9,
+        "gapPoints": 8.45,
+        "usJobs": 12579906,
+        "usSharePercent": 9.45
+      },
+      "poverty": {
+        "population": 5839005,
+        "below": 598881,
+        "percent": 10.3,
+        "margin90": 0.4
+      }
+    },
+    "56": {
+      "privateJobs": 214339,
+      "missingLocal": [
+        "11",
+        "22",
+        "31-33",
+        "48-49",
+        "51",
+        "52",
+        "53",
+        "71",
+        "72",
+        "81"
+      ],
+      "missingUS": [],
+      "observation": {
+        "kind": "specialization",
+        "code": "21",
+        "jobs": 15520,
+        "sharePercent": 7.24,
+        "gapPoints": 6.81,
+        "usJobs": 570806,
+        "usSharePercent": 0.43
+      },
+      "poverty": {
+        "population": 574957,
+        "below": 57927,
+        "percent": 10.1,
+        "margin90": 1.2
+      }
+    },
+    "US": {
+      "privateJobs": 133160274,
+      "missingLocal": [],
+      "missingUS": [],
+      "observation": null,
+      "poverty": {
+        "population": 333843162,
+        "below": 39264183,
+        "percent": 11.8,
+        "margin90": 0.1
+      }
+    }
+  }
+}
