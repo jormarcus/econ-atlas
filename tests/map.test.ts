@@ -229,8 +229,8 @@ test("polygon clicks use the original press and consume badge suppression once",
   press(268, 271);
   assert.match(click(1, 3), /\/CT\//);
 
-  press(332, 225); // A selected dot keeps the browser's click target.
-  assert.match(click(), /\/CT\//);
+  press(332, 225); // The WA dot swaps the pair even if Chromium clicks CT.
+  assert.match(click(), /\/IN\/WA\//);
 
   // Chromium can dispatch the click to a different polygon from the press.
   press(341, 258);

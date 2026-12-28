@@ -548,16 +548,16 @@ form > button {
   /* Give RI's dot room as the DC label grows. Keep the dot on its anchor. */
   .pin.raised[data-state="RI"] ~ .pin[data-state="DC"] {
     --offset: clamp(0px, 3em - 30px, 30px);
-    margin-left: var(--offset);
+    margin-left: calc(-1 * var(--offset));
   }
   .pin.raised[data-state="RI"] ~ .pin[data-state="DC"]::after {
-    left: calc(45% - var(--offset));
+    left: calc(45% + var(--offset));
   }
   .pin.raised[data-state="RI"] ~ .pin[data-state="DC"]::before {
     content: "";
     position: absolute;
     bottom: -1px;
-    left: calc(50% - var(--offset));
+    left: 50%;
     width: var(--offset);
     border-top: 2px solid white;
   }

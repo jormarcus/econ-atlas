@@ -115,15 +115,15 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
           let state: string | undefined;
           if (hit instanceof SVGPolygonElement && currentTarget.contains(hit)) {
             state = hit.dataset.state;
-            // A selected dot extends below its anchor. Keep the browser's
-            // target there, even when the neighboring polygon lies beneath it.
+            // A dot can extend over a neighboring polygon. Use its own state
+            // even when the browser adjusts the touch to a different target.
             const { left, top, width, height } = currentTarget.getBoundingClientRect();
-            const onDot = active.some((pin) => {
+            const dot = active.find((pin) => {
               const dx = clientX - (left + width * pin.x / 100);
               const dy = clientY - (top + height * pin.y / 100 + 2);
               return Math.hypot(dx, dy) <= 4;
             });
-            if (onDot) state = undefined;
+            if (dot) state = dot.k;
           }
           mapPress.current = { pointerId, blocked, state };
         }}
