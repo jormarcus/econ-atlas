@@ -1,0 +1,40 @@
+{
+  "retrieved": "2026-12-28",
+  "files": {
+    "B15003.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b15003.dat",
+      "downloadSha256": "94d9ebf2e30d56278c81fe4d62cc30473c3be9e61a9b93bcba12ece068416480",
+      "extractSha256": "35e21f2bd22d4c0f40ed3d7835e0e13108444f24a966e74a0af2cb686592c17b"
+    },
+    "B19013.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b19013.dat",
+      "downloadSha256": "02ec6db775bb5781868cca68526f2adf2081ef611c5b5f52efa8105facc9f403",
+      "extractSha256": "5de59e5bbd5f152211b2d25de4343e3c1220605f9f211bc34b9a680c86e7524d"
+    },
+    "B25003.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25003.dat",
+      "downloadSha256": "380e9cbed52b003891497dbb3b07c8cbc2a575da8b7f76aa98be3b1af329bd6d",
+      "extractSha256": "3270f501892f9cc1d6196673952049a6c9b31522d72a939b278b805035cdc3ca"
+    },
+    "B25064.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat",
+      "downloadSha256": "64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886",
+      "extractSha256": "5706620c1963fb63e8c20fc147fbae43257db307e8d48e88fdee59d0bc198482"
+    },
+    "B25071.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25071.dat",
+      "downloadSha256": "bbbb287970b18c9ece50baa5dbea215920ea88ac1a206ac3d5d515944aac8473",
+      "extractSha256": "26deb921cb1c2d3eb67cbb64793fb04aa22aacbb6ca9e7bf14ed83d6698b2790"
+    },
+    "B25077.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat",
+      "downloadSha256": "7ab895b182348af2e79cb31e45717be5fdcc38ab1e1ad959cb4e0e7e9393b772",
+      "extractSha256": "455800ab6b042b223571b2e98776cf32c81811948667ed2ddb95a94f6020e718"
+    },
+    "B25103.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25103.dat",
+      "downloadSha256": "4f3ee59fbf3149db9a06cb1f5a4e3170dc19668d6c69f33f5123127e63c068b3",
+      "extractSha256": "918851edf5144810b18e389c717ec021bac3d047dfe6c9f09c5d5f6cb93fada5"
+    }
+  }
+}

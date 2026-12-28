@@ -1,10 +1,10 @@
 import {
   states,
-  places,
   projects,
-  tabs,
-  measures,
-  initial,
+  catalog,
+  opening,
+  review,
+  type Edition,
   type View,
 } from "./atlas";
 const aliases: Record<string, string> = {
@@ -18,6 +18,7 @@ const aliases: Record<string, string> = {
   food: "groceries grocery",
   health: "healthcare",
   jobs: "jobs hiring",
+  unemployment: "jobless rate unemployment change",
   total: "consumer spending",
 };
 export const missingTopics = ["Childcare", "Insurance", "Wages"] as const;
@@ -28,6 +29,8 @@ export function unsupported(text: string) {
 }
 export type Result = { title: string; view: View; measure?: boolean };
 export function search(text: string, v: View): Result[] {
+  const { places, tabs, measures } = catalog(v.edition);
+  const start = opening(v.edition);
   let query = text
     .trim()
     .toLowerCase()
@@ -106,7 +109,7 @@ export function search(text: string, v: View): Result[] {
       {
         title: places[a].name + " vs " + places[b].name,
         view: {
-          ...initial,
+          ...start,
           a,
           b,
           id: selection.length === 1 ? "income" : v.id,
@@ -127,11 +130,11 @@ export function search(text: string, v: View): Result[] {
         " vs " +
         b,
       view: {
+        ...start,
         a,
         b,
         tab: id === "total" ? "Spending" : "Education",
         id,
-        story: "",
       },
     }));
   if (!selection.length)
@@ -139,7 +142,7 @@ export function search(text: string, v: View): Result[] {
       if (places[k].name.toLowerCase().startsWith(query))
         results.push({
           title: places[k].name,
-          view: { ...initial, a: k, b: "US", id: "income" },
+          view: { ...start, a: k, b: "US", id: "income" },
         });
   for (const [id, m] of Object.entries(measures)) {
     if (query === "rent" && id !== "rent") continue;
@@ -148,7 +151,7 @@ export function search(text: string, v: View): Result[] {
         m.label +
         " " +
         (aliases[id] ?? "") +
-        (m.unit === "growth" ? " trend" : "")
+        (m.unit === "growth" || m.unit === "points" ? " trend" : "")
       )
         .toLowerCase()
         .includes(query)
@@ -159,8 +162,29 @@ export function search(text: string, v: View): Result[] {
       measure: true,
       title:
         m.label + " · " + (tab === "Trends" ? "Trend · " : "") + a + " vs " + b,
-      view: { a, b, tab, id, story: "" },
+      view: { ...start, a, b, tab, id },
     });
   }
   return results.slice(0, 8);
+}
+
+export type Pick = { id: string; time: number };
+
+export function historyKey(date?: Edition) {
+  return date === review ? "atlas.picks.v1." + date : "atlas.picks.v1";
+}
+
+export function recentPicks(raw: string, date?: Edition, now = Date.now()): Pick[] {
+  const { measures } = catalog(date);
+  const picks: Pick[] = JSON.parse(raw);
+  return picks
+    .filter(
+      (pick) =>
+        typeof pick?.id === "string" &&
+        Object.hasOwn(measures, pick.id) &&
+        Number.isFinite(pick.time) &&
+        pick.time <= now &&
+        now - pick.time < 30 * 86400000,
+    )
+    .slice(-30);
 }

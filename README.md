@@ -13,3 +13,16 @@ A living map of the economy that anyone can explore, click and ask about. It loo
 Use Node 22 or 24 and pnpm 10. Run `pnpm install --frozen-lockfile` then `pnpm dev`. The December 2026 edition runs from checked-in data and local images without keys. Try “Ohio vs Michigan rent”, “Indiana” or “Lynnwood Link”. Share the URL to reopen a comparison.
 
 Run `pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build` before review. See [snapshot notes](data/README.md) for sources and coverage.
+
+## Review the second December candidate
+
+The root and `#2026-12/WA/IN/Overview/rent` keep the original edition. Append one of these fragments to the running app URL to review the candidate.
+
+| Fragment | Expected result |
+| --- | --- |
+| `#2026-12-r2/WA/IN/Overview/rent` | 2025 ACS rent and the separate caution about overlapping income shares |
+| `#2026-12-r2/IN/US/Overview/income` | Indiana's private manufacturing jobs, the US share and poverty estimates |
+| `#2026-12-r2/WA/IN/Trends/unemployment` | November 2025 to November 2026 changes in percentage points |
+| `#2026-12-r2/MI/WI/Overview/rent?low&sources` | Inconclusive rent comparison, rankings and source notes |
+
+Run `python3 -B scripts/edition.py` to verify the [dated inputs](data/2026-12-r2/README.md). The candidate uses the same local search behavior, with separate suggestion history. Shared measurement is off. See the [delivery register](docs/plans/004-delivery.md) for verification and review status.

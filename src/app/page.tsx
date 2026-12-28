@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import regions from "../regions.json";
 import {
@@ -8,7 +9,11 @@ import {
   format,
   value,
   states,
-  tabs,
+  catalog,
+  opening,
+  review,
+  laborSources,
+  overlap,
   measures,
   initial,
   headline,
@@ -22,11 +27,20 @@ import {
 } from "../atlas";
 import Search from "./Search";
 
+const ProfileContext = dynamic(() => import("./ProfileContext"));
 const codes = [...states, "US"];
 const shapes = Object.entries(regions).map(([k, s]) => {
   const [x, y, ...points] = s.split(" ").map(Number);
   return { k, x: x / 16.71, y: y / 9.41, points: points.join(" ") };
 });
+function ExternalArrow() {
+  return (
+    <svg aria-hidden="true" className="external-arrow" width="0.85em" height="0.85em" viewBox="0 0 16 16">
+      <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" strokeWidth="2" fill="none" />
+    </svg>
+  );
+}
+
 function insideBadge(pin: Element, x: number, y: number) {
   const { left, right, top, bottom } = pin.getBoundingClientRect();
   const dx = Math.min(x - left, right - x);
@@ -43,8 +57,12 @@ function insideBadge(pin: Element, x: number, y: number) {
 }
 
 function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
-  const badgePress = useRef<number | null>(null);
-  const { a, b, story } = view;
+  const mapPress = useRef<{
+    pointerId: number;
+    blocked: boolean;
+    state?: string;
+  } | null>(null);
+  const { a, b, story, edition } = view;
   const active = shapes
     .filter((p) => [a, b].includes(p.k))
     .sort((x, y) => x.y - y.y);
@@ -85,15 +103,32 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
       <p>Pick a state on the map to compare it with {places[a].name}.</p>
       <div
         id="map"
-        onPointerDownCapture={({ currentTarget, pointerId, clientX, clientY }) => {
-          // Chromium can move the click into or out of a label during touch adjustment.
+        onPointerDownCapture={({ currentTarget, pointerId, pointerType, clientX, clientY }) => {
           const pins = currentTarget.querySelectorAll(".pin");
-          badgePress.current = Array.from(pins).some((pin) =>
+          const blocked = Array.from(pins).some((pin) =>
             insideBadge(pin, clientX, clientY),
-          ) ? pointerId : null;
+          );
+          // Touch targeting can move both the event target and the eventual click.
+          const hit = !blocked && pointerType === "touch"
+            ? document.elementFromPoint(clientX, clientY)
+            : null;
+          let state: string | undefined;
+          if (hit instanceof SVGPolygonElement && currentTarget.contains(hit)) {
+            state = hit.dataset.state;
+            // A dot can extend over a neighboring polygon. Use its own state
+            // even when the browser adjusts the touch to a different target.
+            const { left, top, width, height } = currentTarget.getBoundingClientRect();
+            const dot = active.find((pin) => {
+              const dx = clientX - (left + width * pin.x / 100);
+              const dy = clientY - (top + height * pin.y / 100 + 2);
+              return Math.hypot(dx, dy) <= 4;
+            });
+            if (dot) state = dot.k;
+          }
+          mapPress.current = { pointerId, blocked, state };
         }}
         onPointerCancelCapture={({ pointerId }) => {
-          if (badgePress.current === pointerId) badgePress.current = null;
+          if (mapPress.current?.pointerId === pointerId) mapPress.current = null;
         }}
       >
         <Image
@@ -111,13 +146,17 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
               data-state={p.k}
               points={p.points}
               onClick={({ detail, nativeEvent }) => {
-                const press = badgePress.current;
-                badgePress.current = null;
+                const press = mapPress.current;
+                mapPress.current = null;
                 if (
                   detail &&
                   "pointerId" in nativeEvent &&
-                  press === nativeEvent.pointerId
-                ) return;
+                  press &&
+                  press.pointerId === nativeEvent.pointerId
+                ) {
+                  if (press.blocked) return;
+                  if (press.state) return go(replace(view, press.state));
+                }
                 go(replace(view, p.k));
               }}
             >
@@ -130,6 +169,7 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
             <span
               key={p.k}
               className={close && i === 0 ? "pin raised" : "pin"}
+              data-state={p.k}
               style={{
                 background: p.k === a ? "#154da9" : "#006f68",
                 left: p.x + "%",
@@ -161,8 +201,9 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
                     >
                       <span>
                         <small>{places[k].name} · Payroll trend</small>
-                        {format("jobs", value(k, "jobs"))} over the year to Oct
-                        2026 →
+                        {format("jobs", value(k, "jobs", edition), false, edition)}{" "}
+                        over the year to{" "}
+                        {edition === review ? "Nov 2026 (preliminary)" : "Oct 2026"} →
                       </span>
                     </button>
                   </div>
@@ -183,7 +224,7 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
                     />
                     <span>
                       <small>{p.city}</small>
-                      {p.name} {story === k ? "−" : "↗"}
+                      {p.name} {story === k ? "−" : <ExternalArrow />}
                     </span>
                   </button>
                   {story === k && (
@@ -198,14 +239,14 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          {date} · {t} ↗
+                          {date} · {t} <ExternalArrow />
                         </a>
                       ))}
                       <p>{p.note}</p>
                       <button
                         className="action"
                         onClick={() =>
-                          go({ ...initial, a: k, b: "US", id: "income" })
+                          go({ ...opening(edition), a: k, b: "US", id: "income" })
                         }
                       >
                         Explore {places[k].name} vs the US →
@@ -224,31 +265,37 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
 }
 
 function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
-  const { a, b, id, tab } = view,
-    m = measures[id];
+  const { a, b, id, tab, edition } = view;
+  const { measures, tabs } = catalog(edition);
+  const labor = laborSources(id, edition);
+  const m = measures[id];
   const profile = a === "US" ? b : b === "US" ? a : "";
   const ascending = view.ranking === "low";
   const fallback = alternative(view);
-  const showBurden = [a, b].every((k) => Number.isFinite(value(k, "burden")));
-  const missingMargin = [a, b].some(
-    (k) => !Number.isFinite(value(k, id + "Error")),
+  const showBurden = [a, b].every((k) =>
+    Number.isFinite(value(k, "burden", edition)),
   );
-  const sorted = ranks(id);
+  const missingMargin = [a, b].some(
+    (k) => !Number.isFinite(value(k, id + "Error", edition)),
+  );
+  const sorted = ranks(id, edition);
   const source = m.source + " · " + m.year + " · " + m.note;
+  const display = (k: string, row: string) =>
+    format(row, value(k, row, edition), false, edition);
   function select(t: string, row: string) {
-    go({ a, b, tab: t, id: row, story: "" });
+    go({ ...opening(edition), a, b, tab: t, id: row, story: "" });
   }
   function cell(k: string, row: string) {
-    const x = value(k, row);
+    const x = value(k, row, edition);
     const scale = Math.max(
-      ...[a, b].map((c) => Math.abs(value(c, row)) || 0),
+      ...[a, b].map((c) => Math.abs(value(c, row, edition)) || 0),
       0.0001,
     );
     const diverging = tab === "Trends";
     const width = (Math.abs(x) / scale) * (diverging ? 50 : 100);
     return (
       <b>
-        {format(row, x)}
+        {format(row, x, false, edition)}
         {Number.isFinite(x) && (
           <span className={diverging ? "axis" : "bar"}>
             <i
@@ -279,14 +326,17 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
         ))}
       </nav>
       <div id="lead" aria-live="polite">
-        <h2>{headline(a, b, id)}</h2>
+        {edition === review && <small>2026-12-r2 · Review candidate</small>}
+        <h2>{headline(a, b, id, edition)}</h2>
         <p>
           {id === "rent" && showBurden ? (
             <>
               In {m.year}, the median renter spent{" "}
-              {format("burden", value(a, "burden"))} of income on rent in{" "}
-              {places[a].name} and {format("burden", value(b, "burden"))} in{" "}
+              {display(a, "burden")} of income on rent in{" "}
+              {places[a].name} and {display(b, "burden")} in{" "}
               {places[b].name}.
+              {edition === review && overlap(a, b, "burden", edition) &&
+                " The rent share estimates overlap within their margins of error."}
             </>
           ) : (
             source
@@ -329,14 +379,24 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           className="action profile"
           onClick={() => select("Trends", "jobs")}
         >
-          Payroll jobs · Oct 2025–26
+          Payroll jobs · {measures.jobs.year}
+          {edition === review && " (preliminary)"}
           <br />
-          {places[profile].name} {format("jobs", value(profile, "jobs"))} · US{" "}
-          {format("jobs", value("US", "jobs"))} →
+          {places[profile].name} {display(profile, "jobs")} · US{" "}
+          {display("US", "jobs")} →
         </button>
+      )}
+      {profile && edition === review && (
+        <ProfileContext
+          key={profile}
+          code={profile}
+          expanded={!!view.industry}
+          toggle={() => go({ ...view, industry: !view.industry })}
+        />
       )}
       <details open={!!view.ranking}>
         <summary
+          id="rank-summary"
           onClick={(e) => {
             e.preventDefault();
             go({ ...view, ranking: view.ranking ? undefined : "high" });
@@ -368,7 +428,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           )}
         </div>
         {states
-          .filter((k) => !Number.isFinite(value(k, id)))
+          .filter((k) => !Number.isFinite(value(k, id, edition)))
           .map((k) => (
             <p key={k}>{places[k].name} unavailable</p>
           ))}
@@ -396,19 +456,37 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           Sources & definitions
         </summary>
         <p>
-          <a href={m.url} target="_blank" rel="noreferrer">
-            {source} ↗
-          </a>
+          {labor ? source : (
+            <a href={m.url} target="_blank" rel="noreferrer">
+              {source} <ExternalArrow />
+            </a>
+          )}
         </p>
+        {labor && (
+          <p>
+            <a href={m.url} target="_blank" rel="noreferrer">
+              {labor.local} <ExternalArrow />
+            </a>{" · "}
+            <a href={labor.url} target="_blank" rel="noreferrer">
+              {labor.national} <ExternalArrow />
+            </a>
+            <br />
+            <a href="/data/labor/2026-12-28.json" download>
+              Download November 2026 BLS tables (JSON)
+            </a>
+          </p>
+        )}
         {m.source === "ACS" && (
           <p>
-            2024 American Community Survey one-year estimates.{" "}
-            {!missingMargin ? (
+            {m.year} American Community Survey one-year estimates.{" "}
+            {edition === review && (id === "degree" || id === "owners") ? (
+              "Econ Atlas calculates these shares from counts without derived margins of error."
+            ) : !missingMargin ? (
               <>
                 {[a, b]
                   .map(
                     (k) =>
-                      k + " ±" + value(k, id + "Error").toLocaleString("en-US"),
+                      k + " ±" + value(k, id + "Error", edition).toLocaleString("en-US"),
                   )
                   .join(" · ")}{" "}
                 in the units above. We flag overlapping 90% margins of error as
@@ -420,11 +498,12 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           </p>
         )}
         {id === "rent" && (
-          <a href={measures.burden.url}>Rent share · ACS B25071 ↗</a>
+          <a href={measures.burden.url}>Rent share · ACS B25071 <ExternalArrow /></a>
         )}
         <p>
-          December 2026 edition. Each measure uses the same period for both
-          places. US values come from national releases.
+          December 2026 {edition === review ? "review candidate" : "edition"}.
+          Each measure uses the same period for both places. US values come from
+          national releases.
         </p>
       </details>
     </aside>
@@ -452,9 +531,9 @@ export default function Atlas() {
         ?.scrollIntoView({ block: "nearest" });
     else if (view.ranking)
       document
-        .querySelector("details summary")
+        .querySelector("#rank-summary")
         ?.scrollIntoView({ block: "nearest" });
-  }, [view.story, view.ranking, unavailable]);
+  }, [view.story, view.ranking, view.edition, unavailable]);
   function go(next: View) {
     location.hash = link(next);
     setUnavailable("");
@@ -484,8 +563,10 @@ export default function Atlas() {
           <path fill="#38c8c5" d="M0 10L15 2L30 10L15 18Z" />
         </svg>
         Econ Atlas<span>Compare states</span>
-        <Search view={view} go={go} />
-        <button onClick={() => go(initial)}>Reset comparison ↺</button>
+        <Search key={view.edition} view={view} go={go} />
+        <button onClick={() => go(opening(view.edition))}>
+          Reset comparison ↺
+        </button>
       </header>
       <main>
         <MapPanel view={view} go={go} />

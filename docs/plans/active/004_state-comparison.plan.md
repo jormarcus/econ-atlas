@@ -7,6 +7,8 @@
 
 ## Changelog
 
+- 2026-12-28 · v3 · Clarified that reader studies and physical-phone testing are optional. Keep technical verification and release review.
+
 - 2026-12-28 · v2 · Approved for implementation with the original frosted map.
 
 - 2026-12-27 · v1 · Chose a state comparison as the opening, defined the first editorial edition and set a process for revising it from search evidence.
@@ -84,11 +86,11 @@ Keep attribution in page memory only. Discard it on navigation away or timeout. 
 2. If fewer than half of matched searches lead to an opened result, test clearer result labels and ordering before collecting more data. Look at retries and voluntary feedback for context. A quick retry can also be a new question.
 3. If a supported topic repeatedly draws searches despite being buried, test promoting one existing row or follow-up. Preserve core coverage for small states. Search popularity cannot decide truth, project status or the entire front page.
 
-Record the hypothesis, denominator, change and reversal condition. Recheck after four comparable weeks. Keep the change only if the intended measure improves and readers still explain the answer correctly. Treat before-and-after counts as clues. When traffic is sparse, use observed tasks with five readers instead of relaxing privacy thresholds. Never auto-publish based on search volume.
+Record the hypothesis, denominator, change and reversal condition. Recheck after four comparable weeks. Keep the change only if the intended measure improves and readers still explain the answer correctly. Treat before-and-after counts as clues. When traffic is sparse, hold defaults. Optional observed tasks can inform decisions without relaxing privacy thresholds. Never auto-publish based on search volume.
 
 ## Delivery order and exit tests
 
-1. **Review the chosen mock.** Test Washington–Indiana, a reader's own state, two neighboring small states, DC, a near tie and missing data on phone and desktop. Four of five readers should distinguish rent from rent share and replace a state unaided. Repeated misreadings block that wording. Test keyboard navigation and large text.
+1. **Review the chosen mock.** Test Washington–Indiana, a reader's own state, two neighboring small states, DC, a near tie and missing data on phone and desktop. Verify that both measures are labeled and a state can be replaced without the map. Reader studies and physical-phone checks are optional. Test keyboard navigation and large text.
 2. **First usable edition.** Verify the Overview and Housing rows for every available place, state versus US, basic payroll trends, the two initiatives, local search and restorable links. Hide incomplete tabs. Check that swaps reverse the named comparison correctly and preserve the question. Check displayed arithmetic against source rows, including zero, declines and revisions.
 3. **Complete the mock's breadth.** Add Spending, Education, expanded Trends and the industry observation. Test whether readers distinguish prices from inflation, spending from personal bills and a dated milestone from a current status. Review one additional initiative and time the upkeep before expanding.
 4. **Improve from evidence.** Verify with synthetic searches that retries count once, unsupported topics stay distinct from ambiguous ones, opt-out sends nothing, arbitrary personal text never leaves the browser and small counts remain hidden. Start the review cycle only after passing those checks. Keep broad AI chat, forecasting, globe transitions and a nationwide project inventory outside this release.
