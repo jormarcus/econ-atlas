@@ -1,6 +1,11 @@
 import snapshot from "../data/comparison.json";
+import candidate from "../data/2026-12-r2/snapshot.json";
 import labor from "../data/labor.json";
 import stories from "../data/projects.json";
+export const edition = "2026-12";
+export const review = "2026-12-r2";
+export type Edition = typeof edition | typeof review;
+
 export const places: Record<
   string,
   { name: string; [key: string]: number | string | null }
@@ -25,7 +30,7 @@ export const tabs: Record<string, string[]> = {
   Education: ["school", "instruction", "support", "degree"],
   Trends: ["jobs", "count"],
 };
-type Unit = "money" | "percent" | "index" | "growth" | "count";
+type Unit = "money" | "percent" | "index" | "growth" | "count" | "points";
 type Measure = {
   label: string;
   unit: Unit;
@@ -34,6 +39,7 @@ type Measure = {
   url: string;
   source: string;
 };
+const acsTables: Record<string, string> = {};
 export const measures: Record<string, Measure> = {};
 function census(
   id: string,
@@ -42,6 +48,7 @@ function census(
   note: string,
   unit: Unit = "money",
 ) {
+  acsTables[id] = "B" + table;
   measures[id] = {
     label,
     note,
@@ -153,9 +160,81 @@ for (const [id, label] of Object.entries({
     note: "Change in spending per person in current dollars, including inflation.",
   };
 }
-export function value(k: string, id: string): number {
-  const p = places[k];
+
+const reviewMeasures: Record<string, Measure> = { ...measures };
+for (const [id, m] of Object.entries(measures)) {
+  if (m.source !== "ACS") continue;
+  const table = acsTables[id];
+  reviewMeasures[id] = {
+    ...m,
+    year: "2025",
+    url: "https://api.census.gov/data/2025/acs/acs1/groups/" + table + ".html",
+    note: id === "income" ? "Median annual household income in 2025 dollars." : m.note,
+  };
+}
+for (const id of ["jobs", "count"]) {
+  reviewMeasures[id] = {
+    ...measures[id],
+    year: "Nov 2025–26",
+    note: "Seasonally adjusted nonfarm payrolls. November 2026 is preliminary.",
+    url: "https://www.bls.gov/news.release/laus.t03.htm",
+  };
+}
+reviewMeasures.unemployment = {
+  label: "Unemployment rate change",
+  unit: "points",
+  year: "Nov 2025–26",
+  source: "BLS",
+  note: "Change in the seasonally adjusted unemployment rate in percentage points. November 2026 rates are preliminary for states and DC. The US rate has no preliminary flag.",
+  url: "https://www.bls.gov/news.release/laus.t01.htm",
+};
+
+const original = { places, tabs, measures };
+const revised: typeof original = {
+  places: candidate.places as typeof places,
+  tabs: {
+    ...tabs,
+    Trends: ["jobs", "count", "unemployment", ...tabs.Trends.slice(2)],
+  },
+  measures: reviewMeasures,
+};
+export function catalog(date: Edition = edition) {
+  return date === review ? revised : original;
+}
+
+export function laborSources(id: string, date: Edition = edition) {
+  if (date !== review) return;
+  if (id === "unemployment")
+    return {
+      local: "LAUS · Table 1",
+      national: "US · Current Population Survey · Table A-1",
+      url: "https://www.bls.gov/news.release/empsit.t01.htm",
+    };
+  if (id === "jobs" || id === "count")
+    return {
+      local: "CES State and Area · Table 3",
+      national: "US · National CES · Table B-1",
+      url: "https://www.bls.gov/news.release/empsit.t17.htm",
+    };
+}
+
+export function value(k: string, id: string, date: Edition = edition): number {
+  const p = catalog(date).places[k];
   if (!p) return NaN;
+  if (
+    date === review &&
+    (id === "jobs" || id === "count" || id === "unemployment")
+  ) {
+    const key = id === "unemployment" ? id : "jobs";
+    const prior = p[key + "Prior"];
+    const current = p[key + "Current"];
+    if (typeof prior !== "number" || typeof current !== "number") return NaN;
+    // Both series report one decimal place. Subtract in tenths to preserve ties.
+    const delta = Math.round(current * 10) - Math.round(prior * 10);
+    if (id === "unemployment") return delta / 10;
+    if (id === "count") return delta * 100;
+    return prior > 0 ? 10 * delta / prior : NaN;
+  }
   if (id === "jobs" || id === "count") {
     const jobs = labor.places[k as keyof typeof labor.places]?.jobs;
     const at = (month: string) => jobs?.find(([date]) => date === month)?.[1];
@@ -168,16 +247,18 @@ export function value(k: string, id: string): number {
   }
   if (id.endsWith("Change")) {
     const key = id.slice(0, -6);
-    const current = value(k, key),
-      prior = value(k, key + "Prior");
+    const current = value(k, key, date),
+      prior = value(k, key + "Prior", date);
     return prior > 0 ? 100 * (current / prior - 1) : NaN;
   }
   return p[id] == null ? NaN : Number(p[id]);
 }
-export function format(id: string, x: number, gap = false) {
+export function format(id: string, x: number, gap = false, date: Edition = edition) {
   if (!Number.isFinite(x)) return "Unavailable";
-  const unit = measures[id].unit,
+  const unit = catalog(date).measures[id].unit,
     sign = !gap && x > 0 ? "+" : "";
+  if (unit === "points")
+    return sign + x.toFixed(1) + (gap ? " percentage points" : " pp");
   if (unit === "money") return "$" + Math.round(x).toLocaleString("en-US");
   if (gap && x > 0 && x < 0.05 && (unit === "growth" || unit === "index"))
     return unit === "growth"
@@ -191,11 +272,18 @@ export function format(id: string, x: number, gap = false) {
     (gap ? " percentage points" : "%")
   );
 }
-export function headline(a: string, b: string, id: string) {
-  const x = value(a, id),
-    y = value(b, id),
+export function overlap(a: string, b: string, id: string, date: Edition = edition) {
+  const error = value(a, id + "Error", date) + value(b, id + "Error", date);
+  // Decimal ACS endpoints can touch despite binary rounding.
+  return Math.abs(value(a, id, date) - value(b, id, date)) <= error + 1e-9;
+}
+
+export function headline(a: string, b: string, id: string, date: Edition = edition) {
+  const { places, measures } = catalog(date);
+  const x = value(a, id, date),
+    y = value(b, id, date),
     label = measures[id].label;
-  const missing = [a, b].filter((k) => !Number.isFinite(value(k, id)));
+  const missing = [a, b].filter((k) => !Number.isFinite(value(k, id, date)));
   if (missing.length)
     return (
       label +
@@ -203,41 +291,46 @@ export function headline(a: string, b: string, id: string) {
       missing.map((k) => places[k].name).join(" and ") +
       "."
     );
-  const gap = Math.abs(x - y),
-    error = value(a, id + "Error") + value(b, id + "Error");
-  // Decimal ACS endpoints can touch despite binary rounding.
-  if (gap <= error + 1e-9)
+  const gap = Math.abs(x - y);
+  if (overlap(a, b, id, date))
     return (
       "The " +
       label.toLowerCase() +
       " estimates overlap within their margins of error."
     );
-  if (format(id, x) === format(id, y))
+  if (format(id, x, false, date) === format(id, y, false, date))
     return label + " matches at the precision shown.";
-  if (id === "rent" && Number.isFinite(error))
+  if (
+    id === "rent" &&
+    [a, b].every((k) => Number.isFinite(value(k, "rentError", date)))
+  )
     return (
       "Monthly rent is " +
-      format(id, gap) +
+      format(id, gap, false, date) +
       " higher in " +
       places[x > y ? a : b].name +
       "."
     );
   if (measures[id].source === "ACS")
-    return label + " · " + format(id, x) + " vs " + format(id, y);
-  return label + " · " + format(id, gap, true) + " apart";
+    return (
+      label + " · " + format(id, x, false, date) + " vs " + format(id, y, false, date)
+    );
+  return label + " · " + format(id, gap, true, date) + " apart";
 }
-export function ranks(id: string) {
+export function ranks(id: string, date: Edition = edition) {
   const sorted = states
-    .filter((k) => Number.isFinite(value(k, id)))
-    .sort((a, b) => value(b, id) - value(a, id));
+    .filter((k) => Number.isFinite(value(k, id, date)))
+    .sort((a, b) => value(b, id, date) - value(a, id, date));
   let rank = 0;
   return sorted.map((k, i) => {
-    const amount = format(id, value(k, id));
-    if (!i || amount !== format(id, value(sorted[i - 1], id))) rank = i + 1;
+    const amount = format(id, value(k, id, date), false, date);
+    if (!i || amount !== format(id, value(sorted[i - 1], id, date), false, date))
+      rank = i + 1;
     return { k, rank, amount };
   });
 }
 export type View = {
+  edition?: Edition;
   a: string;
   b: string;
   tab: string;
@@ -253,21 +346,28 @@ export const initial: View = {
   id: "rent",
   story: "",
 };
-export const edition = "2026-12";
+export function opening(date: Edition = edition): View {
+  return date === review ? { ...initial, edition: review } : initial;
+}
+
+const datedPath = /^#(\d{4}-\d{2}(?:-[a-z0-9-]+)?)(?:\/|$)/i;
 export function unavailableEdition(hash: string) {
-  const requested = /^#(\d{4}-\d{2})\//.exec(hash)?.[1];
-  return requested && requested !== edition ? requested : "";
+  const requested = datedPath.exec(hash.split("?")[0])?.[1];
+  return requested && requested !== edition && requested !== review ? requested : "";
 }
 export function link(v: View) {
-  const path = [edition, v.a, v.b, v.tab, v.id];
+  const path = [v.edition ?? edition, v.a, v.b, v.tab, v.id];
   if (v.story) path.push(v.story);
   const detail = [v.ranking, v.sources && "sources"].filter(Boolean);
   return "#" + path.join("/") + (detail.length ? "?" + detail.join("&") : "");
 }
 export function parse(hash: string): View {
   const [path, detail = ""] = hash.split("?");
+  const date = datedPath.exec(path)?.[1] === review ? review : edition;
+  const { tabs } = catalog(date);
   const [a, b, tab, id, story = ""] = path
-    .replace(/^#(\d{4}-\d{2}\/)?/, "")
+    .replace(datedPath, "")
+    .replace(/^#/, "")
     .split("/");
   if (
     ![a, b].every((k) => states.includes(k) || k === "US") ||
@@ -275,12 +375,13 @@ export function parse(hash: string): View {
     !Object.hasOwn(tabs, tab) ||
     !tabs[tab].includes(id)
   )
-    return initial;
+    return opening(date);
   const options = detail.split("&");
   const ranking = options.find(
     (option) => option === "high" || option === "low",
   );
   return {
+    ...opening(date),
     a,
     b,
     tab,
@@ -296,9 +397,9 @@ export function replace(v: View, k: string, left = false) {
   return { ...v, ...(a === b ? { a: v.b, b: v.a } : { a, b }), story: "" };
 }
 
-export function alternative({ a, b, tab, id }: View) {
+export function alternative({ a, b, tab, id, edition: date }: View) {
   const available = (row: string) =>
-    [a, b].every((k) => Number.isFinite(value(k, row)));
+    [a, b].every((k) => Number.isFinite(value(k, row, date)));
   if (available(id)) return;
-  return tabs[tab].find(available);
+  return catalog(date).tabs[tab].find(available);
 }

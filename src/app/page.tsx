@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import regions from "../regions.json";
 import {
@@ -8,7 +9,11 @@ import {
   format,
   value,
   states,
-  tabs,
+  catalog,
+  opening,
+  review,
+  laborSources,
+  overlap,
   measures,
   initial,
   headline,
@@ -22,6 +27,7 @@ import {
 } from "../atlas";
 import Search from "./Search";
 
+const ProfileContext = dynamic(() => import("./ProfileContext"));
 const codes = [...states, "US"];
 const shapes = Object.entries(regions).map(([k, s]) => {
   const [x, y, ...points] = s.split(" ").map(Number);
@@ -48,7 +54,7 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
     blocked: boolean;
     state?: string;
   } | null>(null);
-  const { a, b, story } = view;
+  const { a, b, story, edition } = view;
   const active = shapes
     .filter((p) => [a, b].includes(p.k))
     .sort((x, y) => x.y - y.y);
@@ -187,8 +193,9 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
                     >
                       <span>
                         <small>{places[k].name} · Payroll trend</small>
-                        {format("jobs", value(k, "jobs"))} over the year to Oct
-                        2026 →
+                        {format("jobs", value(k, "jobs", edition), false, edition)}{" "}
+                        over the year to{" "}
+                        {edition === review ? "Nov 2026 (preliminary)" : "Oct 2026"} →
                       </span>
                     </button>
                   </div>
@@ -231,7 +238,7 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
                       <button
                         className="action"
                         onClick={() =>
-                          go({ ...initial, a: k, b: "US", id: "income" })
+                          go({ ...opening(edition), a: k, b: "US", id: "income" })
                         }
                       >
                         Explore {places[k].name} vs the US →
@@ -250,31 +257,37 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
 }
 
 function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
-  const { a, b, id, tab } = view,
-    m = measures[id];
+  const { a, b, id, tab, edition } = view;
+  const { measures, tabs } = catalog(edition);
+  const labor = laborSources(id, edition);
+  const m = measures[id];
   const profile = a === "US" ? b : b === "US" ? a : "";
   const ascending = view.ranking === "low";
   const fallback = alternative(view);
-  const showBurden = [a, b].every((k) => Number.isFinite(value(k, "burden")));
-  const missingMargin = [a, b].some(
-    (k) => !Number.isFinite(value(k, id + "Error")),
+  const showBurden = [a, b].every((k) =>
+    Number.isFinite(value(k, "burden", edition)),
   );
-  const sorted = ranks(id);
+  const missingMargin = [a, b].some(
+    (k) => !Number.isFinite(value(k, id + "Error", edition)),
+  );
+  const sorted = ranks(id, edition);
   const source = m.source + " · " + m.year + " · " + m.note;
+  const display = (k: string, row: string) =>
+    format(row, value(k, row, edition), false, edition);
   function select(t: string, row: string) {
-    go({ a, b, tab: t, id: row, story: "" });
+    go({ ...opening(edition), a, b, tab: t, id: row, story: "" });
   }
   function cell(k: string, row: string) {
-    const x = value(k, row);
+    const x = value(k, row, edition);
     const scale = Math.max(
-      ...[a, b].map((c) => Math.abs(value(c, row)) || 0),
+      ...[a, b].map((c) => Math.abs(value(c, row, edition)) || 0),
       0.0001,
     );
     const diverging = tab === "Trends";
     const width = (Math.abs(x) / scale) * (diverging ? 50 : 100);
     return (
       <b>
-        {format(row, x)}
+        {format(row, x, false, edition)}
         {Number.isFinite(x) && (
           <span className={diverging ? "axis" : "bar"}>
             <i
@@ -305,14 +318,17 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
         ))}
       </nav>
       <div id="lead" aria-live="polite">
-        <h2>{headline(a, b, id)}</h2>
+        {edition === review && <small>2026-12-r2 · Review candidate</small>}
+        <h2>{headline(a, b, id, edition)}</h2>
         <p>
           {id === "rent" && showBurden ? (
             <>
               In {m.year}, the median renter spent{" "}
-              {format("burden", value(a, "burden"))} of income on rent in{" "}
-              {places[a].name} and {format("burden", value(b, "burden"))} in{" "}
+              {display(a, "burden")} of income on rent in{" "}
+              {places[a].name} and {display(b, "burden")} in{" "}
               {places[b].name}.
+              {edition === review && overlap(a, b, "burden", edition) &&
+                " The rent share estimates overlap within their margins of error."}
             </>
           ) : (
             source
@@ -355,14 +371,19 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           className="action profile"
           onClick={() => select("Trends", "jobs")}
         >
-          Payroll jobs · Oct 2025–26
+          Payroll jobs · {measures.jobs.year}
+          {edition === review && " (preliminary)"}
           <br />
-          {places[profile].name} {format("jobs", value(profile, "jobs"))} · US{" "}
-          {format("jobs", value("US", "jobs"))} →
+          {places[profile].name} {display(profile, "jobs")} · US{" "}
+          {display("US", "jobs")} →
         </button>
+      )}
+      {profile && edition === review && (
+        <ProfileContext key={profile} code={profile} />
       )}
       <details open={!!view.ranking}>
         <summary
+          id="rank-summary"
           onClick={(e) => {
             e.preventDefault();
             go({ ...view, ranking: view.ranking ? undefined : "high" });
@@ -394,7 +415,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           )}
         </div>
         {states
-          .filter((k) => !Number.isFinite(value(k, id)))
+          .filter((k) => !Number.isFinite(value(k, id, edition)))
           .map((k) => (
             <p key={k}>{places[k].name} unavailable</p>
           ))}
@@ -422,19 +443,33 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           Sources & definitions
         </summary>
         <p>
-          <a href={m.url} target="_blank" rel="noreferrer">
-            {source} ↗
-          </a>
+          {labor ? source : (
+            <a href={m.url} target="_blank" rel="noreferrer">
+              {source} ↗
+            </a>
+          )}
         </p>
+        {labor && (
+          <p>
+            <a href={m.url} target="_blank" rel="noreferrer">
+              {labor.local} ↗
+            </a>{" · "}
+            <a href={labor.url} target="_blank" rel="noreferrer">
+              {labor.national} ↗
+            </a>
+          </p>
+        )}
         {m.source === "ACS" && (
           <p>
-            2024 American Community Survey one-year estimates.{" "}
-            {!missingMargin ? (
+            {m.year} American Community Survey one-year estimates.{" "}
+            {edition === review && (id === "degree" || id === "owners") ? (
+              "Econ Atlas calculates these shares from counts without derived margins of error."
+            ) : !missingMargin ? (
               <>
                 {[a, b]
                   .map(
                     (k) =>
-                      k + " ±" + value(k, id + "Error").toLocaleString("en-US"),
+                      k + " ±" + value(k, id + "Error", edition).toLocaleString("en-US"),
                   )
                   .join(" · ")}{" "}
                 in the units above. We flag overlapping 90% margins of error as
@@ -449,8 +484,9 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           <a href={measures.burden.url}>Rent share · ACS B25071 ↗</a>
         )}
         <p>
-          December 2026 edition. Each measure uses the same period for both
-          places. US values come from national releases.
+          December 2026 {edition === review ? "review candidate" : "edition"}.
+          Each measure uses the same period for both places. US values come from
+          national releases.
         </p>
       </details>
     </aside>
@@ -478,9 +514,9 @@ export default function Atlas() {
         ?.scrollIntoView({ block: "nearest" });
     else if (view.ranking)
       document
-        .querySelector("details summary")
+        .querySelector("#rank-summary")
         ?.scrollIntoView({ block: "nearest" });
-  }, [view.story, view.ranking, unavailable]);
+  }, [view.story, view.ranking, view.edition, unavailable]);
   function go(next: View) {
     location.hash = link(next);
     setUnavailable("");
@@ -510,8 +546,10 @@ export default function Atlas() {
           <path fill="#38c8c5" d="M0 10L15 2L30 10L15 18Z" />
         </svg>
         Econ Atlas<span>Compare states</span>
-        <Search view={view} go={go} />
-        <button onClick={() => go(initial)}>Reset comparison ↺</button>
+        <Search key={view.edition} view={view} go={go} />
+        <button onClick={() => go(opening(view.edition))}>
+          Reset comparison ↺
+        </button>
       </header>
       <main>
         <MapPanel view={view} go={go} />
