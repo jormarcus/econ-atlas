@@ -536,6 +536,24 @@ form > button {
     row-gap: 2px;
   }
 }
+@media (max-width: 850px) {
+  /* Give RI's dot room as the DC label grows. Keep the dot on its anchor. */
+  .pin.raised[data-state="RI"] ~ .pin[data-state="DC"] {
+    --offset: clamp(0px, 3em - 30px, 30px);
+    margin-left: var(--offset);
+  }
+  .pin.raised[data-state="RI"] ~ .pin[data-state="DC"]::after {
+    left: calc(45% - var(--offset));
+  }
+  .pin.raised[data-state="RI"] ~ .pin[data-state="DC"]::before {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: calc(50% - var(--offset));
+    width: var(--offset);
+    border-top: 2px solid white;
+  }
+}
 .pin.raised {
   margin-top: -28px;
 }

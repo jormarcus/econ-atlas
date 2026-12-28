@@ -43,7 +43,11 @@ function insideBadge(pin: Element, x: number, y: number) {
 }
 
 function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
-  const badgePress = useRef<number | null>(null);
+  const mapPress = useRef<{
+    pointerId: number;
+    blocked: boolean;
+    state?: string;
+  } | null>(null);
   const { a, b, story } = view;
   const active = shapes
     .filter((p) => [a, b].includes(p.k))
@@ -85,15 +89,32 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
       <p>Pick a state on the map to compare it with {places[a].name}.</p>
       <div
         id="map"
-        onPointerDownCapture={({ currentTarget, pointerId, clientX, clientY }) => {
-          // Chromium can move the click into or out of a label during touch adjustment.
+        onPointerDownCapture={({ currentTarget, pointerId, pointerType, clientX, clientY }) => {
           const pins = currentTarget.querySelectorAll(".pin");
-          badgePress.current = Array.from(pins).some((pin) =>
+          const blocked = Array.from(pins).some((pin) =>
             insideBadge(pin, clientX, clientY),
-          ) ? pointerId : null;
+          );
+          // Touch targeting can move both the event target and the eventual click.
+          const hit = !blocked && pointerType === "touch"
+            ? document.elementFromPoint(clientX, clientY)
+            : null;
+          let state: string | undefined;
+          if (hit instanceof SVGPolygonElement && currentTarget.contains(hit)) {
+            state = hit.dataset.state;
+            // A selected dot extends below its anchor. Keep the browser's
+            // target there, even when the neighboring polygon lies beneath it.
+            const { left, top, width, height } = currentTarget.getBoundingClientRect();
+            const onDot = active.some((pin) => {
+              const dx = clientX - (left + width * pin.x / 100);
+              const dy = clientY - (top + height * pin.y / 100 + 2);
+              return Math.hypot(dx, dy) <= 4;
+            });
+            if (onDot) state = undefined;
+          }
+          mapPress.current = { pointerId, blocked, state };
         }}
         onPointerCancelCapture={({ pointerId }) => {
-          if (badgePress.current === pointerId) badgePress.current = null;
+          if (mapPress.current?.pointerId === pointerId) mapPress.current = null;
         }}
       >
         <Image
@@ -111,13 +132,17 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
               data-state={p.k}
               points={p.points}
               onClick={({ detail, nativeEvent }) => {
-                const press = badgePress.current;
-                badgePress.current = null;
+                const press = mapPress.current;
+                mapPress.current = null;
                 if (
                   detail &&
                   "pointerId" in nativeEvent &&
-                  press === nativeEvent.pointerId
-                ) return;
+                  press &&
+                  press.pointerId === nativeEvent.pointerId
+                ) {
+                  if (press.blocked) return;
+                  if (press.state) return go(replace(view, press.state));
+                }
                 go(replace(view, p.k));
               }}
             >
@@ -130,6 +155,7 @@ function MapPanel({ view, go }: { view: View; go: (next: View) => void }) {
             <span
               key={p.k}
               className={close && i === 0 ? "pin raised" : "pin"}
+              data-state={p.k}
               style={{
                 background: p.k === a ? "#154da9" : "#006f68",
                 left: p.x + "%",

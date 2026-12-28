@@ -87,7 +87,7 @@ test("the audited artwork and rendered SVG share a frame and paint order", () =>
     polygons.map(([, code, points]) => [code, points]),
     shapes.map(({ code, vertices }) => [code, vertices.flat().join(" ")]),
   );
-  const pins = [...html.matchAll(/class="pin" style="[^"]*left:([\d.]+)%;top:([\d.]+)%">(\w+)/g)];
+  const pins = [...html.matchAll(/class="pin" data-state="\w+" style="[^"]*left:([\d.]+)%;top:([\d.]+)%">(\w+)/g)];
   assert.deepEqual(
     pins.map(([, x, y, code]) => [code, Math.round(+x * 16.71), Math.round(+y * 9.41)]),
     [["WA", 332, 223], ["IN", 1166, 386]],
@@ -104,8 +104,7 @@ test("all 51 pin anchors resolve to their own place, including the insets and DC
 });
 
 test("later polygons win overlaps, including the DC callout", () => {
-  assert.deepEqual(hits([310, 250]), ["WA", "OR"]);
-  assert.equal(target([310, 250]), "OR");
+  assert.equal(target([310, 254]), "OR");
   assert.deepEqual(hits([1038, 260]), ["WI", "MI"]);
   assert.equal(target([1038, 260]), "MI");
   assert.deepEqual(hits([1426, 395]), ["MD", "DC"]);
@@ -114,15 +113,19 @@ test("later polygons win overlaps, including the DC callout", () => {
   assert.equal(target([1412, 400]), "DC");
 });
 
-test("sampled seams and inset gaps characterize the current artwork alignment", () => {
+test("sampled seams and inset targets follow the frosted artwork", () => {
   assert.deepEqual(hits([310, 248]), ["WA"]);
+  assert.deepEqual(hits([310, 250]), ["WA"]);
   assert.deepEqual(hits([310, 260]), ["OR"]);
   assert.equal(target([600, 458]), "CO");
-  assert.equal(target([600, 460]), undefined);
+  assert.equal(target([600, 460]), "CO");
   assert.equal(target([600, 464]), "NM");
-  assert.equal(target([195, 665]), undefined);
+  assert.equal(target([195, 665]), "AK");
   assert.equal(target([195, 680]), "AK");
-  assert.equal(target([590, 725]), "HI"); // Background between islands
+  assert.equal(target([590, 725]), undefined);
+  assert.equal(target([591, 750]), "HI");
+  assert.equal(target([455, 686]), "HI");
+  assert.equal(target([590, 790]), undefined);
   assert.equal(target([1280, 313]), undefined);
 });
 
@@ -166,47 +169,76 @@ test("polygon clicks use the original press and consume badge suppression once",
   let polygon!: React.SVGAttributes<SVGPolygonElement>;
   renderMap((props) => {
     if (props.id === "map") map = props;
-    if (props["data-state"] === "NJ") polygon = props;
+    if (props["data-state"] === "CT") polygon = props;
   });
   const pin = {
     getBoundingClientRect: () => ({ left: 255, right: 281, top: 262, bottom: 279 }),
   };
-  const currentTarget = { querySelectorAll: () => [pin] };
+  class Polygon {
+    dataset = { state: "MA" };
+  }
+  const ma = new Polygon();
+  const currentTarget = {
+    querySelectorAll: () => [pin],
+    contains: (hit: unknown) => hit === ma,
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 1671, height: 941 }),
+  };
   const selections = t.mock.fn();
   const install = (key: string, value: unknown) => {
     Object.defineProperty(globalThis, key, { value, configurable: true });
     t.after(() => Reflect.deleteProperty(globalThis, key));
   };
+  install("SVGPolygonElement", Polygon);
+  install("document", {
+    elementFromPoint: (x: number, y: number) => {
+      if (x === 341 && y === 258) return ma;
+      if (x === 332 && y === 225) return ma;
+      return null;
+    },
+  });
   install("getComputedStyle", () => ({ borderTopLeftRadius: "15px" }));
   install("location", { set hash(value: string) { selections(value); } });
 
   function press(clientX: number, clientY: number) {
     map.onPointerDownCapture!({
-      currentTarget, clientX, clientY, pointerId: 2,
+      currentTarget, clientX, clientY, pointerId: 2, pointerType: "touch",
     } as unknown as React.PointerEvent<HTMLDivElement>);
   }
   function click(detail = 1, pointerId = 2) {
     polygon.onClick!({
-      detail, nativeEvent: { pointerId, clientX: 268, clientY: 278 },
+      detail, nativeEvent: { pointerId, clientX: 339, clientY: 263 },
     } as unknown as React.MouseEvent<SVGPolygonElement>);
-    const selected = selections.mock.callCount() > 0;
+    const selected = selections.mock.calls[0]?.arguments[0];
     selections.mock.resetCalls();
     return selected;
   }
 
   press(268, 271);
-  assert.equal(click(), false);
-  assert.equal(click(), true);
+  assert.equal(click(), undefined);
+  assert.match(click(), /\/CT\//);
   press(256, 263); // Outside the rounded corner
-  assert.equal(click(), true);
+  assert.match(click(), /\/CT\//);
   press(268, 271);
   press(268, 281); // Exposed dot, even when the click moves into the label
-  assert.equal(click(), true);
+  assert.match(click(), /\/CT\//);
   press(268, 271);
   map.onPointerCancelCapture!({ pointerId: 2 } as React.PointerEvent<HTMLDivElement>);
-  assert.equal(click(), true);
+  assert.match(click(), /\/CT\//);
   press(268, 271);
-  assert.equal(click(0), true);
+  assert.match(click(0), /\/CT\//);
   press(268, 271);
-  assert.equal(click(1, 3), true);
+  assert.match(click(1, 3), /\/CT\//);
+
+  press(332, 225); // A selected dot keeps the browser's click target.
+  assert.match(click(), /\/CT\//);
+
+  // Chromium can dispatch the click to a different polygon from the press.
+  press(341, 258);
+  assert.match(click(), /\/MA\//);
+  assert.match(click(), /\/CT\//);
+  press(341, 258);
+  assert.match(click(1, 3), /\/CT\//);
+  press(341, 258);
+  map.onPointerCancelCapture!({ pointerId: 2 } as React.PointerEvent<HTMLDivElement>);
+  assert.match(click(), /\/CT\//);
 });
