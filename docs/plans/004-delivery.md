@@ -2,7 +2,7 @@
 
 [Approved scope](active/004_state-comparison.plan.md) · [Owner decisions](../product/decisions.md) · [Queue](README.md)
 
-Base `4bfe65d` includes the merged first edition. Track implementation separately from publication. A tested importer can land while a measure stays withheld. Record the reviewed revision and outstanding evidence here when each task changes hands.
+Base `4bfe65d` includes the merged first edition. [PR #6](https://github.com/jormarcus/econ-atlas/pull/6) merged A–E at `a89a8e1` without changing the displayed edition. Track implementation separately from publication. A tested importer can land while a measure stays withheld. Record the reviewed revision and outstanding evidence here when each task changes hands.
 
 | Task | Status | Evidence required to close |
 | --- | --- | --- |
@@ -13,9 +13,9 @@ Base `4bfe65d` includes the merged first edition. Track implementation separatel
 | E · California rail | [Research complete](../research/california-rail.md) · `8c87019`, second reading pending | Reconstruct segment scope, dates, revisions, funding, spending and verified events from dated sources. Require a second reading and estimate upkeep before publication. |
 | F · Release review | [Held](../research/comparison-release-review.md) · migrate ACS to 2025 and confirm terms | Check agency release dates, latest common periods, rights, national estimates and revision policy. Verify each label, source note and edition link against the data before scheduling refreshes. |
 | G · Profiles and trends | November labor ready for edition work. Profiles await F | Show counts and shares, profile poverty context, payroll and supported unemployment changes. Preserve the question, dated links and missing-value alternatives. Check interpretation before expansion. |
-| H · Accessibility | Hold `932c4eb` on `delivery/004-pins`. Shielding badges blocks adjacent anchors and a 320px DC tap. Retest Massachusetts, badge edges and polygon gaps | Recheck reported defects on physical phones, including DC and neighboring states. Test keyboard, enlarged text and selectors. Preserve approved artwork and provide desktop and phone captures for visible changes. |
+| H · Accessibility | [Badge fix](../research/pin-regression.md) at `85ca6b9` passed Chromium after reverting `932c4eb`. Open issues include a 390px Massachusetts tap selecting Connecticut, labels covering RI at doubled text, polygon gaps and other browsers | Recheck reported defects on physical phones, including DC and neighboring states. Test keyboard, enlarged text and selectors. Preserve approved artwork and provide desktop and phone captures for visible changes. |
 | I · Reader study | Open | Follow the protocol below. Review by 2027-01-25. |
-| J · Independent QA | Data review at `4ca9d4b` led to school header fix `f1023db`. Record integrated gate in PR | Review a pinned revision read-only. Run cloud tests and build, check arithmetic, ties, missing values, ranks, search privacy and link restoration. Record any untested gates. |
+| J · Independent QA | Data review at `4ca9d4b` led to school header fix `f1023db`. Cloud QA at `d91b431` passed 16 TypeScript and 25 Python tests, data checks and build. Keep browser and reader checks open | Review a pinned revision read-only. Run cloud tests and build, check arithmetic, ties, missing values, ranks, search privacy and link restoration. Record any untested gates. |
 
 ## Reader protocol
 
