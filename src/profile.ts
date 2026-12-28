@@ -46,6 +46,7 @@ type Place = {
     kind: string
     code: string
     jobs: number
+    gapPoints: number | null
     sharePercent: number
     usJobs: number | null
     usSharePercent: number | null
@@ -96,6 +97,7 @@ export function profileFor(code: string, places: Record<string, Place> = snapsho
     area,
     industry,
     largestCovered: selected?.kind === "largestCovered",
+    gapPoints: stateJobs && usJobs && Number.isFinite(selected?.gapPoints) ? selected?.gapPoints : null,
     stateJobs,
     usJobs,
     missingIndustries: missingLocal.map((id) => industries[id] ?? id),

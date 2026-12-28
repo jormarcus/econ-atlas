@@ -2,7 +2,7 @@
 
 **28 December 2026 UTC · [Plan 004](../plans/active/004_state-comparison.plan.md) · [Delivery register](../plans/004-delivery.md)**
 
-**Clear the 2025 private employment and poverty observations for profile integration** at `e71a0b1cc0ca31dfb1db28629b686fcfac5f99e5`. Use the [28 December snapshot](../../data/profiles/2026-12-28/observations.json) with the coverage notes and credits below. Hold any claim that a sector leads across undisclosed industries. The [comparison release](comparison-release-review.md) still requires its own ACS migration and verification.
+**Clear the 2025 private employment and poverty observations for profile integration** at `e71a0b1cc0ca31dfb1db28629b686fcfac5f99e5`. Use the [28 December snapshot](../../data/profiles/2026-12-28/observations.json) with the coverage notes and credits below. Hold any claim that a sector leads across undisclosed industries. The [r2 comparison](../../data/2026-12-r2/README.md) passed full ACS replay and an independent 832-value check.
 
 The recorded source replay reproduced both extracts byte for byte. The [offline checks](../../data/profiles/README.md) reproduced the JSON and verified the calculations against those extracts. The agency pages below establish release timing and definitions. The snapshot records retrieval dates and extract hashes.
 
@@ -52,7 +52,7 @@ With p = N ÷ D, report 100 × p and an approximate margin of 100 × √(MN² �
 
 ## Independent education mapping check
 
-The [2025 B15003 dictionary](https://api.census.gov/data/2025/acs/acs1/groups/B15003.html) confirms **Population age 25 and older with a bachelor’s degree or higher (%)** = 100 × (`B15003_020E` + `B15003_021E` + `B15003_022E` + `B15003_023E`) ÷ `B15003_001E`. These are bachelor’s, master’s, professional school and doctorate degrees over the total population 25 and over. Census merged three early schooling categories into “Less than grade 1.” The 2025 series ends at 023. Keep 022–025 for the [2024 edition](https://api.census.gov/data/2024/acs/acs1/groups/B15003.html). This check clears the mapping only. Verify the 52 estimates and annotations before migrating the row. [Question change](https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-02.html)
+The [2025 B15003 dictionary](https://api.census.gov/data/2025/acs/acs1/groups/B15003.html) confirms **Population age 25 and older with a bachelor’s degree or higher (%)** = 100 × (`B15003_020E` + `B15003_021E` + `B15003_022E` + `B15003_023E`) ÷ `B15003_001E`. These are bachelor’s, master’s, professional school and doctorate degrees over the total population 25 and over. Census merged three early schooling categories into “Less than grade 1.” The 2025 series ends at 023. Keep 022–025 for the [2024 edition](https://api.census.gov/data/2024/acs/acs1/groups/B15003.html). The separate r2 replay verified the 52 estimates and checked for annotations. [Question change](https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-02.html)
 
 ## Reuse and integration
 

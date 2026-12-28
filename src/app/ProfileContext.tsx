@@ -13,13 +13,13 @@ export default function ProfileContext({ code }: { code: string }) {
   const profile = profileFor(code)
   if (!profile) return <p>Profile unavailable for this place.</p>
 
-  const { name, area, industry, largestCovered, stateJobs, usJobs,
+  const { name, area, industry, largestCovered, stateJobs, usJobs, gapPoints,
     missingIndustries, missingLocal, missingUS, poverty, usPoverty, overlap } = profile
   const { qcew, acs } = sources
 
   return (
     <section aria-label={name + " jobs and poverty"} className={styles.profile}>
-      <h3>Private jobs in {name} · {qcew.year}</h3>
+      <h3>Annual average private jobs in {name} · {qcew.year}</h3>
       {stateJobs && industry ? (
         <>
           <p>
@@ -28,6 +28,9 @@ export default function ProfileContext({ code }: { code: string }) {
             {usJobs
               ? <> The US share was <strong>{usJobs.share.toFixed(2)}%</strong>.</>
               : " The US share is unavailable."}
+            {gapPoints != null && (
+              <> {name} minus US: <strong>{gapPoints > 0 ? "+" : ""}{gapPoints.toFixed(2)} percentage points</strong>.</>
+            )}
           </p>
           <details key={code}>
             <summary>How common are {industry.toLowerCase()} jobs?</summary>

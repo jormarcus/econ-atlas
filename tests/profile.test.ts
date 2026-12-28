@@ -26,6 +26,7 @@ test("all 50 states and DC match the release geography and staged observations",
     assert.deepEqual(profile.usJobs, {
       total: places.US.privateJobs, count: selected.usJobs, share: selected.usSharePercent,
     })
+    assert.equal(profile.gapPoints, selected.gapPoints)
     assert.equal(profile.missingLocal, local.missingLocal.length)
     assert.equal(profile.missingUS, local.missingUS.length)
     assert.deepEqual(profile.poverty, local.poverty)
@@ -57,6 +58,7 @@ test("suppressed sectors limit coverage and never supply a selected value", () =
   assert.ok(partial.largestCovered)
   assert.ok(partial.stateJobs)
   assert.equal(partial.usJobs, null)
+  assert.equal(partial.gapPoints, null)
 })
 
 test("missing places, totals and estimates stay unavailable independently", () => {
