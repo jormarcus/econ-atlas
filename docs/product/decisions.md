@@ -31,3 +31,9 @@ The owner holds acceptance. Keep the opening pair, artwork and layout. Code revi
 Before accepting, reproduce the common year and rent arithmetic, check all 52 places and exclude the US from ranks. Test touching intervals, ties, declines, named missing estimates and a usable alternative. Restore places, question, initiative, rankings and sources with links and Back. Offer the current edition explicitly. Distinguish ambiguous, unsupported and unknown searches. Remember only chosen measures locally, including US comparisons. Keep collection off.
 
 Check the selectors, map, swap, reset, both project timelines and trend fallback with keyboard, narrow layouts and enlarged text. Require four of five readers to distinguish rent from its income share and replace a state unaided. Review by 2027-01-25 and every four comparable weeks thereafter using [Plan 004](../plans/active/004_state-comparison.plan.md). Record coverage, denominator, hypothesis and outcome here. Reverse changes that impair comprehension or fail their intended measure. Hold defaults without evidence.
+
+### Review outcome · 2026-12-28
+
+The owner found no remaining code blocker for this correction pass. In local checks, the comparison rebuild matched the committed snapshot and all payroll endpoints matched the prototype extract. Browser tasks covered selectors, swap, reset, Back, unavailable editions, ranking order, sources, both milestones, keyboard search and trend fallback. Narrow-screen review exposed colliding pins for DC and Rhode Island. The raised label now has a leader and both names fit at 320 CSS pixels. All 51 label anchors hit their intended controls at 390 pixels. Full boundary accuracy remains unverified.
+
+Reader outcomes are still unknown. Keep the first edition in review and the defaults unchanged. Next review follows the [delivery queue](../plans/README.md#delivery-queue--2026-12-28).
