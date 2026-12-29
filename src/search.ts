@@ -1,4 +1,5 @@
 import {
+  withRanking,
   indicatorLabels,
   indicators,
   type Indicator,
@@ -59,10 +60,9 @@ export function search(text: string, v: View): Result[] {
         title: "Rank public school spending per pupil",
         measure: true,
         view: {
-          ...v,
+          ...withRanking(v, "high"),
           tab: "Education",
           id: "school",
-          ranking: "high",
           story: "",
         },
       },
@@ -71,7 +71,7 @@ export function search(text: string, v: View): Result[] {
     return ["burden", "rent", "home"].map((id) => ({
       title: "Lowest " + measures[id].label.toLowerCase(),
       measure: true,
-      view: { ...v, tab: "Housing", id, ranking: "low", story: "" },
+      view: { ...withRanking(v, "low"), tab: "Housing", id, story: "" },
     }));
   for (const [k, p] of Object.entries(projects)) {
     if (p.name.toLowerCase().includes(query) && query.length >= 3)

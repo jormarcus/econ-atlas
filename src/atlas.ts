@@ -379,13 +379,19 @@ export function unavailableEdition(hash: string) {
   const requested = datedPath.exec(hash.split("?")[0])?.[1];
   return requested && requested !== edition && requested !== review ? requested : "";
 }
+export function withRanking(view: View, ranking: View["ranking"]): View {
+  const next = { ...view, ranking };
+  delete next.indicator;
+  return next;
+}
+
 export function link(v: View) {
   const path = [v.edition ?? edition, v.a, v.single ? "profile" : v.b, v.tab, v.id];
   if (v.story) path.push(v.story);
   const profile = v.edition === review && (v.single || v.a === "US" || v.b === "US");
   const national = v.single && v.a === "US" && v.edition === review;
   const detail = [
-    national && v.indicator && "indicator=" + v.indicator,
+    national && !v.ranking && v.indicator && "indicator=" + v.indicator,
     v.ranking,
     v.sources && "sources",
     profile && v.industry && "industry",
@@ -424,7 +430,7 @@ export function parse(hash: string): View {
     id,
     ...(date === review && (single || a === "US" || b === "US") && options.includes("industry")
       ? { industry: true } : {}),
-    ...(indicator && { indicator }),
+    ...(indicator && !ranking && { indicator }),
     ...(options.includes("sources") && { sources: true }),
     ...(ranking && { ranking }),
     story:

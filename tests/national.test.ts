@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import National from "../src/app/National";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compare, edition, link, parse, placeView } from "../src/atlas";
+import { compare, edition, link, parse, placeView, withRanking } from "../src/atlas";
 import { search } from "../src/search";
 
 test("national searches restore source details without creating state measures", () => {
@@ -58,4 +58,21 @@ test("national detail exposes dated evidence and distinguishes levels from chang
   assert.match(pay, /CES0500000003/);
   assert.match(pay, /before inflation/);
   assert.match(pay, /does not measure purchasing power/);
+});
+
+test("rankings take precedence over previously opened national details", () => {
+  const gdp = search("GDP", placeView())[0].view;
+  const cpi = search("CPI", placeView())[0].view;
+  const ranked = withRanking(gdp, "high");
+  for (const view of [
+    ranked, withRanking(ranked, "low"),
+    ...search("Which states spend the most on education?", cpi).map(r => r.view),
+    ...search("affordability", cpi).map(r => r.view),
+  ]) {
+    assert.ok(view.ranking);
+    assert.equal(view.indicator, undefined);
+    assert.deepEqual(parse(link(view)), view);
+  }
+  assert.deepEqual(parse(link(gdp) + "&high"), ranked);
+  assert.deepEqual(parse(link(gdp)), gdp);
 });

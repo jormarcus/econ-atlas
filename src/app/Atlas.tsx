@@ -634,12 +634,14 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
         .querySelector(".story [aria-expanded=true]")
         ?.closest(".story")
         ?.scrollIntoView({ block: "nearest" });
+    else if (view.single && view.ranking)
+      document.getElementById("board")?.scrollIntoView({ block: "start" });
     else if (view.indicator) {
       const trigger = document.getElementById(view.indicator);
       trigger?.focus({ preventScroll: true });
       trigger?.scrollIntoView({ block: "center" });
     }
-    else if (view.single && (keepDetail || view.id !== "jobs" || view.ranking))
+    else if (view.single && (keepDetail || view.id !== "jobs"))
       document
         .querySelector(".sheet:not(.household)")
         ?.scrollIntoView({ block: "start" });
