@@ -1026,7 +1026,7 @@ h1 {
   height: 0.75rem;
   background: #eef3fa;
 }
-.state-growth-track::after {
+.state-growth-track::before {
   position: absolute;
   inset: 0 auto 0 50%;
   width: 1px;
