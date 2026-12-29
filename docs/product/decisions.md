@@ -114,3 +114,9 @@ Show one zero-centered scale across all states and DC. Label every point and kee
 Jordan asked to continue feature work after merging state GDP history. Add real GDP growth as an optional layer on the current national overview. Keep payroll growth as the default. Use the December 23 BEA release and show Q3 2026 relative to Q3 2025. Give the layer its own zero-centered scale and apply it to both the map and the state directory.
 
 Accept when the map and list agree for all 50 states and DC, each state opens its GDP profile, the layer survives Back and reload, and the control works with a keyboard and enlarged text. Keep the original edition, comparison map, national indicator figures, and payroll defaults stable.
+
+### 2026-12-29 · Explore GDP growth by year on the map
+
+Jordan asked to continue feature work after the GDP map. Let readers switch the real GDP map and directory among the seven Q3 year-over-year readings already verified in the December 23 BEA release. Start on the latest year when someone first chooses GDP. Use the same color thresholds for all seven years and extend the scale to show larger declines and gains.
+
+Accept when the map, list, and state history agree for every place and year. A dated link should preserve the selected year and Back should restore it. Selecting a state in a historical year should open the matching row of its GDP history. Keep the latest GDP map links, payroll default, earlier edition, and comparison routes readable.
