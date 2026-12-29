@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { type View, catalog, placeView } from "../atlas";
+import { type View, catalog, placeView, review } from "../atlas";
 import { search, unsupported, missingTopics, type Result, type Pick, historyKey, recentPicks } from "../search";
 
 export default function Search({
@@ -42,6 +42,7 @@ export default function Search({
       story: "",
     },
   }));
+  const nationalOnly = /\b(gdp|inflation|cpi|consumer prices?|hourly|earnings|pay|wages?|gross domestic product)\b/i.test(submitted);
   const gap = unsupported(submitted);
   const results = submitted
     ? search(submitted, view)
@@ -58,6 +59,7 @@ export default function Search({
               all.findIndex(
                 (s) =>
                   s.view.id === r.view.id &&
+                  s.view.indicator === r.view.indicator &&
                   s.view.a === r.view.a &&
                   s.view.b === r.view.b &&
                   s.view.story === r.view.story,
@@ -146,11 +148,18 @@ export default function Search({
           {!results.length && (
             <>
               <p role="status">
-                {gap
+                {nationalOnly
+                  ? "No match for this request. GDP, CPI-U and private hourly pay before inflation are available only for the US in the current edition."
+                  : gap
                   ? gap + " data is unavailable in this edition."
                   : "No match. Was your question about one of these topics?"}
               </p>
-              {!gap &&
+              {nationalOnly && (
+                <button type="button" onClick={() => choose({
+                  title: "US overview", view: placeView("US", review),
+                })}>Open current US overview</button>
+              )}
+              {!nationalOnly && !gap &&
                 missingTopics.map((topic) => (
                   <button
                     key={topic}

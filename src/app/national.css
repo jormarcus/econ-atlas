@@ -1,0 +1,65 @@
+.nationalPanel {
+  text-align: left;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 auto 2rem;
+  border-radius: 1.35rem;
+  background: #ffffff91;
+  border: 1px solid white;
+  box-shadow: 0 8px 28px #184f9110;
+}
+.indicatorGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+}
+.indicatorGrid > a {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  padding: 1.1rem 1.5rem;
+  gap: .35rem;
+  border-radius: 1.3rem;
+  color: inherit;
+  text-decoration: none;
+}
+.indicatorGrid > a:hover, .indicatorGrid > a[aria-expanded=true] {
+  background: #fff;
+}
+.indicatorGrid b {
+  color: #104fae;
+  font-size: 2.15rem;
+  letter-spacing: -.045em;
+}
+.indicatorGrid span {
+  font-size: .875rem;
+  color: #415a7b;
+}
+.indicatorGrid span:last-child {
+  color: #1354ac;
+  font-weight: bold;
+  margin-top: .25rem;
+}
+.nationalEvidence {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  border-top: 1px solid #c5d8ee;
+  padding: .75rem 1.5rem 1.25rem;
+  line-height: 1.5;
+}
+.nationalEvidence a {
+  display: inline-block;
+  padding: .4rem 0;
+}
+@media (max-width: 62rem) {
+  .nationalEvidence { grid-row: auto; }
+  .indicatorGrid { grid-template-columns: 1fr; }
+  .indicatorGrid > a {
+    grid-template: auto auto auto / 1fr auto;
+    padding: .85rem 1rem;
+    align-items: center;
+  }
+  .indicatorGrid b { font-size: 1.5rem; }
+  .indicatorGrid span { grid-column: 1/-1; }
+  .indicatorGrid > a:not(:first-child) { border-top: 1px solid #c5d8ee; }
+}

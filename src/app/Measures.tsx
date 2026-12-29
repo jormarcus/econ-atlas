@@ -1,5 +1,6 @@
 import {
   catalog,
+  withRanking,
   format,
   laborSources,
   link,
@@ -103,7 +104,7 @@ export function Measures({
       <button
         className="action"
         aria-expanded={!!ranking}
-        onClick={() => go({ ...view, ranking: ranking ? undefined : "high" })}
+        onClick={() => go(withRanking(view, ranking ? undefined : "high"))}
       >
         Rank states and DC by {m.label.toLowerCase()} {ranking ? "−" : "+"}
       </button>
@@ -111,7 +112,7 @@ export function Measures({
         <div id="board">
           <button
             onClick={() =>
-              go({ ...view, ranking: ranking === "low" ? "high" : "low" })
+              go(withRanking(view, ranking === "low" ? "high" : "low"))
             }
           >
             {ranking === "low" ? "Lowest first ↑" : "Highest first ↓"}

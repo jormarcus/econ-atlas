@@ -332,7 +332,16 @@ export function ranks(id: string, date: Edition = edition) {
     return { k, rank, amount };
   });
 }
+export const indicators = ["gdp", "cpi", "earnings"] as const;
+export type Indicator = typeof indicators[number];
+export const indicatorLabels = {
+  gdp: "Real GDP",
+  cpi: "Consumer prices",
+  earnings: "Hourly pay before inflation",
+};
+
 export type View = {
+  indicator?: Indicator;
   single?: true;
   edition?: Edition;
   a: string;
@@ -370,11 +379,23 @@ export function unavailableEdition(hash: string) {
   const requested = datedPath.exec(hash.split("?")[0])?.[1];
   return requested && requested !== edition && requested !== review ? requested : "";
 }
+export function withRanking(view: View, ranking: View["ranking"]): View {
+  const next = { ...view, ranking };
+  delete next.indicator;
+  return next;
+}
+
 export function link(v: View) {
   const path = [v.edition ?? edition, v.a, v.single ? "profile" : v.b, v.tab, v.id];
   if (v.story) path.push(v.story);
   const profile = v.edition === review && (v.single || v.a === "US" || v.b === "US");
-  const detail = [v.ranking, v.sources && "sources", profile && v.industry && "industry"].filter(Boolean);
+  const national = v.single && v.a === "US" && v.edition === review;
+  const detail = [
+    national && !v.ranking && v.indicator && "indicator=" + v.indicator,
+    v.ranking,
+    v.sources && "sources",
+    profile && v.industry && "industry",
+  ].filter(Boolean);
   return "#" + path.join("/") + (detail.length ? "?" + detail.join("&") : "");
 }
 export function parse(hash: string): View {
@@ -395,6 +416,9 @@ export function parse(hash: string): View {
   )
     return opening(date);
   const options = detail.split("&");
+  const indicator = single && a === "US" && date === review
+    ? indicators.find((key) => options.includes("indicator=" + key))
+    : undefined;
   const ranking = options.find(
     (option) => option === "high" || option === "low",
   );
@@ -406,6 +430,7 @@ export function parse(hash: string): View {
     id,
     ...(date === review && (single || a === "US" || b === "US") && options.includes("industry")
       ? { industry: true } : {}),
+    ...(indicator && !ranking && { indicator }),
     ...(options.includes("sources") && { sources: true }),
     ...(ranking && { ranking }),
     story:

@@ -28,6 +28,7 @@ import {
 import { Directory, Labor, Legend, growth, shade } from "./Labor";
 import { Measures, Households } from "./Measures";
 import type { Leaders } from "../industries";
+import National from "./National";
 import Search from "./Search";
 
 const ProfileContext = dynamic(() => import("./ProfileContext"));
@@ -633,7 +634,16 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
         .querySelector(".story [aria-expanded=true]")
         ?.closest(".story")
         ?.scrollIntoView({ block: "nearest" });
-    else if (view.single && (keepDetail || view.id !== "jobs" || view.ranking))
+    else if (view.single && view.ranking) {
+      const board = document.getElementById("board");
+      board?.querySelector("button")?.focus({ preventScroll: true });
+      board?.scrollIntoView({ block: "start" });
+    } else if (view.indicator) {
+      const trigger = document.getElementById(view.indicator);
+      trigger?.focus({ preventScroll: true });
+      trigger?.scrollIntoView({ block: "center" });
+    }
+    else if (view.single && (keepDetail || view.id !== "jobs"))
       document
         .querySelector(".sheet:not(.household)")
         ?.scrollIntoView({ block: "start" });
@@ -648,6 +658,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     view.single,
     view.tab,
     view.id,
+    view.indicator,
     view.story,
     view.ranking,
     view.edition,
@@ -727,6 +738,9 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
             </a>
           )}
           <Labor view={view} />
+          {view.a === "US" && view.edition === review && (
+            <National selected={view.indicator} />
+          )}
           {view.a === "US" ? (
             <div className="explorer">
               <MapPanel view={view} go={go} />

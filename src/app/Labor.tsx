@@ -33,6 +33,7 @@ export function Labor({ view }: { view: View }) {
   const { a, edition } = view;
   const national = a === "US";
   const revised = edition === review;
+  const overview = national && revised;
   const name = national ? "the United States" : places[a].name;
   const { measures } = catalog(edition);
   const count = value(a, "count", edition);
@@ -47,9 +48,9 @@ export function Labor({ view }: { view: View }) {
     <div className="intro">
       <small>
         {national ? "National overview" : "State profile · " + a} ·{" "}
-        {revised ? "November" : "October"} 2026
+        {overview ? "December" : revised ? "November" : "October"} 2026
       </small>
-      <h1>Work in {name}</h1>
+      <h1>{overview ? "The US economy" : "Work in " + name}</h1>
       <p className="answer">
         {Number.isFinite(count) ? (
           <>
