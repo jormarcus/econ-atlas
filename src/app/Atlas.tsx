@@ -681,7 +681,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
       focusDetail("story-" + view.story, "nearest");
     } else if (previousStory?.origin === storyOrigin) {
       focusDetail("story-" + previousStory.id, "nearest");
-    } else if (view.single && previousStory?.fromNational && previousStory.state === view.a) {
+    } else if (view.single && !view.output && previousStory?.fromNational && previousStory.state === view.a) {
       focusDetail("place-heading", "start");
     } else if (view.single && view.ranking) {
       const board = document.getElementById("board");
