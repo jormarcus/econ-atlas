@@ -15,7 +15,7 @@ const fips: Record<string, string> = {
   WI: "55", WY: "56",
 }
 
-const industries: Record<string, string> = {
+export const industries: Record<string, string> = {
   "11": "Agriculture, forestry, fishing and hunting",
   "21": "Mining, quarrying and oil and gas extraction",
   "22": "Utilities",

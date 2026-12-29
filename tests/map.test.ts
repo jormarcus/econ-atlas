@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import Atlas from "../src/app/page";
-import { initial, replace, states } from "../src/atlas";
+import { MapPanel } from "../src/app/Atlas";
+import { initial, replace, states, link } from "../src/atlas";
 import regions from "../src/regions.json";
 
 type Point = [number, number];
@@ -63,7 +63,7 @@ function renderMap(inspect?: (props: Record<string, unknown>) => void) {
     }) as typeof React.createElement,
   };
   try {
-    return renderToStaticMarkup(React.createElement(Atlas));
+    return renderToStaticMarkup(React.createElement(MapPanel, {view: initial, go: v => { location.hash = link(v); }}));
   } finally {
     if (previous) globals.React = previous;
     else Reflect.deleteProperty(globals, "React");

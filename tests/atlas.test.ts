@@ -70,7 +70,7 @@ test("local search disambiguates topics, projects, profiles and pairs", () => {
   assert.deepEqual(find("Ohio vs Michigan rent"), [
     { ...initial, a: "OH", b: "MI" },
   ]);
-  assert.equal(find("Indiana")[0].b, "US");
+  assert.equal(find("Indiana")[0].single, true);
   assert.equal(find("West Virginia")[0].a, "WV");
   assert.equal(find("Kokomo")[0].story, "IN");
   assert.deepEqual(
@@ -118,7 +118,7 @@ test("search preserves context and distinguishes measure picks from place change
   assert.equal(first("Rent as a share of income").view.id, "burden");
   assert.equal(first("California vs Texas cost of living").view.id, "prices");
   assert.equal(first("Ohio vs Michigan").measure, undefined);
-  assert.equal(first("Indiana").view.id, "income");
+  assert.equal(first("Indiana").view.id, "jobs");
   assert.equal(first("Ohio vs US rent").measure, true);
   assert.equal(first("Ohio vs US rent").view.b, "US");
   assert.equal(

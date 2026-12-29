@@ -8,9 +8,9 @@ A living map of the economy that anyone can explore, click and ask about. It loo
 - Design direction and mocks: [docs/design/README.md](docs/design/README.md)
 - Research · [003 From a headline to a place — research and proposed mock sequence](docs/plans/archive/003_discovery.plan.md)
 
-## Run the comparison
+## Explore the US economy
 
-Use Node 22 or 24 and pnpm 10. Run `pnpm install --frozen-lockfile` then `pnpm dev`. The December 2026 edition runs from checked-in data and local images without keys. Try “Ohio vs Michigan rent”, “Indiana” or “Lynnwood Link”. Share the URL to reopen a comparison.
+Use Node 22 or 24 and pnpm 10. Run `pnpm install --frozen-lockfile` then `pnpm dev`. The December 2026 edition runs from checked-in data and local images without keys. Start on the national jobs update. Select a state or DC on the map or in the searchable list to open a profile. Try “Indiana”, “Lynnwood Link” or “Ohio vs Michigan rent”. Choose Compare to add another place to the selected measure.
 
 Run `pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build` before review. See [snapshot notes](data/README.md) for sources and coverage.
 
@@ -20,6 +20,8 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 
 | Fragment | Expected result |
 | --- | --- |
+| `#2026-12-r2/US/profile/Trends/jobs` | National update, annual payroll growth map and state directory |
+| `#2026-12-r2/IN/profile/Trends/jobs` | Indiana labor, leading industries, household figures and Kokomo story |
 | `#2026-12-r2/WA/IN/Overview/rent` | 2025 ACS rent and the separate caution about overlapping income shares |
 | `#2026-12-r2/IN/US/Overview/income` | Indiana's private manufacturing jobs, the US share and poverty estimates |
 | `#2026-12-r2/WA/IN/Trends/unemployment` | November 2025 to November 2026 changes in percentage points |

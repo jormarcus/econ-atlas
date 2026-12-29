@@ -333,6 +333,7 @@ export function ranks(id: string, date: Edition = edition) {
   });
 }
 export type View = {
+  single?: true;
   edition?: Edition;
   a: string;
   b: string;
@@ -354,19 +355,30 @@ export function opening(date: Edition = edition): View {
   return date === review ? { ...initial, edition: review } : initial;
 }
 
+export function placeView(a = "US", ...dates: [] | [View["edition"]]): View {
+  // Only a fresh visit defaults to current. An explicit undefined is the original edition.
+  const date = dates.length ? dates[0] : current;
+  return { ...opening(date), single: true, a, b: "", tab: "Trends", id: "jobs" };
+}
+
+export function compare(view: View, peer: string): View {
+  return { ...opening(view.edition), a: view.a, b: peer, tab: view.tab, id: view.id };
+}
+
 const datedPath = /^#(\d{4}-\d{2}(?:-[a-z0-9-]+)?)(?:\/|$)/i;
 export function unavailableEdition(hash: string) {
   const requested = datedPath.exec(hash.split("?")[0])?.[1];
   return requested && requested !== edition && requested !== review ? requested : "";
 }
 export function link(v: View) {
-  const path = [v.edition ?? edition, v.a, v.b, v.tab, v.id];
+  const path = [v.edition ?? edition, v.a, v.single ? "profile" : v.b, v.tab, v.id];
   if (v.story) path.push(v.story);
-  const profile = v.edition === review && (v.a === "US" || v.b === "US");
+  const profile = v.edition === review && (v.single || v.a === "US" || v.b === "US");
   const detail = [v.ranking, v.sources && "sources", profile && v.industry && "industry"].filter(Boolean);
   return "#" + path.join("/") + (detail.length ? "?" + detail.join("&") : "");
 }
 export function parse(hash: string): View {
+  if (!hash || hash === "#") return placeView();
   const [path, detail = ""] = hash.split("?");
   const date = datedPath.exec(path)?.[1] === edition ? edition : current;
   const { tabs } = catalog(date);
@@ -374,8 +386,9 @@ export function parse(hash: string): View {
     .replace(datedPath, "")
     .replace(/^#/, "")
     .split("/");
+  const single = b === "profile";
   if (
-    ![a, b].every((k) => states.includes(k) || k === "US") ||
+    ![a, ...(single ? [] : [b])].every((k) => states.includes(k) || k === "US") ||
     a === b ||
     !Object.hasOwn(tabs, tab) ||
     !tabs[tab].includes(id)
@@ -388,15 +401,15 @@ export function parse(hash: string): View {
   return {
     ...opening(date),
     a,
-    b,
+    ...(single ? { single: true as const, b: "" } : { b }),
     tab,
     id,
-    ...(date === review && (a === "US" || b === "US") && options.includes("industry")
+    ...(date === review && (single || a === "US" || b === "US") && options.includes("industry")
       ? { industry: true } : {}),
     ...(options.includes("sources") && { sources: true }),
     ...(ranking && { ranking }),
     story:
-      [a, b].includes(story) && Object.hasOwn(projects, story) ? story : "",
+      ((single && a === "US") || [a, b].includes(story)) && Object.hasOwn(projects, story) ? story : "",
   };
 }
 export function replace(v: View, k: string, left = false) {

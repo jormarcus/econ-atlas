@@ -1,4 +1,5 @@
 import { profileFor, sources } from "../profile"
+import type { Leaders } from "../industries"
 import styles from "./ProfileContext.module.css"
 
 const count = new Intl.NumberFormat("en-US")
@@ -9,7 +10,8 @@ function povertyRate(value: { percent: number; margin90: number } | null) {
     : "unavailable"
 }
 
-export default function ProfileContext({ code, expanded, toggle }: {
+export default function ProfileContext({ code, expanded, toggle, leaders }: {
+  leaders?: Leaders
   code: string
   expanded: boolean
   toggle: () => void
@@ -24,6 +26,13 @@ export default function ProfileContext({ code, expanded, toggle }: {
   return (
     <div role="region" aria-label={name + " jobs and poverty"} className={styles.profile}>
       <h3>Annual average private jobs in {name} · {qcew.year}</h3>
+      {leaders && <>
+        <p>Largest disclosed industries by share of private jobs</p>
+        {leaders[area]?.map(({name, share}) => <div className="metric" key={name}>
+          <span>{name}</span><b>{share.toFixed(2)}%</b>
+        </div>)}
+        <h3>How does {name} compare with the US?</h3>
+      </>}
       {stateJobs && industry ? (
         <>
           <p>

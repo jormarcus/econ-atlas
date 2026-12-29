@@ -3,6 +3,7 @@ import {
   projects,
   catalog,
   opening,
+  placeView,
   review,
   type Edition,
   type View,
@@ -17,7 +18,7 @@ const aliases: Record<string, string> = {
   prices: "cost of living prices",
   food: "groceries grocery",
   health: "healthcare",
-  jobs: "jobs hiring",
+  jobs: "jobs hiring job growth payroll growth",
   unemployment: "jobless rate unemployment change",
   total: "consumer spending",
 };
@@ -31,12 +32,12 @@ export type Result = { title: string; view: View; measure?: boolean };
 export function search(text: string, v: View): Result[] {
   const { places, tabs, measures } = catalog(v.edition);
   const start = opening(v.edition);
-  let query = text
+  const original = text
     .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/[^a-z0-9 ]/gi, " ")
     .replace(/\s+/g, " ")
     .trim();
+  let query = original.toLowerCase();
   const results: Result[] = [];
   if (!query) return results;
   if (query === "which states spend the most on education")
@@ -64,8 +65,9 @@ export function search(text: string, v: View): Result[] {
       results.push({
         title: p.name,
         view: {
-          ...v,
-          ...([v.a, v.b].includes(k) ? {} : { a: k, b: "US" }),
+          ...([v.a, v.b].includes(k) || (v.single && v.a === "US")
+            ? v
+            : placeView(k, v.edition)),
           story: k,
         },
       });
@@ -75,9 +77,24 @@ export function search(text: string, v: View): Result[] {
   const codes = [...states, "US"].sort(
     (a, b) => places[b].name.length - places[a].name.length,
   );
-  query = query
-    .replace(/\bu s\b|\bus\b/g, "united states")
-    .replace(/\bd c\b|\bdc\b/g, "district of columbia");
+  query = original
+    .replace(/\bwashington (?:d c|dc)\b/gi, "district of columbia")
+    .replace(/\bu s\b|\bus\b/gi, "united states")
+    .replace(/\bd c\b|\bdc\b/gi, "district of columbia");
+  // Treat “in” as a preposition unless explicitly entered as IN or as a peer.
+  const pair = /\b(vs|versus)\b/i.test(query);
+  query = query.replace(/\b[a-z]{2}\b/gi, (token, offset: number) => {
+    const code = token.toUpperCase();
+    if (!codes.includes(code)) return token;
+    const peer =
+      pair &&
+      (code !== "IN" ||
+        offset === 0 ||
+        /(?:vs|versus) $/i.test(query.slice(0, offset)));
+    return peer || token === code
+      ? places[code].name.toLowerCase()
+      : token;
+  }).toLowerCase();
   for (const k of codes) {
     const match = new RegExp("\\b" + places[k].name.toLowerCase() + "\\b").exec(
       query,
@@ -101,23 +118,19 @@ export function search(text: string, v: View): Result[] {
     selection.push(text.trim().toUpperCase());
     query = "";
   }
-  const [a, b] = selection.length
-    ? [selection[0], selection[1] ?? (selection[0] === "US" ? "WA" : "US")]
-    : [v.a, v.b];
-  if (!query && selection.length && a !== b)
-    return [
-      {
-        title: places[a].name + " vs " + places[b].name,
-        view: {
-          ...start,
-          a,
-          b,
-          id: selection.length === 1 ? "income" : v.id,
-          tab: selection.length === 1 ? "Overview" : v.tab,
-        },
-      },
-    ];
-  if (!query || a === b) return results;
+  const [a, b] = selection;
+  const context =
+    selection.length === 2
+      ? { ...start, a, b, id: v.id, tab: v.tab }
+      : a
+        ? placeView(a, v.edition)
+        : v.single
+          ? placeView(v.a, v.edition)
+          : { ...start, a: v.a, b: v.b };
+  const label = context.single
+    ? places[context.a].name
+    : context.a + " vs " + context.b;
+  if (!query) return selection.length ? [{ title: label, view: context }] : [];
   if (query === "spending")
     return ["total", "school"].map((id) => ({
       measure: true,
@@ -126,13 +139,9 @@ export function search(text: string, v: View): Result[] {
           ? "Consumer spending per person"
           : "School spending per pupil") +
         " · " +
-        a +
-        " vs " +
-        b,
+        label,
       view: {
-        ...start,
-        a,
-        b,
+        ...context,
         tab: id === "total" ? "Spending" : "Education",
         id,
       },
@@ -142,10 +151,10 @@ export function search(text: string, v: View): Result[] {
       if (places[k].name.toLowerCase().startsWith(query))
         results.push({
           title: places[k].name,
-          view: { ...start, a: k, b: "US", id: "income" },
+          view: placeView(k, v.edition),
         });
   for (const [id, m] of Object.entries(measures)) {
-    if (query === "rent" && id !== "rent") continue;
+    if (["rent", "income", "jobs"].includes(query) && id !== query) continue;
     if (
       !(
         m.label +
@@ -160,9 +169,8 @@ export function search(text: string, v: View): Result[] {
     const tab = Object.keys(tabs).find((t) => tabs[t].includes(id))!;
     results.push({
       measure: true,
-      title:
-        m.label + " · " + (tab === "Trends" ? "Trend · " : "") + a + " vs " + b,
-      view: { ...start, a, b, tab, id },
+      title: m.label + " · " + (tab === "Trends" ? "Trend · " : "") + label,
+      view: { ...context, tab, id },
     });
   }
   return results.slice(0, 8);
@@ -174,7 +182,11 @@ export function historyKey(date?: Edition) {
   return date === review ? "atlas.picks.v1." + date : "atlas.picks.v1";
 }
 
-export function recentPicks(raw: string, date?: Edition, now = Date.now()): Pick[] {
+export function recentPicks(
+  raw: string,
+  date?: Edition,
+  now = Date.now(),
+): Pick[] {
   const { measures } = catalog(date);
   const picks: Pick[] = JSON.parse(raw);
   return picks

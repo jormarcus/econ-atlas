@@ -1,6 +1,6 @@
 import "./globals.css";
 export const metadata = {
-  title: "Econ Atlas · Compare states",
+  title: "Econ Atlas · Work in the United States",
   description:
     "Explore household costs, spending, education and trends across the United States.",
 };
