@@ -28,12 +28,13 @@ import {
   type Project,
   type View,
 } from "../atlas";
-import { Directory, Labor, Legend, mapLayer, shade } from "./Labor";
+import { Directory, Labor, Legend, mapLayer } from "./Labor";
 import { Measures, Households } from "./Measures";
 import type { Leaders } from "../industries";
 import National from "./National";
 import Search from "./Search";
 import StateOutput from "./StateOutput";
+import { gdpYears, isHistoricalGDPYear } from "../state-gdp";
 
 const ProfileContext = dynamic(() => import("./ProfileContext"));
 const codes = [...states, "US"];
@@ -126,17 +127,34 @@ export function MapPanel({
             <p>{layer.gdp ? "Select a state or DC to see its GDP and industries." : "Select a state or DC to explore its profile."}</p>
           </div>
           {supportsMapLayers(view) && (
-            <label className="map-layer-label">
-              Color map by
-              <select
-                id="map-layer"
-                value={layer.gdp ? "gdp" : "jobs"}
-                onChange={(event) => go({ ...view, map: event.target.value === "gdp" ? "gdp" : undefined })}
-              >
-                <option value="jobs">Job growth</option>
-                <option value="gdp">Real GDP growth</option>
-              </select>
-            </label>
+            <div className="map-controls">
+              <label className="map-layer-label">
+                Color map by
+                <select
+                  id="map-layer"
+                  value={layer.gdp ? "gdp" : "jobs"}
+                  onChange={(event) => go({ ...view, map: event.target.value === "gdp" ? "gdp" : undefined, gdpYear: undefined })}
+                >
+                  <option value="jobs">Job growth</option>
+                  <option value="gdp">Real GDP growth</option>
+                </select>
+              </label>
+              {layer.gdp && (
+                <label className="map-layer-label">
+                  GDP year
+                  <select
+                    id="map-year"
+                    value={layer.year}
+                    onChange={(event) => {
+                      const year = Number(event.target.value);
+                      go({ ...view, gdpYear: isHistoricalGDPYear(year) ? year : undefined });
+                    }}
+                  >
+                    {[...gdpYears].reverse().map((year) => <option key={year} value={year}>Q3 {year}</option>)}
+                  </select>
+                </label>
+              )}
+            </div>
           )}
         </div>
       ) : (
@@ -222,7 +240,7 @@ export function MapPanel({
               data-state={p.k}
               points={p.points}
               fill={
-                view.single ? shade(layer.rateFor(p.k), layer.band) : undefined
+                view.single ? layer.fill(layer.rateFor(p.k)) : undefined
               }
               onClick={({ detail, nativeEvent }) => {
                 const press = mapPress.current;
@@ -655,7 +673,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [unavailable, setUnavailable] = useState("");
   const storyOrigin = [
     view.edition, view.single, view.a, view.b, view.tab, view.id,
-    view.indicator, view.output, view.ranking,
+    view.indicator, view.output, view.ranking, view.gdpYear,
   ].join("/");
   const storyState = projectFor(view.story, view.edition)?.state;
   useEffect(() => {
@@ -676,7 +694,8 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     openedStory.current = storyState
       ? { id: view.story, state: storyState, origin: storyOrigin, fromNational: view.single === true && view.a === "US" }
       : null;
-    if (unavailable || document.activeElement?.id === "map-layer") return;
+    const activeId = document.activeElement?.id;
+    if (unavailable || activeId === "map-layer" || activeId === "map-year") return;
     if (view.story) {
       focusDetail("story-" + view.story, "nearest");
     } else if (previousStory?.origin === storyOrigin) {
@@ -690,9 +709,10 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     } else if (view.indicator) {
       focusDetail(view.indicator, "center");
     } else if (view.output) {
-      focusDetail("state-output", "start");
+      if (view.gdpYear) focusDetail("gdp-year-" + view.gdpYear, "center");
+      else focusDetail("state-output", "start");
     } else if (enteredGDPMap) {
-      focusDetail("map-layer", "nearest");
+      focusDetail(view.gdpYear ? "map-year" : "map-layer", "nearest");
     } else if (view.single && (keepDetail || view.id !== "jobs"))
       document
         .querySelector(".sheet:not(.household)")
@@ -702,7 +722,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
         .querySelector("#rank-summary")
         ?.scrollIntoView({ block: "nearest" });
     else if (view.single) window.scrollTo(0, 0);
-  }, [view.a, view.single, view.indicator, view.map, view.output, view.id, view.story, view.ranking, storyOrigin, storyState, unavailable]);
+  }, [view.a, view.single, view.indicator, view.map, view.gdpYear, view.output, view.id, view.story, view.ranking, storyOrigin, storyState, unavailable]);
   function go(next: View) {
     if (view.single && !next.single) window.scrollTo(0, 0);
     location.hash = link(next);
@@ -710,7 +730,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     setView(next);
   }
   function searchGo(next: View) {
-    if (supportsMapLayers(next) && view.map) next = { ...next, map: view.map };
+    if (supportsMapLayers(next) && view.map) next = { ...next, map: view.map, gdpYear: view.gdpYear };
     if (!next.story) openedStory.current = null;
     go(next);
     if (next.story) {
@@ -797,8 +817,8 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
           <Labor view={view} />
           {view.edition === review && (
             view.a === "US"
-              ? <National selected={view.indicator} map={view.map} />
-              : <StateOutput code={view.a} />
+              ? <National selected={view.indicator} map={view.map} gdpYear={view.gdpYear} />
+              : <StateOutput code={view.a} gdpYear={view.output ? view.gdpYear : undefined} />
           )}
           {view.a === "US" ? (
             <div className="explorer">

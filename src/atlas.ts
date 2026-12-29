@@ -2,6 +2,7 @@ import snapshot from "../data/comparison.json";
 import candidate from "../data/2026-12-r2/snapshot.json";
 import labor from "../data/labor.json";
 import stories from "../data/projects.json";
+import { gdpYears, isHistoricalGDPYear } from "./state-gdp";
 export const edition = "2026-12";
 export const review = "2026-12-r2";
 export type Edition = typeof edition | typeof review;
@@ -366,6 +367,7 @@ export const indicatorLabels = {
 export type View = {
   indicator?: Indicator;
   map?: "gdp";
+  gdpYear?: number;
   output?: true;
   single?: true;
   edition?: Edition;
@@ -412,6 +414,7 @@ export function withRanking(view: View, ranking: View["ranking"]): View {
   const next = { ...view, ranking };
   delete next.indicator;
   delete next.output;
+  if (next.map !== "gdp") delete next.gdpYear;
   return next;
 }
 
@@ -428,10 +431,13 @@ export function link(v: View) {
   if (story) path.push(story);
   const profile = v.edition === review && (v.single || v.a === "US" || v.b === "US");
   const national = supportsMapLayers(v);
+  const gdpMap = national && v.map === "gdp";
+  const output = v.single && v.a !== "US" && v.edition === review && !v.ranking && v.output;
   const detail = [
     national && !v.ranking && v.indicator && "indicator=" + v.indicator,
-    national && v.map === "gdp" && "map=gdp",
-    v.single && v.a !== "US" && v.edition === review && !v.ranking && v.output && "output",
+    gdpMap && "map=gdp",
+    output && "output",
+    (gdpMap || output) && isHistoricalGDPYear(v.gdpYear) && "year=" + v.gdpYear,
     v.ranking,
     v.sources && "sources",
     profile && v.industry && "industry",
@@ -463,6 +469,11 @@ export function parse(hash: string): View {
   const ranking = options.find(
     (option) => option === "high" || option === "low",
   );
+  const gdpMap = national && options.includes("map=gdp");
+  const output = single && a !== "US" && date === review && !ranking && options.includes("output");
+  const gdpYear = (gdpMap || output)
+    ? gdpYears.find((year) => isHistoricalGDPYear(year) && options.includes("year=" + year))
+    : undefined;
   return {
     ...opening(date),
     a,
@@ -472,9 +483,9 @@ export function parse(hash: string): View {
     ...(date === review && (single || a === "US" || b === "US") && options.includes("industry")
       ? { industry: true } : {}),
     ...(indicator && !ranking && { indicator }),
-    ...(national && options.includes("map=gdp") && { map: "gdp" }),
-    ...(single && a !== "US" && date === review && !ranking && options.includes("output")
-      ? { output: true } : {}),
+    ...(gdpMap && { map: "gdp" }),
+    ...(output && { output: true }),
+    ...(gdpYear !== undefined && { gdpYear }),
     ...(options.includes("sources") && { sources: true }),
     ...(ranking && { ranking }),
     story: storyInView({ a, b, single: single || undefined, edition: date, story }),
