@@ -650,6 +650,7 @@ function focusDetail(id: string, block: ScrollLogicalPosition) {
 export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [view, setView] = useState(() => placeView());
   const fromMeasures = useRef(false);
+  const previousMap = useRef<View["map"]>(undefined);
   const openedStory = useRef<{ id: string; state: string; origin: string; fromNational: boolean } | null>(null);
   const [unavailable, setUnavailable] = useState("");
   const storyOrigin = [
@@ -669,6 +670,8 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   useEffect(() => {
     const keepDetail = fromMeasures.current;
     fromMeasures.current = false;
+    const enteredGDPMap = view.map === "gdp" && previousMap.current !== view.map;
+    previousMap.current = view.map;
     const previousStory = openedStory.current;
     openedStory.current = storyState
       ? { id: view.story, state: storyState, origin: storyOrigin, fromNational: view.single === true && view.a === "US" }
@@ -688,7 +691,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
       focusDetail(view.indicator, "center");
     } else if (view.output) {
       focusDetail("state-output", "start");
-    } else if (view.map === "gdp") {
+    } else if (enteredGDPMap) {
       focusDetail("map-layer", "nearest");
     } else if (view.single && (keepDetail || view.id !== "jobs"))
       document

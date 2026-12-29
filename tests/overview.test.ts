@@ -112,7 +112,7 @@ test("the GDP map, directory, and destinations agree with every dated state GDP 
   assert.deepEqual(Object.keys(gdp.places).sort(), [...states].sort());
   for (const [code, row] of Object.entries(gdp.places)) {
     const label = (row.realGrowth > 0 ? "+" : "") + row.realGrowth.toFixed(1) + "%";
-    const destination = { ...placeView(code), output: true };
+    const destination: View = { ...placeView(code), output: true };
     assert.deepEqual(layer.destination(code), destination);
     assert.deepEqual(parse(link(destination)), destination);
     assert.ok(map.includes('fill="' + shade(row.realGrowth, 1.5) + '"><title>' + places[code].name + " · " + label + "</title>"), code);
