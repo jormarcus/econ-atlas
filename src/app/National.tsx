@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import data from "../../data/national/2026-12-29/summary.json";
 import sources from "../../data/national/2026-12-29/sources.json";
-import { indicatorLabels, indicators, link, placeView, type Indicator } from "../atlas";
+import { indicatorLabels, indicators, link, placeView, type Indicator, type View } from "../atlas";
 
 const { gdp, prices, earnings } = sources;
 
@@ -39,7 +39,7 @@ function Evidence({ id }: { id: Indicator }) {
   );
 }
 
-export default function National({ selected }: { selected?: Indicator }) {
+export default function National({ selected, map }: { selected?: Indicator; map?: View["map"] }) {
   return (
     <section className="nationalPanel" aria-label="US changes from a year earlier">
       <div className="indicatorGrid">
@@ -49,7 +49,7 @@ export default function National({ selected }: { selected?: Indicator }) {
             <Fragment key={id}>
             <a id={id} aria-expanded={active}
               aria-controls={active ? "evidence" : undefined}
-              href={link(active ? placeView() : { ...placeView(), indicator: id })}>
+              href={link({ ...placeView(), map, indicator: active ? undefined : id })}>
               <strong>{indicatorLabels[id]}</strong>
               <b>+{data[id].percent}%</b>
               <span>{id === "gdp" ? "Q3 2025 – Q3 2026" : "Nov 2025 – Nov 2026"}

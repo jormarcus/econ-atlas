@@ -24,10 +24,11 @@ import {
   unavailableEdition,
   alternative,
   replace,
+  supportsMapLayers,
   type Project,
   type View,
 } from "../atlas";
-import { Directory, Labor, Legend, growth, shade } from "./Labor";
+import { Directory, Labor, Legend, mapLayer, shade } from "./Labor";
 import { Measures, Households } from "./Measures";
 import type { Leaders } from "../industries";
 import National from "./National";
@@ -88,9 +89,10 @@ export function MapPanel({
     blocked: boolean;
     state?: string;
   } | null>(null);
-  const { a, b, edition } = view;
+  const { a, b } = view;
+  const layer = mapLayer(view);
   function pick(code: string) {
-    go(view.single ? placeView(code, edition) : replace(view, code));
+    go(view.single ? layer.destination(code) : replace(view, code));
   }
   const active = shapes
     .filter((p) => [a, b].includes(p.k))
@@ -118,10 +120,25 @@ export function MapPanel({
   return (
     <section>
       {view.single ? (
-        <>
-          <h2>Where did jobs grow?</h2>
-          <p>Select a state or DC to explore its profile.</p>
-        </>
+        <div className={supportsMapLayers(view) ? "map-heading map-heading-controls" : "map-heading"}>
+          <div>
+            <h2>{layer.gdp ? "Where did real GDP grow?" : "Where did jobs grow?"}</h2>
+            <p>{layer.gdp ? "Select a state or DC to see its GDP and industries." : "Select a state or DC to explore its profile."}</p>
+          </div>
+          {supportsMapLayers(view) && (
+            <label className="map-layer-label">
+              Color map by
+              <select
+                id="map-layer"
+                value={layer.gdp ? "gdp" : "jobs"}
+                onChange={(event) => go({ ...view, map: event.target.value === "gdp" ? "gdp" : undefined })}
+              >
+                <option value="jobs">Payroll job growth</option>
+                <option value="gdp">Real GDP growth</option>
+              </select>
+            </label>
+          )}
+        </div>
       ) : (
         <>
           <small>Life across America</small>
@@ -205,7 +222,7 @@ export function MapPanel({
               data-state={p.k}
               points={p.points}
               fill={
-                view.single ? shade(value(p.k, "jobs", edition)) : undefined
+                view.single ? shade(layer.rateFor(p.k), layer.band) : undefined
               }
               onClick={({ detail, nativeEvent }) => {
                 const press = mapPress.current;
@@ -224,7 +241,7 @@ export function MapPanel({
             >
               <title>
                 {places[p.k].name +
-                  (view.single ? " · " + growth(p.k, edition) : "")}
+                  (view.single ? " · " + layer.reading(p.k) : "")}
               </title>
             </polygon>
           ))}
@@ -656,7 +673,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     openedStory.current = storyState
       ? { id: view.story, state: storyState, origin: storyOrigin, fromNational: view.single === true && view.a === "US" }
       : null;
-    if (unavailable) return;
+    if (unavailable || document.activeElement?.id === "map-layer") return;
     if (view.story) {
       focusDetail("story-" + view.story, "nearest");
     } else if (previousStory?.origin === storyOrigin) {
@@ -671,6 +688,8 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
       focusDetail(view.indicator, "center");
     } else if (view.output) {
       focusDetail("state-output", "start");
+    } else if (view.map === "gdp") {
+      focusDetail("map-layer", "nearest");
     } else if (view.single && (keepDetail || view.id !== "jobs"))
       document
         .querySelector(".sheet:not(.household)")
@@ -680,7 +699,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
         .querySelector("#rank-summary")
         ?.scrollIntoView({ block: "nearest" });
     else if (view.single) window.scrollTo(0, 0);
-  }, [view.a, view.single, view.indicator, view.output, view.id, view.story, view.ranking, storyOrigin, storyState, unavailable]);
+  }, [view.a, view.single, view.indicator, view.map, view.output, view.id, view.story, view.ranking, storyOrigin, storyState, unavailable]);
   function go(next: View) {
     if (view.single && !next.single) window.scrollTo(0, 0);
     location.hash = link(next);
@@ -688,6 +707,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     setView(next);
   }
   function searchGo(next: View) {
+    if (supportsMapLayers(next) && view.map) next = { ...next, map: view.map };
     if (!next.story) openedStory.current = null;
     go(next);
     if (next.story) {
@@ -774,7 +794,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
           <Labor view={view} />
           {view.edition === review && (
             view.a === "US"
-              ? <National selected={view.indicator} />
+              ? <National selected={view.indicator} map={view.map} />
               : <StateOutput code={view.a} />
           )}
           {view.a === "US" ? (

@@ -7,9 +7,11 @@ import {
   placeView,
   review,
   states,
+  supportsMapLayers,
   value,
   type View,
 } from "../atlas";
+import { formatRealGrowth, release, stateGDP } from "../state-gdp";
 
 export function growth(code: string, date: View["edition"]) {
   const rate = value(code, "jobs", date);
@@ -18,15 +20,34 @@ export function growth(code: string, date: View["edition"]) {
     : "Unavailable";
 }
 
-export function shade(rate: number) {
+export function shade(rate: number, band = 0.6) {
   if (!Number.isFinite(rate)) return "url(#missing)";
   if (!rate) return "#f5f7fb";
-  const step = Math.min(2, Math.floor(Math.abs(rate) / 0.6));
+  const step = Math.min(2, Math.floor(Math.abs(rate) / band));
   return (
     rate < 0
       ? ["#ffb489", "#ef7740", "#bb4118"]
       : ["#94d8ed", "#388be3", "#124bb3"]
   )[step];
+}
+
+export function mapLayer(view: View) {
+  const gdp = supportsMapLayers(view) && view.map === "gdp";
+  const rateFor = (code: string) => gdp ? stateGDP[code]?.realGrowth ?? NaN : value(code, "jobs", view.edition);
+  const jobMeasure = catalog(view.edition).measures.jobs;
+  return {
+    gdp,
+    band: gdp ? 1.5 : 0.6,
+    label: gdp ? "Real GDP growth" : "Nonfarm payroll growth",
+    period: gdp ? `${release.priorQuarter} – ${release.quarter}` : view.edition === review ? "Nov 2025 – Nov 2026" : "Oct 2025 – Oct 2026",
+    source: gdp ? release.url : jobMeasure.url,
+    rateFor,
+    reading: (code: string) => gdp ? formatRealGrowth(rateFor(code)) : growth(code, view.edition),
+    destination: (code: string): View => ({
+      ...placeView(code, view.edition),
+      ...(gdp && { output: true }),
+    }),
+  };
 }
 
 export function Labor({ view }: { view: View }) {
@@ -148,6 +169,7 @@ export function matchingStates(filter: string) {
 export function Directory({ view }: { view: View }) {
   const [filter, setFilter] = useState("");
   const matches = matchingStates(filter);
+  const layer = mapLayer(view);
   return (
     <div className="directory">
       <label htmlFor="filter">Find a state or DC</label>
@@ -159,17 +181,15 @@ export function Directory({ view }: { view: View }) {
         onChange={(e) => setFilter(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && matches.length === 1)
-            location.hash = link(placeView(matches[0], view.edition));
+            location.hash = link(layer.destination(matches[0]));
         }}
       />
-      <small>
-        Annual payroll growth · {catalog(view.edition).measures.jobs.year}
-      </small>
+      <small>{layer.label} · {layer.period}</small>
       <div className="stateList">
         {matches.map((k) => (
-          <a href={link(placeView(k, view.edition))} key={k}>
+          <a href={link(layer.destination(k))} key={k}>
             <span>{places[k].name}</span>
-            <b>{growth(k, view.edition)}</b> ›
+            <b>{layer.reading(k)}</b> ›
           </a>
         ))}
         {!matches.length && (
@@ -181,30 +201,29 @@ export function Directory({ view }: { view: View }) {
 }
 
 export function Legend({ view }: { view: View }) {
+  const layer = mapLayer(view);
+  const { band } = layer;
+  const cutoff = band.toFixed(1);
+  const upper = (2 * band).toFixed(1);
   return (
     <div className="legend">
-      <strong>
-        Nonfarm payroll growth ·{" "}
-        {view.edition === review
-          ? "Nov 2025 – Nov 2026"
-          : "Oct 2025 – Oct 2026"}
-      </strong>
+      <strong>{layer.label} · {layer.period}</strong>
       <div className="scale">
-        {[-1.2, -0.6, -0.1, 0, 0.1, 0.6, 1.2].map((n) => (
-          <i key={n} style={{ background: shade(n) }} />
+        {[-2, -1, -0.5, 0, 0.5, 1, 2].map((n) => (
+          <i key={n} style={{ background: shade(n * band, band) }} />
         ))}
       </div>
       <div className="ticks">
-        <span>−1.2%</span>
-        <span>−0.6%</span>
+        <span>{layer.gdp && "≤"}−{upper}%</span>
+        <span>−{cutoff}%</span>
         <span>0%</span>
-        <span>+0.6%</span>
-        <span>+1.2%</span>
+        <span>+{cutoff}%</span>
+        <span>{layer.gdp && "≥"}+{upper}%</span>
       </div>
       <p>
         <i className="missing" /> Unavailable ·{" "}
-        <a href={catalog(view.edition).measures.jobs.url}>BLS payrolls</a> ·
-        Preliminary
+        <a href={layer.source}>{layer.gdp ? "BEA state GDP" : "BLS payrolls"}</a> ·{" "}
+        {layer.gdp ? "Adjusted for price changes" : "Preliminary"}
       </p>
     </div>
   );
