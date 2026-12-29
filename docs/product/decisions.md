@@ -108,3 +108,9 @@ Accept when both Washington timelines are independently reachable from the US ov
 Jordan asked to continue feature work after the initiative update. Add a seven-point real GDP history to each current state profile. Use Q3 2020 through Q3 2026 and compare each point with the same quarter one year earlier. Use the December 23 BEA vintage for the whole series so the latest point agrees with the profile headline.
 
 Show one zero-centered scale across all states and DC. Label every point and keep the values available as text. Accept when the series reproduces from the saved source rows, the chart distinguishes declines and gains, and the chart fits narrow and enlarged-text layouts. Preserve earlier editions, national details, and comparison links.
+
+### 2026-12-29 · GDP growth map layer
+
+Jordan asked to continue feature work after merging state GDP history. Add real GDP growth as an optional layer on the current national overview. Keep payroll growth as the default. Use the December 23 BEA release and show Q3 2026 relative to Q3 2025. Give the layer its own zero-centered scale and apply it to both the map and the state directory.
+
+Accept when the map and list agree for all 50 states and DC, each state opens its GDP profile, the layer survives Back and reload, and the control works with a keyboard and enlarged text. Keep the original edition, comparison map, national indicator figures, and payroll defaults stable.
