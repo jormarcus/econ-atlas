@@ -12,7 +12,7 @@ Reuse the owner above. Load the matching instructions from [.codex/agents](.code
 
 ## Local Resource & Cloud Offloading Rules
 
-_Scope: Jordan's Mac only. If you are already in a cloud session (`CLAUDE_CODE_REMOTE=true`, or Codex Cloud), skip this section: run the checks where you are and do not dispatch again._
+_Scope: Jordan's Mac only. If you are already in a cloud session (Codex Cloud, Claude Cloud or Antigravity Remote Agents), skip this section: run the checks where you are and do not dispatch again._
 
 ### Cloud CLI use and delegation
 
@@ -22,11 +22,12 @@ Assigning another agent responsibility for a feature, refactor, diagnosis, fix o
 
 ### Choosing where to run work
 
-When the execution location is undecided for a large feature, refactor or heavy check, summarize the proposed work in 3–5 bullets and ask **Where should I run this work?** Offer all three choices together:
+When the execution location is undecided for a large feature, refactor or heavy check, summarize the proposed work in 3–5 bullets and ask **Where should I run this work?** Offer all four choices together:
 
 1. **Codex Cloud** (recommended for heavy work) — run remotely on the pushed branch.
 2. **Local Mac** — run the listed work on Jordan's 16 GB Mac. Selecting this option explicitly authorizes local execution of those steps only.
 3. **Claude Cloud** — prepare the command for Jordan to run in a terminal.
+4. **Gemini (Google Antigravity)** — run remotely in a project connected to this GitHub repository.
 
 Honor an existing choice for the same task without asking again. Flag unavailable options and explain any required manual step. If the chosen route fails, ask before switching. Never infer local approval from silence or a cloud failure.
 
@@ -41,6 +42,7 @@ Honor an existing choice for the same task without asking again. Flag unavailabl
 
   `claude --cloud "<pinned checkout, exact commands and outputs to return>"`
   Share the resulting `claude.ai/code/<session-id>` link when available. When asked to pull it back, run `claude --teleport <session-id>`.
+- **Gemini via [Antigravity Remote Agents](https://antigravity.google/docs/remote-agents/).** Push the branch first. Use `agy --remote-agent --project="<remote project name or ID>"` with a project connected to `jormarcus/econ-atlas`. Confirm the session shows `remote` and select a Gemini model. In the remote checkout, verify the repository, run `git fetch origin <branch> && git checkout --detach FETCH_HEAD && git rev-parse HEAD` and match the SHA to the pushed commit before running the listed checks. If access is missing, explain the setup needed and ask before switching. Keep credentials and local env files out of prompts.
 - **Dispatch Protocol:** Before running a cloud command, use the 3–5 bullet specification above or write one if Jordan already selected a provider.
 
 ### Precedence and dispatch notes
