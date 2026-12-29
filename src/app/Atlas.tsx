@@ -275,7 +275,11 @@ function Stories({ view, go }: { view: View; go: (v: View) => void }) {
     if (matches.length || view.single || profile) return matches;
     return [{ id: "payroll-" + code, code }];
   });
-  const collectionClass = expandedCoverage ? " story-collection" : view.single && !national ? " state-stories" : "";
+  const collectionClass = expandedCoverage
+    ? " story-collection"
+    : view.single && !national
+      ? " state-stories"
+      : !view.single && cards.length > 2 ? " comparison-stories" : "";
   return (
     cards.length > 0 && (
       <>
