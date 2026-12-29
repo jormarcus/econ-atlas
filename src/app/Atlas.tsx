@@ -133,7 +133,7 @@ export function MapPanel({
                 value={layer.gdp ? "gdp" : "jobs"}
                 onChange={(event) => go({ ...view, map: event.target.value === "gdp" ? "gdp" : undefined })}
               >
-                <option value="jobs">Payroll job growth</option>
+                <option value="jobs">Job growth</option>
                 <option value="gdp">Real GDP growth</option>
               </select>
             </label>

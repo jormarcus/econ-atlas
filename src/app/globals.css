@@ -747,13 +747,14 @@ h1 {
 .map-heading-controls {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: flex-end;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
   text-align: left;
 }
 .map-layer-label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   max-width: 100%;
   font-size: 0.875rem;
@@ -761,6 +762,7 @@ h1 {
 }
 .map-layer-label select {
   min-height: 44px;
+  min-width: 0;
   max-width: 100%;
   padding: 0.4rem 0.6rem;
   border: 1px solid #98b3d6;
