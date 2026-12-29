@@ -1,11 +1,12 @@
 import json
 import unittest
 
-from scripts.state_gdp import ROOT, STATES, extract, reproduce
+from scripts.state_gdp import ROOT, STATES, extract, extract_history, reproduce, reproduce_history
 
 
 class StateGDPTests(unittest.TestCase):
     observations = (ROOT / "observations.csv").read_text()
+    history = (ROOT / "real-history.csv").read_text()
 
     def test_reproduce_all_profiles(self):
         result = reproduce(self.observations)
@@ -32,3 +33,29 @@ class StateGDPTests(unittest.TestCase):
                 reproduce(extract_csv)
         with self.assertRaisesRegex(ValueError, "Archive does not match"):
             extract(b"wrong vintage")
+
+    def test_history_matches_profile_and_uses_one_zero_centered_scale(self):
+        result = reproduce_history(self.history)
+        self.assertEqual(result, json.loads((ROOT / "growth-history.json").read_text()))
+        self.assertEqual(list(result["years"]), list(range(2020, 2027)))
+        self.assertEqual(result["axisLimit"], 14)
+        self.assertEqual(result["places"]["IN"], [-1.0, 5.9, 1.4, 1.3, 4.0, 1.6, 2.0])
+        profiles = reproduce(self.observations)["places"]
+        self.assertEqual(result["places"].keys(), profiles.keys())
+        for code, rates in result["places"].items():
+            self.assertEqual(len(rates), len(result["years"]))
+            self.assertEqual(rates[-1], profiles[code]["realGrowth"])
+            self.assertTrue(all(abs(rate) <= result["axisLimit"] for rate in rates))
+
+    def test_history_rejects_incomplete_or_changed_inputs(self):
+        header, row, rest = self.history.split("\n", 2)
+        for invalid in (
+            f"{header}\n{rest}",
+            self.history + row + "\n",
+            self.history.replace("2019:Q3", "2019:Q2", 1),
+            self.history.replace(row, row.rpartition(",")[0] + ",NaN", 1),
+        ):
+            with self.assertRaises(ValueError):
+                reproduce_history(invalid)
+        with self.assertRaisesRegex(ValueError, "Archive does not match"):
+            extract_history(b"wrong vintage")

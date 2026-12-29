@@ -1,8 +1,10 @@
 import { places } from "../atlas";
 import data from "../../data/state-gdp/2026-12-23/summary.json";
+import history from "../../data/state-gdp/2026-12-23/growth-history.json";
 
 type StateGDP = (typeof data.places)[keyof typeof data.places];
 const records: Partial<Record<string, StateGDP>> = data.places;
+const histories: Partial<Record<string, number[]>> = history.places;
 const { release, sectorCount } = data;
 
 const decimal = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -21,6 +23,43 @@ function economySize(millions: number) {
   return millions >= 1_000_000
     ? `$${decimal.format(millions / 1_000_000)} trillion`
     : `$${decimal.format(millions / 1_000)} billion`;
+}
+
+function GrowthHistory({ code }: { code: string }) {
+  const rates = histories[code];
+  if (!rates) return null;
+  const { years, axisLimit } = history;
+
+  return (
+    <div className="state-growth-history">
+      <div>
+        <h3>Real GDP growth over time</h3>
+        <p>Each bar compares the third quarter with the same quarter a year earlier.</p>
+      </div>
+      <div>
+        <div className="state-growth-row state-growth-axis" aria-hidden="true">
+          <div><span>−{axisLimit}%</span><span>0%</span><span>+{axisLimit}%</span></div>
+        </div>
+        <ul className="state-growth-list" aria-label="Change in real GDP by year" role="list">
+          {years.map((year, index) => {
+            const rate = rates[index];
+            return (
+              <li className="state-growth-row" key={year}>
+                <span>Q3 {year}</span>
+                <span className="state-growth-track" aria-hidden="true">
+                  <span
+                    className={rate < 0 ? "state-growth-loss" : "state-growth-gain"}
+                    style={{ width: `${50 * Math.abs(rate) / axisLimit}%` }}
+                  />
+                </span>
+                <strong>{growth.format(rate / 100)}</strong>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
 }
 
 export default function StateOutput({ code }: { code: string }) {
@@ -61,6 +100,7 @@ export default function StateOutput({ code }: { code: string }) {
           </div>
         </div>
       ) : <p>GDP figures are unavailable for this place.</p>}
+      {stats && <GrowthHistory code={code} />}
       <details>
         <summary>Source and methods · BEA, <time dateTime={release.published}>{published}</time></summary>
         <p>GDP measures the value created by producers in a place. Real growth compares the same quarter a year apart. The annual rate expresses the quarter’s economic size at a yearly pace.</p>
