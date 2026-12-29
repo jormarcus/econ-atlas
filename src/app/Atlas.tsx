@@ -332,12 +332,12 @@ function Stories({ view, go }: { view: View; go: (v: View) => void }) {
                     >
                       Close timeline
                     </button>
-                    {view.single && a !== k && (
+                    {view.single && edition === review && a !== k && (
                       <a className="project-profile" href={link(placeView(k, edition))}>
                         Open {places[k].name} profile →
                       </a>
                     )}
-                    {!view.single && (
+                    {(!view.single || edition !== review) && (
                       <button
                         className="action"
                         onClick={() =>
@@ -646,6 +646,8 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
       focusDetail("story-" + view.story, "nearest");
     } else if (previousStory?.origin === storyOrigin) {
       focusDetail("story-" + previousStory.code, "nearest");
+    } else if (view.single && previousStory?.code === view.a) {
+      focusDetail("place-heading", "start");
     } else if (view.single && view.ranking) {
       const board = document.getElementById("board");
       board?.querySelector("button")?.focus({ preventScroll: true });
@@ -663,7 +665,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
         .querySelector("#rank-summary")
         ?.scrollIntoView({ block: "nearest" });
     else if (view.single) window.scrollTo(0, 0);
-  }, [view.single, view.indicator, view.output, view.id, view.story, view.ranking, storyOrigin, unavailable]);
+  }, [view.a, view.single, view.indicator, view.output, view.id, view.story, view.ranking, storyOrigin, unavailable]);
   function go(next: View) {
     if (view.single && !next.single) window.scrollTo(0, 0);
     location.hash = link(next);

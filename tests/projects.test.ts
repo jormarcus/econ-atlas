@@ -28,3 +28,9 @@ test("earlier editions keep the two original stories", () => {
   }
   assert.equal(projectFor("constructor", review), undefined);
 });
+
+test("state prefixes still open profiles when an initiative name includes the state", () => {
+  for (const [query, code] of [["Ariz", "AZ"], ["Arizona", "AZ"], ["Ohi", "OH"], ["Ohio", "OH"]]) {
+    assert.deepEqual(search(query, placeView()).map(({ view }) => view), [placeView(code)]);
+  }
+});

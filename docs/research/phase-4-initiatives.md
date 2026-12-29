@@ -10,4 +10,6 @@ Reviewed December 29, 2026. The national overview and the relevant state profile
 
 Review entries in [the project catalog](../../data/projects.json) against the same project scope at each check. Keep superseded forecasts in the timeline. Record the effective date and source for each event. Treat a licensing decision, cost recovery order, physical milestone and start of commercial service as separate events.
 
+Direct requests to the three TSMC pages returned HTTP 403 during review. Indexed copies of the company’s pages supported the dates. TSMC also filed its original announcement with the SEC. [May 2020 Form 6-K](https://www.sec.gov/Archives/edgar/data/1046179/000156459020025607/tsm-6k_20200514.htm)
+
 [California high-speed rail](california-rail.md) remains under research. Keep the verified civil milestone separate from track installation and passenger service.

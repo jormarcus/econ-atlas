@@ -74,7 +74,7 @@ export function search(text: string, v: View): Result[] {
       measure: true,
       view: { ...withRanking(v, "low"), tab: "Housing", id, story: "" },
     }));
-  if (query.length >= 3 && !Object.values(places).some((place) => place.name.toLowerCase() === query)) {
+  if (query.length >= 3 && !Object.values(places).some((place) => place.name.toLowerCase().startsWith(query))) {
     for (const k of Object.keys(projects)) {
       const project = projectFor(k, v.edition);
       if (project && project.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().includes(query)) {

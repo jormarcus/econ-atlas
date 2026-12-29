@@ -848,7 +848,18 @@ h1 {
 .overview .story-collection {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  align-items: stretch;
+  align-items: start;
+}
+.story-collection .line {
+  min-height: 48px;
+}
+@media (min-width: 1200px) {
+  .story-collection .line {
+    min-height: 75px;
+  }
+  .story-collection .story:has(.line[aria-expanded="true"]) {
+    grid-column: span 2;
+  }
 }
 .overview .story {
   padding: 14px;

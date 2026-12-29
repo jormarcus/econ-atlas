@@ -50,7 +50,7 @@ export function Labor({ view }: { view: View }) {
         {national ? "National overview" : "State profile · " + a} ·{" "}
         {overview ? "December" : revised ? "November" : "October"} 2026
       </small>
-      <h1>{overview ? "The US economy" : "Work in " + name}</h1>
+      <h1 id="place-heading" tabIndex={-1}>{overview ? "The US economy" : "Work in " + name}</h1>
       <p className="answer">
         {Number.isFinite(count) ? (
           <>
