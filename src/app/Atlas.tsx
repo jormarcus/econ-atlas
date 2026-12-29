@@ -613,10 +613,10 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
   );
 }
 
-function focusStateOutput() {
-  const heading = document.getElementById("state-output");
-  heading?.focus({ preventScroll: true });
-  heading?.scrollIntoView({ block: "start" });
+function focusDetail(id: string, block: ScrollLogicalPosition) {
+  const target = document.getElementById(id);
+  target?.focus({ preventScroll: true });
+  target?.scrollIntoView({ block });
 }
 
 export default function Atlas({ leaders }: { leaders: Leaders }) {
@@ -646,11 +646,9 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
       board?.querySelector("button")?.focus({ preventScroll: true });
       board?.scrollIntoView({ block: "start" });
     } else if (view.indicator) {
-      const trigger = document.getElementById(view.indicator);
-      trigger?.focus({ preventScroll: true });
-      trigger?.scrollIntoView({ block: "center" });
+      focusDetail(view.indicator, "center");
     } else if (view.output) {
-      focusStateOutput();
+      focusDetail("state-output", "start");
     } else if (view.single && (keepDetail || view.id !== "jobs"))
       document
         .querySelector(".sheet:not(.household)")
@@ -675,13 +673,18 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   ]);
   function go(next: View) {
     if (view.single && !next.single) window.scrollTo(0, 0);
-    const hash = link(next);
-    if (next.output && !next.story && !next.ranking && hash === location.hash) {
-      focusStateOutput();
-    }
-    location.hash = hash;
+    location.hash = link(next);
     setUnavailable("");
     setView(next);
+  }
+  function searchGo(next: View) {
+    go(next);
+    // An already selected detail may not trigger the hash navigation effect.
+    if (next.output && view.output && next.a === view.a) {
+      focusDetail("state-output", "start");
+    } else if (next.indicator && next.indicator === view.indicator) {
+      focusDetail(next.indicator, "center");
+    }
   }
   const peerSelector = (
     <select
@@ -731,7 +734,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
           Econ Atlas
         </a>
         <span>{view.single ? "December 2026" : "Compare states"}</span>
-        <Search key={view.edition} view={view} go={go} />
+        <Search key={view.edition} view={view} go={searchGo} />
         {view.single ? (
           peerSelector
         ) : (

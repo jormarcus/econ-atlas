@@ -877,11 +877,13 @@ h1 {
 }
 
 .overview .state-output {
+  display: block;
   width: 100%;
   padding: clamp(1rem, 3vw, 1.75rem);
   margin: 0 0 1.5rem;
   background: #ffffffed;
   border-radius: 18px;
+  text-align: left;
 }
 .state-output-grid {
   display: grid;
