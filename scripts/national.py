@@ -5,7 +5,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "data/national/2026-12-29"
-PIN = "1e9f70ba56e1ae3cba17f5b79d55ca575a666e1fd656893783af8796193c8a9d"
+PIN = "2dd474926e9e0574ab848a30eee3a7b48065103dacd537742197ba9bd63e016f"
 
 
 def levels(series, periods):
@@ -31,7 +31,7 @@ def reproduce(raw):
     if hashlib.sha256(raw).hexdigest() != PIN:
         raise ValueError("Unreviewed national extract")
     data = json.loads(raw)
-    quarters = ("2025-07-01", "2026-07-01")
+    quarters = ("2025Q3", "2026Q3")
     months = ("2025-11", "2026-11")
     gdp = data["gdp"]
     _, size = levels(gdp["nominal"], quarters)

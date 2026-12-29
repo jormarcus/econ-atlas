@@ -20,7 +20,7 @@ class NationalTests(unittest.TestCase):
 
     def test_reject_changes_to_published_vintage(self):
         for token in (b"preliminary", b"Third estimate", b"CUUR0000SA0",
-                      b"2026-12-10", b"38.10", b"chained", b"fredgraph"):
+                      b"2026-12-10", b"38.10", b"chained", b"NipaDataQ"):
             with self.assertRaises(ValueError):
                 reproduce(self.raw.replace(token, b"changed"))
 

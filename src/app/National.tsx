@@ -16,8 +16,8 @@ function Evidence({ id }: { id: Indicator }) {
             It rose from {prior} to {current} billion chained dollars between Q3 2025 and Q3 2026.</p>
           <p>At current prices, Q3 2026 GDP was <strong>${data.nominalTrillions} trillion</strong>.
             Both series use seasonally adjusted annual rates and may be revised. Growth compares the same quarter a year apart.</p>
-          <a href={gdp.release}>BEA · {gdp.estimate}</a> · FRED series{" "}
-          <a href={gdp.real.url}>GDPC1 (real)</a> and <a href={gdp.nominal.url}>GDP (nominal)</a>
+          <a href={gdp.release}>BEA · {gdp.estimate}</a> · {" "}
+          <a href={gdp.url}>Quarterly data · {gdp.real.series} (real) and {gdp.nominal.series} (nominal)</a>
         </>
       ) : id === "cpi" ? (
         <>

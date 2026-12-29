@@ -1,21 +1,29 @@
 {
   "retrieved": "2026-12-29",
   "gdp": {
-    "source": "BEA via Federal Reserve Bank of St. Louis, FRED",
+    "source": "Bureau of Economic Analysis, National Income and Product Accounts",
     "release": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
     "published": "2026-12-23",
     "estimate": "Third estimate, Q3 2026",
     "units": "Billions of dollars, quarterly, seasonally adjusted annual rate",
     "real": {
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+      "series": "A191RX",
       "units": "Billions of chained dollars",
-      "rows": ["2025-07-01,24112.966", "2026-07-01,24663.360"]
+      "rows": [
+        "2025Q3,24112.966",
+        "2026Q3,24663.360"
+      ]
     },
     "nominal": {
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
+      "series": "A191RC",
       "units": "Billions of current dollars",
-      "rows": ["2025-07-01,31180.493", "2026-07-01,33067.806"]
-    }
+      "rows": [
+        "2025Q3,31180.493",
+        "2026Q3,33067.806"
+      ]
+    },
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+    "register": "https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt"
   },
   "prices": {
     "source": "BLS CPI-U Table 1, all items, US city average",
@@ -23,7 +31,10 @@
     "published": "2026-12-10",
     "series": "CUUR0000SA0",
     "units": "Index, 1982-84 = 100, not seasonally adjusted",
-    "rows": ["2025-11,324.122", "2026-11,336.040"]
+    "rows": [
+      "2025-11,324.122",
+      "2026-11,336.040"
+    ]
   },
   "earnings": {
     "source": "BLS Employment Situation Table B-3, all employees, total private nonfarm",
@@ -32,6 +43,9 @@
     "series": "CES0500000003",
     "units": "Current dollars per hour, seasonally adjusted",
     "preliminary": "2026-11",
-    "rows": ["2025-11,37.00", "2026-11,38.10"]
+    "rows": [
+      "2025-11,37.00",
+      "2026-11,38.10"
+    ]
   }
 }

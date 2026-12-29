@@ -46,7 +46,7 @@ test("national detail exposes dated evidence and distinguishes levels from chang
   assert.match(gdp, /\+2\.3%/);
   assert.match(gdp, /\$33\.07 trillion/);
   assert.match(gdp, /2026-12-23/);
-  assert.match(gdp, /GDPC1/);
+  assert.match(gdp, /A191RX/);
   const prices = detail("cpi");
   assert.match(prices, /\+3\.7%/);
   assert.match(prices, /CUUR0000SA0/);
