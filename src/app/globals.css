@@ -850,6 +850,10 @@ h1 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   align-items: start;
 }
+.overview .state-stories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
 .story-collection .line {
   min-height: 48px;
 }

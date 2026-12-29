@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import regions from "../regions.json";
 import {
   places,
-  projects,
   projectFor,
+  projectsInEdition,
   format,
   value,
   states,
@@ -24,6 +24,7 @@ import {
   unavailableEdition,
   alternative,
   replace,
+  type Project,
   type View,
 } from "../atlas";
 import { Directory, Labor, Legend, growth, shade } from "./Labor";
@@ -264,19 +265,26 @@ function Stories({ view, go }: { view: View; go: (v: View) => void }) {
   const profile = a === "US" || b === "US";
   const national = view.single && a === "US";
   const expandedCoverage = national && edition === review;
-  const featured = expandedCoverage ? ["WA", ...Object.keys(projects).filter((code) => code !== "WA")] : ["WA", "IN"];
-  const candidates = national ? featured : view.single ? [a] : [a, b];
-  const cards = candidates.filter((code) => (!view.single && !profile) || projectFor(code, edition));
+  const available = projectsInEdition(edition).map(([id, project]) => ({ id, code: project.state, project }));
+  const cards = national ? available : (view.single ? [a] : [a, b]).flatMap<{
+    id: string;
+    code: string;
+    project?: Project;
+  }>((code) => {
+    const matches = available.filter((card) => card.code === code);
+    if (matches.length || view.single || profile) return matches;
+    return [{ id: "payroll-" + code, code }];
+  });
+  const collectionClass = expandedCoverage ? " story-collection" : view.single && !national ? " state-stories" : "";
   return (
     cards.length > 0 && (
       <>
         {expandedCoverage ? <h2>Selected initiatives</h2> : <small>Selected stories</small>}
-        <div className={expandedCoverage ? "stories story-collection" : "stories"}>
-          {cards.map((k) => {
-            const p = projectFor(k, edition);
+        <div className={"stories" + collectionClass}>
+          {cards.map(({ id, code, project: p }) => {
             if (!p)
               return (
-                <div key={k} className="story">
+                <div key={id} className="story">
                   <button
                     className="line"
                     onClick={() =>
@@ -284,10 +292,10 @@ function Stories({ view, go }: { view: View; go: (v: View) => void }) {
                     }
                   >
                     <span>
-                      <small>{places[k].name} · Payroll trend</small>
+                      <small>{places[code].name} · Payroll trend</small>
                       {format(
                         "jobs",
-                        value(k, "jobs", edition),
+                        value(code, "jobs", edition),
                         false,
                         edition,
                       )}{" "}
@@ -301,22 +309,22 @@ function Stories({ view, go }: { view: View; go: (v: View) => void }) {
                 </div>
               );
             return (
-              <div key={k} className="story">
+              <div key={id} className="story">
                 <button
-                  id={"story-" + k}
+                  id={"story-" + id}
                   className="line"
-                  aria-expanded={story === k}
-                  aria-controls={story === k ? "timeline-" + k : undefined}
-                  onClick={() => go({ ...view, story: story === k ? "" : k })}
+                  aria-expanded={story === id}
+                  aria-controls={story === id ? "timeline-" + id : undefined}
+                  onClick={() => go({ ...view, story: story === id ? "" : id })}
                 >
                   {p.image && <Image alt="" unoptimized src={p.image} width={83} height={75} />}
                   <span>
                     <small>{p.city}{p.status && " · " + p.status}</small>
-                    {p.name} {story === k ? "−" : <ExternalArrow />}
+                    {p.name} {story === id ? "−" : <ExternalArrow />}
                   </span>
                 </button>
-                {story === k && (
-                  <div id={"timeline-" + k}>
+                {story === id && (
+                  <div id={"timeline-" + id}>
                     <p>
                       <strong>{p.q}</strong> {p.body}
                     </p>
@@ -332,19 +340,19 @@ function Stories({ view, go }: { view: View; go: (v: View) => void }) {
                     >
                       Close timeline
                     </button>
-                    {view.single && edition === review && a !== k && (
-                      <a className="project-profile" href={link(placeView(k, edition))}>
-                        Open {places[k].name} profile →
+                    {view.single && edition === review && a !== code && (
+                      <a className="project-profile" href={link(placeView(code, edition))}>
+                        Open {places[code].name} profile →
                       </a>
                     )}
                     {(!view.single || edition !== review) && (
                       <button
                         className="action"
                         onClick={() =>
-                          go({ ...opening(edition), a: k, b: "US", id: "income" })
+                          go({ ...opening(edition), a: code, b: "US", id: "income" })
                         }
                       >
-                        Explore {places[k].name} vs the US →
+                        Explore {places[code].name} vs the US →
                       </button>
                     )}
                     <p>{p.image && "Illustration · "}Reviewed <time dateTime={p.reviewed}>{p.reviewed}</time></p>
@@ -621,12 +629,13 @@ function focusDetail(id: string, block: ScrollLogicalPosition) {
 export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [view, setView] = useState(() => placeView());
   const fromMeasures = useRef(false);
-  const openedStory = useRef<{ code: string; origin: string; fromNational: boolean } | null>(null);
+  const openedStory = useRef<{ id: string; state: string; origin: string; fromNational: boolean } | null>(null);
   const [unavailable, setUnavailable] = useState("");
   const storyOrigin = [
     view.edition, view.single, view.a, view.b, view.tab, view.id,
     view.indicator, view.output, view.ranking,
   ].join("/");
+  const storyState = projectFor(view.story, view.edition)?.state;
   useEffect(() => {
     function restore() {
       setUnavailable(unavailableEdition(location.hash));
@@ -640,15 +649,15 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     const keepDetail = fromMeasures.current;
     fromMeasures.current = false;
     const previousStory = openedStory.current;
-    openedStory.current = view.story
-      ? { code: view.story, origin: storyOrigin, fromNational: view.single === true && view.a === "US" }
+    openedStory.current = storyState
+      ? { id: view.story, state: storyState, origin: storyOrigin, fromNational: view.single === true && view.a === "US" }
       : null;
     if (unavailable) return;
     if (view.story) {
       focusDetail("story-" + view.story, "nearest");
     } else if (previousStory?.origin === storyOrigin) {
-      focusDetail("story-" + previousStory.code, "nearest");
-    } else if (view.single && previousStory?.fromNational && previousStory.code === view.a) {
+      focusDetail("story-" + previousStory.id, "nearest");
+    } else if (view.single && previousStory?.fromNational && previousStory.state === view.a) {
       focusDetail("place-heading", "start");
     } else if (view.single && view.ranking) {
       const board = document.getElementById("board");
@@ -667,7 +676,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
         .querySelector("#rank-summary")
         ?.scrollIntoView({ block: "nearest" });
     else if (view.single) window.scrollTo(0, 0);
-  }, [view.a, view.single, view.indicator, view.output, view.id, view.story, view.ranking, storyOrigin, unavailable]);
+  }, [view.a, view.single, view.indicator, view.output, view.id, view.story, view.ranking, storyOrigin, storyState, unavailable]);
   function go(next: View) {
     if (view.single && !next.single) window.scrollTo(0, 0);
     location.hash = link(next);
