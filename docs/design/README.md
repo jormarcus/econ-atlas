@@ -1,6 +1,6 @@
 # Design
 
-**Working direction · 2026-12-27.** Jordan chose the frosted state comparison for now. See the [desktop](screenshots/compare/Compare.png), [phone](screenshots/compare/CompareMobile.png) and [product decisions](../product/decisions.md). The [search example](screenshots/compare/search.png) is a separate experiment.
+**Working direction · 2026-12-28.** [Plan 005](../plans/active/005_us-overview.plan.md) proposes a US overview with the frosted map. The existing comparison screens remain references for the optional tool. See the [desktop](screenshots/compare/Compare.png), [phone](screenshots/compare/CompareMobile.png) and [product decisions](../product/decisions.md). The [search example](screenshots/compare/search.png) is a separate experiment.
 
 ## Earlier explorations
 

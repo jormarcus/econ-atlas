@@ -1,6 +1,6 @@
 # Profile release review
 
-**28 December 2026 UTC · [Plan 004](../plans/active/004_state-comparison.plan.md) · [Delivery register](../plans/004-delivery.md)**
+**28 December 2026 UTC · [Plan 004](../plans/archive/004_state-comparison.plan.md) · [Delivery register](../plans/004-delivery.md)**
 
 **Clear the 2025 private employment and poverty observations for profile integration** at `e71a0b1cc0ca31dfb1db28629b686fcfac5f99e5`. Use the [28 December snapshot](../../data/profiles/2026-12-28/observations.json) with the coverage notes and credits below. Hold any claim that a sector leads across undisclosed industries. The [r2 comparison](../../data/2026-12-r2/README.md) passed full ACS replay and an independent 832-value check.
 

@@ -4,7 +4,7 @@
 
 ## Product ownership
 
-Use the [product owner role](.codex/agents/product_owner.toml) and [decision record](docs/product/decisions.md) for product decisions. Jordan chose state comparison as the working design.
+Use the [product owner role](.codex/agents/product_owner.toml) and [decision record](docs/product/decisions.md) for product decisions. Jordan chose a US overview leading to state profiles. Comparison is optional. Check Plan 005 approval before building.
 
 ## Plans
 

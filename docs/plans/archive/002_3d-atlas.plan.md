@@ -1,6 +1,6 @@
 # Plan 002: 3D Atlas
 
-- **Status:** Superseded by [004](../active/004_state-comparison.plan.md) on 2026-12-28
+- **Status:** Superseded by [004](../archive/004_state-comparison.plan.md) on 2026-12-28
 - **Created:** 2026-12-26 · **Updated:** 2026-12-28
 - **Supersedes:** Plan 001.
 - **Context:** [product vision](../../product/vision.md) · [design direction](../../design/README.md) · [3D mock canvas](https://claude.ai/artifact/AKtx9GawsdQdPxoBR4Y3xy) (private to Jordan)

@@ -1,11 +1,13 @@
 # Plan 004 · Compare life across states
 
-- **Status:** Active. Jordan approved the Compare design and implementation.
+- **Status:** Superseded by [005](../active/005_us-overview.plan.md) for product direction. Existing comparisons remain supported.
 - **Created:** 2026-12-27 · **Updated:** 2026-12-28
 - **Supersedes:** Replaces [002](../archive/002_3d-atlas.plan.md) as the build plan and closes [003](../archive/003_discovery.plan.md) as research.
 - **Context:** [Desktop](../../design/screenshots/compare/Compare.png) · [Phone](../../design/screenshots/compare/CompareMobile.png) · [Decision record](../../product/decisions.md) · [Product research](../../research/product-landscape.md) · [Economic evidence](../../research/economic-content.md)
 
 ## Changelog
+
+- 2026-12-28 · v5 · Archived the comparison opening after Jordan chose the US overview.
 
 - 2026-12-28 · v4 · Made `2026-12-r2` the default edition at Jordan's direction, for newer Census and labor data. Links dated `2026-12` keep the original values. Review by 2027-01-25.
 

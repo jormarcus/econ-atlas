@@ -1,6 +1,6 @@
 # Frosted map hit coverage
 
-Audit · 2026-12-28 UTC · [Plan 004](../plans/active/004_state-comparison.plan.md) · base `4bfe65d885f0db6f74c4390d6f13cb142a239093`
+Audit · 2026-12-28 UTC · [Plan 004](../plans/archive/004_state-comparison.plan.md) · base `4bfe65d885f0db6f74c4390d6f13cb142a239093`
 
 The [owner’s review](../product/decisions.md) recorded 51 successful anchors at 390 CSS pixels. This audit checked those anchors at three sizes, tested pin pairs and sampled the artwork between anchors. The acceptance checks follow the [delivery queue](../plans/README.md). A visitor should be able to choose a place by name, see both pins and use a map tap to change the second place. The map still needs physical device review.
 

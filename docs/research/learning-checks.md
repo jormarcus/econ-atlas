@@ -1,6 +1,6 @@
 # Plan 004 · Synthetic search checks
 
-The [test-only reference model](../../tests/learning.test.ts) exercises the five counters in [Plan 004, updated 2026-12-28](../plans/active/004_state-comparison.plan.md#use-searches-to-improve-the-next-edition). The [owner decision](../product/decisions.md#parallel-delivery-review--2026-12-28) holds the Washington–Indiana opening and keeps collection off. Search suggestions use the last 30 measure selections within 30 days locally. Clearing history restores the defaults. [Local search](../../src/app/Search.tsx)
+The [test-only reference model](../../tests/learning.test.ts) exercises the five counters in [Plan 004, updated 2026-12-28](../plans/archive/004_state-comparison.plan.md#use-searches-to-improve-the-next-edition). The [owner decision](../product/decisions.md#parallel-delivery-review--2026-12-28) holds the Washington–Indiana opening and keeps collection off. Search suggestions use the last 30 measure selections within 30 days locally. Clearing history restores the defaults. [Local search](../../src/app/Search.tsx)
 
 Run `node --test tests/learning.test.ts` with Node 24, or `node --import tsx --test tests/learning.test.ts` with the project's tools installed. The fixtures supply outcomes, advance a simulated clock and compare exact increments in memory. The counts are synthetic boundary cases. **Testing the specification cannot certify unbuilt production analytics.**
 

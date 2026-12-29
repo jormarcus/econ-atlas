@@ -1,6 +1,6 @@
 # Plan 003 · From a headline to a place
 
-- **Status:** Superseded by [004](../active/004_state-comparison.plan.md) on 2026-12-28
+- **Status:** Superseded by [004](../archive/004_state-comparison.plan.md) on 2026-12-28
 - **Created:** 2026-12-28 · **Updated:** 2026-12-28
 - **Supersedes:** None. Retained as research.
 - **Context:** [Vision](../../product/vision.md) · [001](../archive/001_prototype.plan.md) · [Design history](../../design/README.md) · [Prototype PR](https://github.com/jormarcus/econ-atlas/pull/1)
