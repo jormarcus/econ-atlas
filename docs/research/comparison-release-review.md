@@ -1,6 +1,6 @@
 # Comparison release review
 
-**28 December 2026** · [Plan 004](../plans/active/004_state-comparison.plan.md#publication-rules) · [Snapshot](../../data/comparison.json) at `4bfe65d885f0db6f74c4390d6f13cb142a239093`
+**28 December 2026** · [Plan 004](../plans/archive/004_state-comparison.plan.md#publication-rules) · [Snapshot](../../data/comparison.json) at `4bfe65d885f0db6f74c4390d6f13cb142a239093`
 
 **Original December release.** The 2024 ACS rows are one annual release behind. FY 2024 school finances and calendar 2025 BEA prices and spending match the latest annual releases identified. The 2024 spending baseline must come from the same revised edition as 2025. The checks below support a dated comparison, with outstanding source and revision checks before release.
 

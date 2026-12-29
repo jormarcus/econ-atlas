@@ -16,16 +16,21 @@ Versioned build plans for Econ Atlas. The product thinking behind them is in [..
 
 | # | Plan | Status | Updated |
 | --- | --- | --- | --- |
-| 004 | [State comparison](active/004_state-comparison.plan.md) | Active | 2026-12-28 |
+| 005 | [US overview](active/005_us-overview.plan.md) | Active | 2026-12-28 |
+| 004 | [State comparison](archive/004_state-comparison.plan.md) | Superseded | 2026-12-28 |
 | 003 | [From a headline to a place](archive/003_discovery.plan.md) | Superseded | 2026-12-28 |
 | 002 | [3D Atlas](archive/002_3d-atlas.plan.md) | Superseded | 2026-12-28 |
 | 001 | [Prototype](archive/001_prototype.plan.md) | Superseded | 2026-12-26 |
 
 ## Delivery queue · 2026-12-28
 
+Jordan chose the US overview. Jordan approved [Plan 005](active/005_us-overview.plan.md) for implementation. Start with the national summary, map and state profiles together. Verify GDP, prices and pay next, then expand initiative coverage. Pause comparison expansion.
+
+### Previous queue · Plan 004
+
 See the [task register](004-delivery.md) for dependencies, verification and open work.
 
-[Plan 004](active/004_state-comparison.plan.md) sets scope. This queue tracks progress against it. [Owner decisions](../product/decisions.md) govern acceptance and [snapshot notes](../../data/README.md) govern coverage.
+[Plan 004](archive/004_state-comparison.plan.md) defined the previous scope. [Owner decisions](../product/decisions.md) govern acceptance and [snapshot notes](../../data/README.md) govern coverage.
 
 1. **First edition · merged in [PR #4](https://github.com/jormarcus/econ-atlas/pull/4).** All states, DC and US, five topics, local search, rankings, two milestones and shareable detail links. The [second edition](https://github.com/jormarcus/econ-atlas/pull/8) is now the default, with the same opening pair. Browser checks cover phone and desktop layouts. Reader observations and physical-device checks are optional.
 2. **Publication readiness · data engineering and research.** Confirm latest comparable agency vintages, publication dates and redistribution terms. Add release checks and revision storage before scheduling refreshes. Keep the dated build available on failure. Refresh payroll monthly and annual series on release. Verify both LAUS endpoints before publishing unemployment change. Review historical initiatives quarterly and open cases monthly and at milestones.

@@ -1,6 +1,6 @@
 # Plan 004 delivery register
 
-[Approved scope](active/004_state-comparison.plan.md) · [Owner decisions](../product/decisions.md) · [Queue](README.md)
+[Approved scope](archive/004_state-comparison.plan.md) · [Owner decisions](../product/decisions.md) · [Queue](README.md)
 
 **Default edition · r2.** [PR #8](https://github.com/jormarcus/econ-atlas/pull/8) merged the second December edition, and Jordan chose it as the default on 2026-12-28. See the [edition links](../../README.md#december-2026-editions). No deployment or shared measurement has been authorized.
 

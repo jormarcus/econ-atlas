@@ -10,7 +10,7 @@ Jordan approved Plan 004. The product owner accepts the first increment when the
 
 Jordan chose the [desktop](../design/screenshots/compare/Compare.png) and [phone](../design/screenshots/compare/CompareMobile.png) comparison direction for now. Preserve the frosted US map, a readable comparison and a useful answer before the visitor types. Household costs, public services and major initiatives belong alongside economic trends. A single state's payroll update was too narrow as a universal opening.
 
-[Plan 004](../plans/active/004_state-comparison.plan.md) is the owner's first product proposal. It takes precedence over the Plan 003 opening experiment for product exploration.
+[Plan 004](../plans/archive/004_state-comparison.plan.md) is the owner's first product proposal. It takes precedence over the Plan 003 opening experiment for product exploration.
 
 ## 2026-12-27 · Learn from searches
 
@@ -30,7 +30,7 @@ The owner holds acceptance. Keep the opening pair, artwork and layout. Code revi
 
 Before accepting, reproduce the common year and rent arithmetic, check all 52 places and exclude the US from ranks. Test touching intervals, ties, declines, named missing estimates and a usable alternative. Restore places, question, initiative, rankings and sources with links and Back. Offer the current edition explicitly. Distinguish ambiguous, unsupported and unknown searches. Remember only chosen measures locally, including US comparisons. Keep collection off.
 
-Check the selectors, map, swap, reset, both project timelines and trend fallback with keyboard, narrow layouts and enlarged text. Require four of five readers to distinguish rent from its income share and replace a state unaided. Review by 2027-01-25 and every four comparable weeks thereafter using [Plan 004](../plans/active/004_state-comparison.plan.md). Record coverage, denominator, hypothesis and outcome here. Reverse changes that impair comprehension or fail their intended measure. Hold defaults without evidence.
+Check the selectors, map, swap, reset, both project timelines and trend fallback with keyboard, narrow layouts and enlarged text. Require four of five readers to distinguish rent from its income share and replace a state unaided. Review by 2027-01-25 and every four comparable weeks thereafter using [Plan 004](../plans/archive/004_state-comparison.plan.md). Record coverage, denominator, hypothesis and outcome here. Reverse changes that impair comprehension or fail their intended measure. Hold defaults without evidence.
 
 ### Review outcome · 2026-12-28
 
@@ -61,3 +61,13 @@ The second California rail review confirmed a distinction between a civil contra
 Jordan chose `2026-12-r2` as the default. The root, undated, malformed and unknown-edition links open it. Links dated `2026-12` keep their original values, sources and Reset behavior, and now carry an "Earlier December 2026 edition" label. The opening pair and question are unchanged.
 
 **Evidence.** The r2 technical checks in the [delivery register](../plans/004-delivery.md) passed. There is still no visitor evidence. **Accept when** the root shows the $686 rent gap with the overlapping-share caution, `#2026-12/WA/IN/Overview/rent` still shows $720, and an unknown edition link to unemployment offers r2. **Reverse** if an r2 estimate loses its source or is mislabeled. **Next review** by 2027-01-25. Deployment, shared collection and the California rail story stay on hold.
+
+### 2026-12-28 · Open on the United States
+
+Jordan chose the country first, followed by individual states. Comparison stays available on request. This replaces the Washington–Indiana opening as a product priority. [Plan 005](../plans/active/005_us-overview.plan.md) is a draft awaiting implementation approval. The app still opens on rent.
+
+The December r2 snapshot covers the US, all states and DC. No aggregate search report or reader observations exist. We expect readers to explain a national change and open their state without choosing a peer. Check every destination and dated comparison before acceptance. If observed, record successful unaided attempts out of all attempts for each task. Rework the lead if readers mistake jobs for people or miss the period. Block release on incorrect figures or broken links. Review by 2027-01-25, holding defaults if evidence is sparse.
+
+### 2026-12-28 · Plan 005 approved for implementation
+
+Jordan approved [Plan 005](../plans/active/005_us-overview.plan.md). Accept the first release when the national labor summary reproduces the dated inputs, map and list agree for all states and DC, each profile opens directly, and search, stories and dated comparisons pass the plan's navigation and accessibility checks. Retain the review date and reversal conditions above. No new reader or search evidence is available. Approval covers implementation only. Jordan retains merge and release decisions.
