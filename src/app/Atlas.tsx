@@ -613,6 +613,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
 
 export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [view, setView] = useState(() => placeView());
+  const fromMeasures = useRef(false);
   const [unavailable, setUnavailable] = useState("");
   useEffect(() => {
     function restore() {
@@ -624,13 +625,15 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     return () => window.removeEventListener("hashchange", restore);
   }, []);
   useEffect(() => {
+    const keepDetail = fromMeasures.current;
+    fromMeasures.current = false;
     if (unavailable) return;
     if (view.story)
       document
         .querySelector(".story [aria-expanded=true]")
         ?.closest(".story")
         ?.scrollIntoView({ block: "nearest" });
-    else if (view.single && (view.id !== "jobs" || view.ranking))
+    else if (view.single && (keepDetail || view.id !== "jobs" || view.ranking))
       document
         .querySelector(".sheet:not(.household)")
         ?.scrollIntoView({ block: "start" });
@@ -699,7 +702,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
           <path fill="#2781e1" d="M0 16L15 8L30 16L15 24Z" />
           <path fill="#38c8c5" d="M0 10L15 2L30 10L15 18Z" />
         </svg>
-        <a className="brand" href={link(placeView())}>
+        <a className="brand" href={link(placeView("US", view.edition))}>
           Econ Atlas
         </a>
         <span>{view.single ? "December 2026" : "Compare states"}</span>
@@ -746,7 +749,14 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
             </div>
           )}
           {view.a === "US" && <Stories view={view} go={go} />}
-          <Measures view={view} go={go} peerSelector={peerSelector} />
+          <Measures
+            view={view}
+            go={(next) => {
+              fromMeasures.current = link(next) !== link(view);
+              go(next);
+            }}
+            peerSelector={peerSelector}
+          />
         </main>
       ) : (
         <main>

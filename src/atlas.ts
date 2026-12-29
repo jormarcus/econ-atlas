@@ -355,7 +355,9 @@ export function opening(date: Edition = edition): View {
   return date === review ? { ...initial, edition: review } : initial;
 }
 
-export function placeView(a = "US", date: Edition = current): View {
+export function placeView(a = "US", ...dates: [] | [View["edition"]]): View {
+  // Only a fresh visit defaults to current. An explicit undefined is the original edition.
+  const date = dates.length ? dates[0] : current;
   return { ...opening(date), single: true, a, b: "", tab: "Trends", id: "jobs" };
 }
 

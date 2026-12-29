@@ -159,3 +159,17 @@ test("postal codes lead directly to the intended state, including RI and IN", ()
   assert.equal(search("IN vs Ohio rent", root)[0].view.b, "OH");
   assert.equal(search("rent in Ohio", root)[0].view.a, "OH");
 });
+
+test("earlier profiles keep their edition through navigation and search", () => {
+  const wa = parse("#2026-12/WA/profile/Overview/rent");
+  const us = placeView("US", wa.edition);
+  assert.equal(link(us), "#2026-12/US/profile/Trends/jobs");
+  assert.equal(link(search("Indiana", us)[0].view), "#2026-12/IN/profile/Trends/jobs");
+  assert.equal(link(search("rent", wa)[0].view), link(wa));
+  assert.equal(link(placeView()), "#2026-12-r2/US/profile/Trends/jobs");
+});
+
+test("Indiana abbreviations do not change nearby prepositions", () => {
+  assert.equal(link(search("rent in IN", root)[0].view), "#2026-12-r2/IN/profile/Overview/rent");
+  assert.equal(link(search("rent in WA vs IN", root)[0].view), "#2026-12-r2/WA/IN/Overview/rent");
+});

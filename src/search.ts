@@ -32,12 +32,12 @@ export type Result = { title: string; view: View; measure?: boolean };
 export function search(text: string, v: View): Result[] {
   const { places, tabs, measures } = catalog(v.edition);
   const start = opening(v.edition);
-  let query = text
+  const original = text
     .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/[^a-z0-9 ]/gi, " ")
     .replace(/\s+/g, " ")
     .trim();
+  let query = original.toLowerCase();
   const results: Result[] = [];
   if (!query) return results;
   if (query === "which states spend the most on education")
@@ -77,25 +77,24 @@ export function search(text: string, v: View): Result[] {
   const codes = [...states, "US"].sort(
     (a, b) => places[b].name.length - places[a].name.length,
   );
-  query = query
-    .replace(/\bwashington (?:d c|dc)\b/g, "district of columbia")
-    .replace(/\bu s\b|\bus\b/g, "united states")
-    .replace(/\bd c\b|\bdc\b/g, "district of columbia");
+  query = original
+    .replace(/\bwashington (?:d c|dc)\b/gi, "district of columbia")
+    .replace(/\bu s\b|\bus\b/gi, "united states")
+    .replace(/\bd c\b|\bdc\b/gi, "district of columbia");
   // Treat “in” as a preposition unless explicitly entered as IN or as a peer.
-  const uppercase = new Set(text.match(/\b[A-Z]{2}\b/g));
-  const pair = /\b(vs|versus)\b/.test(query);
-  query = query.replace(/\b[a-z]{2}\b/g, (token, offset: number) => {
+  const pair = /\b(vs|versus)\b/i.test(query);
+  query = query.replace(/\b[a-z]{2}\b/gi, (token, offset: number) => {
     const code = token.toUpperCase();
     if (!codes.includes(code)) return token;
     const peer =
       pair &&
-      (token !== "in" ||
+      (code !== "IN" ||
         offset === 0 ||
-        /(?:vs|versus) $/.test(query.slice(0, offset)));
-    return peer || uppercase.has(code)
+        /(?:vs|versus) $/i.test(query.slice(0, offset)));
+    return peer || token === code
       ? places[code].name.toLowerCase()
       : token;
-  });
+  }).toLowerCase();
   for (const k of codes) {
     const match = new RegExp("\\b" + places[k].name.toLowerCase() + "\\b").exec(
       query,
