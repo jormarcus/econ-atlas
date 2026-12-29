@@ -646,6 +646,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     view.a,
     view.b,
     view.single,
+    view.tab,
     view.id,
     view.story,
     view.ranking,
@@ -752,7 +753,9 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
           <Measures
             view={view}
             go={(next) => {
-              fromMeasures.current = link(next) !== link(view);
+              // Jobs is both the opening and a selectable detail row.
+              fromMeasures.current = next.id === "jobs" &&
+                (view.id !== next.id || view.ranking !== next.ranking);
               go(next);
             }}
             peerSelector={peerSelector}
