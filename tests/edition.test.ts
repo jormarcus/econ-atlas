@@ -11,7 +11,7 @@ const candidate = "#2026-12-r2/WA/IN/Overview/rent";
 const original = "#2026-12/WA/IN/Overview/rent";
 
 test("dated links restore the selected measure, project, ranks and sources", () => {
-  for (const hash of ["", "#WA/IN/Overview/rent", candidate]) {
+  for (const hash of ["#WA/IN/Overview/rent", candidate]) {
     assert.deepEqual(parse(hash), opening(current));
     assert.equal(link(parse(hash)), candidate);
   }

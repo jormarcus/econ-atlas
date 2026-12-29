@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { type View, catalog } from "../atlas";
+import { type View, catalog, placeView } from "../atlas";
 import { search, unsupported, missingTopics, type Result, type Pick, historyKey, recentPicks } from "../search";
 
 export default function Search({
@@ -36,7 +36,7 @@ export default function Search({
     measure: true,
     title: measures[id].label,
     view: {
-      ...view,
+      ...(view.single ? placeView(view.a, view.edition) : view),
       id,
       tab: Object.keys(tabs).find((t) => tabs[t].includes(id))!,
       story: "",
@@ -107,7 +107,7 @@ export default function Search({
         ref={input}
         type="search"
         autoComplete="off"
-        placeholder="Search states, rent, school spending…"
+        placeholder="Search places, measures or projects…"
         aria-label="Search states, topics or projects"
         maxLength={100}
         value={q}
@@ -136,7 +136,7 @@ export default function Search({
               ? "Results"
               : top.length
                 ? "Based on your searches"
-                : "Try a comparison"}
+                : "Explore the atlas"}
           </small>
           {results.map((result, i) => (
             <button type="button" key={i} onClick={() => choose(result)}>

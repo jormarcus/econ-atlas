@@ -1,0 +1,161 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MapPanel } from "../src/app/Atlas";
+import {
+  Labor,
+  Directory,
+  growth,
+  matchingStates,
+  shade,
+} from "../src/app/Labor";
+import { leadingIndustries } from "../src/industries";
+import {
+  catalog,
+  compare,
+  link,
+  parse,
+  places,
+  placeView,
+  review,
+  states,
+  unavailableEdition,
+  value,
+} from "../src/atlas";
+import { search } from "../src/search";
+import { profileFor } from "../src/profile";
+import snapshot from "../data/2026-12-r2/snapshot.json";
+
+Object.assign(globalThis, { React });
+const root = parse("");
+function labor(code: string) {
+  return renderToStaticMarkup(
+    React.createElement(Labor, { view: placeView(code) }),
+  );
+}
+
+test("the national lead uses direct November endpoints and distinguishes preliminary rates", () => {
+  assert.deepEqual(root, placeView());
+  assert.equal(value("US", "count", review), (159209 - 158449) * 1000);
+  assert.equal(value("US", "unemployment", review), -0.5);
+  const html = labor("US");
+  assert.match(html, /760,000 more payroll jobs/);
+  assert.match(html, /fell from 4.5% to .*4.0%/);
+  assert.equal(html.match(/preliminary/g)?.length, 1);
+  assert.match(html, /empsit.t17.htm/);
+  assert.match(html, /empsit.t01.htm/);
+  assert.equal(labor("DC").match(/preliminary/g)?.length, 2);
+});
+
+test("52 dated views reproduce the snapshot and all 51 map and text destinations agree", () => {
+  const map = renderToStaticMarkup(
+    React.createElement(MapPanel, { view: root, go: () => {} }),
+  );
+  const list = renderToStaticMarkup(
+    React.createElement(Directory, { view: root }),
+  );
+  assert.equal(states.length, 51);
+  for (const [k, p] of Object.entries(snapshot.places)) {
+    const v = placeView(k);
+    assert.deepEqual(parse(link(v)), v);
+    assert.deepEqual(search(places[k].name, root)[0]?.view, v, k);
+    const rate = (100 * (p.jobsCurrent - p.jobsPrior)) / p.jobsPrior;
+    const label = (rate > 0 ? "+" : "") + rate.toFixed(2) + "%";
+    assert.equal(growth(k, review), label);
+    assert.ok(labor(k).includes(label));
+    if (k === "US") continue;
+    assert.ok(
+      map.includes(
+        'fill="' +
+          shade(rate) +
+          '"><title>' +
+          p.name +
+          " · " +
+          label +
+          "</title>",
+      ),
+      k,
+    );
+    assert.ok(
+      list.includes(
+        'href="' +
+          link(v) +
+          '"><span>' +
+          p.name +
+          "</span><b>" +
+          label +
+          "</b>",
+      ),
+      k,
+    );
+  }
+});
+
+test("missing, unchanged and declining payrolls retain direct profiles", () => {
+  const row = catalog(review).places.DC;
+  const prior = row.jobsPrior;
+  try {
+    assert.match(growth("DC", review), /^-/);
+    assert.notEqual(shade(-0.01), shade(0));
+    row.jobsPrior = row.jobsCurrent;
+    assert.match(labor("DC"), /same number/);
+    assert.equal(growth("DC", review), "0.00%");
+    row.jobsPrior = null;
+    assert.equal(shade(value("DC", "jobs", review)), "url(#missing)");
+    assert.equal(growth("DC", review), "Unavailable");
+    assert.match(
+      labor("DC"),
+      /unavailable for District of Columbia.*See household income/,
+    );
+    assert.equal(search("DC", root)[0].view.a, "DC");
+  } finally {
+    row.jobsPrior = prior;
+  }
+});
+
+test("local search, stories, explicit pairs and recovery preserve their context", () => {
+  const oh = search("Ohio", root)[0].view;
+  const rent = search("rent", oh)[0].view;
+  assert.equal(search("rent", root)[0].view.a, "US");
+  assert.equal(rent.a, "OH");
+  assert.equal(rent.single, true);
+  assert.equal(link(compare(rent, "MI")), "#2026-12-r2/OH/MI/Overview/rent");
+  for (const term of ["Ohio vs Michigan", "OH vs MI rent"])
+    assert.deepEqual(search(term, rent)[0].view, compare(rent, "MI"));
+  for (const term of ["Kokomo", "Lynnwood"]) {
+    const story = search(term, root)[0].view;
+    assert.equal(story.a, "US");
+    assert.deepEqual(parse(link(story)), story);
+  }
+  const unknown = link(rent).replace("-r2", "-r7");
+  assert.equal(unavailableEdition(unknown), "2026-12-r7");
+  assert.deepEqual(parse(unknown), rent);
+});
+
+test("industry leaders use only disclosed annual private counts and the local denominator", () => {
+  const csv = readFileSync("data/profiles/2026-12-28/qcew.csv", "utf8");
+  const leaders = leadingIndustries(csv);
+  for (const code of states) {
+    const profile = profileFor(code)!;
+    const rows = leaders[profile.area];
+    assert.equal(rows.length, 3);
+    assert.ok(
+      rows.every(
+        (r, i) =>
+          r.share > 0 &&
+          !profile.missingIndustries.includes(r.name) &&
+          (!i || rows[i - 1].share >= r.share),
+      ),
+    );
+  }
+  assert.equal(leaders["18"][0].share, (100 * 517571) / 2790648);
+});
+
+test("postal codes lead directly to the intended state, including RI and IN", () => {
+  for (const k of states) assert.deepEqual(matchingStates(k), [k]);
+  assert.equal(search("rent in WA", root)[0].view.a, "WA");
+  assert.equal(search("IN vs Ohio rent", root)[0].view.b, "OH");
+  assert.equal(search("rent in Ohio", root)[0].view.a, "OH");
+});
