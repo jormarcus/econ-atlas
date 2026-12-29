@@ -55,3 +55,9 @@ Jordan confirmed there are no observations and asked to keep the candidate in re
 Use the 2025 Census and November labor data on r2 links. Keep industry and poverty context on state versus US profiles. Dated inputs reproduced across all 52 places. The $686 monthly rent difference clears the conservative comparison check, while the two rent-share intervals overlap. Explain both on the opening. Retain the first edition for existing links and reverse any update that loses its evidence, mislabels an estimate or changes an explicit comparison.
 
 The second California rail review confirmed a distinction between a civil contract milestone and planned service. Hold the story while direct local extracts are unavailable. The 2026-11-30 track start remains unverified. No shared search report exists. Keep defaults stable and revisit the [delivery register](../plans/004-delivery.md) at the next release review. See the [rail review](../research/california-rail.md) for the next evidence check.
+
+### 2026-12-28 · r2 becomes the default
+
+Jordan chose `2026-12-r2` as the default. The root, undated, malformed and unknown-edition links open it. Links dated `2026-12` keep their original values, sources and Reset behavior, and now carry an "Earlier December 2026 edition" label. The opening pair and question are unchanged.
+
+**Evidence.** The r2 technical checks in the [delivery register](../plans/004-delivery.md) passed. There is still no visitor evidence. **Accept when** the root shows the $686 rent gap with the overlapping-share caution, `#2026-12/WA/IN/Overview/rent` still shows $720, and an unknown edition link to unemployment offers r2. **Reverse** if an r2 estimate loses its source or is mislabeled. **Next review** by 2027-01-25. Deployment, shared collection and the California rail story stay on hold.

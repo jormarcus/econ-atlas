@@ -12,10 +12,9 @@ import {
   catalog,
   opening,
   review,
+  current,
   laborSources,
   overlap,
-  measures,
-  initial,
   headline,
   ranks,
   parse,
@@ -326,7 +325,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
         ))}
       </nav>
       <div id="lead" aria-live="polite">
-        {edition === review && <small>2026-12-r2 · Review candidate</small>}
+        {edition !== review && <small>Earlier December 2026 edition</small>}
         <h2>{headline(a, b, id, edition)}</h2>
         <p>
           {id === "rent" && showBurden ? (
@@ -501,7 +500,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
           <a href={measures.burden.url}>Rent share · ACS B25071 <ExternalArrow /></a>
         )}
         <p>
-          December 2026 {edition === review ? "review candidate" : "edition"}.
+          {edition === review ? "December 2026" : "Earlier December 2026"} edition.
           Each measure uses the same period for both places. US values come from
           national releases.
         </p>
@@ -511,7 +510,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
 }
 
 export default function Atlas() {
-  const [view, setView] = useState(initial);
+  const [view, setView] = useState(opening(current));
   const [unavailable, setUnavailable] = useState("");
   useEffect(() => {
     function restore() {
@@ -549,7 +548,7 @@ export default function Atlas() {
           </p>
           <button className="action" onClick={() => go(view)}>
             Open {places[view.a].name} vs {places[view.b].name} ·{" "}
-            {measures[view.id].label} in the December 2026 edition →
+            {catalog(view.edition).measures[view.id].label} in the December 2026 edition →
           </button>
         </aside>
       </main>

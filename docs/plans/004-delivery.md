@@ -2,7 +2,7 @@
 
 [Approved scope](active/004_state-comparison.plan.md) · [Owner decisions](../product/decisions.md) · [Queue](README.md)
 
-**Review candidate · [PR #8](https://github.com/jormarcus/econ-atlas/pull/8).** The original December edition remains the default. Use the [dated review links](../../README.md#review-the-second-december-candidate) to open r2. No release or shared measurement has been authorized for this candidate.
+**Default edition · r2.** [PR #8](https://github.com/jormarcus/econ-atlas/pull/8) merged the second December edition, and Jordan chose it as the default on 2026-12-28. See the [edition links](../../README.md#december-2026-editions). No deployment or shared measurement has been authorized.
 
 Base `4bfe65d` includes the merged first edition. [PR #6](https://github.com/jormarcus/econ-atlas/pull/6) merged A–E at `a89a8e1` without changing the displayed edition. Track implementation separately from publication. A tested importer can land while a measure stays withheld. Record the reviewed revision and outstanding evidence here when each task changes hands.
 
@@ -14,7 +14,7 @@ Base `4bfe65d` includes the merged first edition. [PR #6](https://github.com/jor
 | D · Map | [Audited](../research/map-coverage.md) · `f4c5575`, fixes in H | Test seams, target overlap and small states against the frosted artwork. Separate reproducible defects from unverified borders. |
 | E · California rail | [Research complete](../research/california-rail.md) · `8c87019`, [second reading](../research/california-rail.md) complete at `18736db`. Hold publication pending direct local source extracts | Reconstruct segment scope, dates, revisions, funding, spending and verified events from dated sources. Require a second reading and estimate upkeep before publication. |
 | F · Release review | [2025 ACS replay passed](../../data/2026-12-r2/README.md) · 832 fields matched. [Profile terms cleared](../research/profile-release.md) | Check agency release dates, latest common periods, rights, national estimates and revision policy. Verify each label, source note and edition link against the data before scheduling refreshes. |
-| G · Profiles and trends | Integrated at `4811b73` · [review links](../../README.md#review-the-second-december-candidate) | Show counts and shares, profile poverty context, payroll and supported unemployment changes. Preserve the question, dated links and missing-value alternatives. Check interpretation before expansion. |
+| G · Profiles and trends | Integrated at `4811b73` · [edition links](../../README.md#december-2026-editions) | Show counts and shares, profile poverty context, payroll and supported unemployment changes. Preserve the question, dated links and missing-value alternatives. Check interpretation before expansion. |
 | H · Accessibility | [Map follow-up](../research/map-followup.md) at `91f5a33` plus `5f4a491` · both mobile opening sweeps passed. Borders remain approximate | Recheck reported defects in mobile browser tests, including DC and neighboring states. Test keyboard, enlarged text and selectors. Preserve approved artwork and provide desktop and phone captures for visible changes. |
 | I · Reader study | Optional | No observations. See the [optional protocol](../product/reader-study.md) if research resumes. |
 | J · Independent QA | Data review at `4ca9d4b` led to school header fix `f1023db`. Cloud QA at `d91b431` passed 16 TypeScript and 25 Python tests, data checks and build. [r2 browser review](../research/r2-browser.md) and independent integrated checks below | Review a pinned revision read-only. Run cloud tests and build, check arithmetic, ties, missing values, ranks, search privacy and link restoration. Record any untested gates. |
@@ -29,8 +29,8 @@ At `677ffb5`, [mobile follow-up](https://github.com/jormarcus/econ-atlas/blob/cf
 
 ## Candidate handoff
 
-**Technical checks passed. Release in review.** The [production layout check](../research/r2-layout.md) at `27e94b2` covered 24 views and six captures. The 28 focused tests, lint, typecheck and production build passed. Back and Forward restored the industry explanation. The downloaded labor extract matched the checked-in file.
+**Technical checks passed. Default since 2026-12-28.** The [production layout check](../research/r2-layout.md) at `27e94b2` covered 24 views and six captures. The 28 focused tests, lint, typecheck and production build passed. Back and Forward restored the industry explanation. The downloaded labor extract matched the checked-in file.
 
 At `6ec8688` the enlarged DC badge moved away from RI. All eight map tests and 80 targeted Chromium taps passed across both editions, 320 and 390 pixels, normal and doubled text. Both orders of DC and RI swapped on the first dot and preserved the pair on the second. Badge presses preserved the pair. Massachusetts and Michigan replaced Indiana on the opening map. Local lint, typecheck and diff checks passed. These results cover the named cases in Chromium. Artwork boundaries remain approximate.
 
-Keep the original edition as the default. The rail evidence hold and separate approval for shared measurement remain in place. Reader and device studies are optional.
+The original edition stays available through its dated links. The rail evidence hold and separate approval for shared measurement remain in place. Reader and device studies are optional.

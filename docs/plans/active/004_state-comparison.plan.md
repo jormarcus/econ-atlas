@@ -7,6 +7,8 @@
 
 ## Changelog
 
+- 2026-12-28 · v4 · Made `2026-12-r2` the default edition at Jordan's direction, for newer Census and labor data. Links dated `2026-12` keep the original values. Review by 2027-01-25.
+
 - 2026-12-28 · v3 · Clarified that reader studies and physical-phone testing are optional. Keep technical verification and release review.
 
 - 2026-12-28 · v2 · Approved for implementation with the original frosted map.
