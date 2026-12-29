@@ -1,0 +1,1123 @@
+fips,table,sector,industry,prior,current
+01000,SQGDP1,,,260726.7,266866.3
+02000,SQGDP1,,,56794.4,57009.0
+04000,SQGDP1,,,453561.4,462331.4
+05000,SQGDP1,,,148449.8,150961.6
+06000,SQGDP1,,,3486600.5,3549390.6
+08000,SQGDP1,,,455228.1,467494.5
+09000,SQGDP1,,,299016.6,307953.7
+10000,SQGDP1,,,90746.2,92333.2
+11000,SQGDP1,,,147218.9,147008.2
+12000,SQGDP1,,,1381911.7,1425530.3
+13000,SQGDP1,,,724008.8,739348.3
+15000,SQGDP1,,,93313.1,94554.5
+16000,SQGDP1,,,104530.2,108553.4
+17000,SQGDP1,,,955716.8,977011.0
+18000,SQGDP1,,,423709.2,432349.3
+19000,SQGDP1,,,205559.4,211122.0
+20000,SQGDP1,,,180229.9,182861.9
+21000,SQGDP1,,,241600.0,243350.3
+22000,SQGDP1,,,265328.4,268103.0
+23000,SQGDP1,,,77711.5,77636.0
+24000,SQGDP1,,,438967.1,440422.7
+25000,SQGDP1,,,644901.6,658755.0
+26000,SQGDP1,,,578195.2,592921.4
+27000,SQGDP1,,,393857.4,404952.0
+28000,SQGDP1,,,123763.2,124914.2
+29000,SQGDP1,,,364338.0,372345.8
+30000,SQGDP1,,,61572.5,62617.5
+31000,SQGDP1,,,158074.3,160980.7
+32000,SQGDP1,,,211771.4,214992.4
+33000,SQGDP1,,,99953.9,100919.9
+34000,SQGDP1,,,691176.7,702451.0
+35000,SQGDP1,,,123421.1,124216.0
+36000,SQGDP1,,,1899118.6,1981604.3
+37000,SQGDP1,,,686196.3,702786.8
+38000,SQGDP1,,,65191.3,66438.3
+39000,SQGDP1,,,742619.0,759885.9
+40000,SQGDP1,,,217684.2,221824.3
+41000,SQGDP1,,,266859.9,270856.3
+42000,SQGDP1,,,821070.1,835039.1
+44000,SQGDP1,,,67947.2,68526.9
+45000,SQGDP1,,,288866.4,297222.6
+46000,SQGDP1,,,60207.6,61575.5
+47000,SQGDP1,,,451888.2,458878.8
+48000,SQGDP1,,,2349423.2,2414336.2
+49000,SQGDP1,,,244089.3,252274.8
+50000,SQGDP1,,,38111.3,38524.2
+51000,SQGDP1,,,637207.6,645141.9
+53000,SQGDP1,,,722235.6,733892.8
+54000,SQGDP1,,,85281.6,86629.7
+55000,SQGDP1,,,365108.8,371120.0
+56000,SQGDP1,,,40324.1,40943.9
+01000,SQGDP2,,,,361936.8
+01000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,2294.2
+01000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,4266.0
+01000,SQGDP2,22,Utilities,,10764.5
+01000,SQGDP2,23,Construction,,17472.9
+01000,SQGDP2,31-33,Manufacturing,,54131.0
+01000,SQGDP2,42,Wholesale trade,,23750.9
+01000,SQGDP2,44-45,Retail trade,,24906.5
+01000,SQGDP2,48-49,Transportation and warehousing,,8882.8
+01000,SQGDP2,51,Information,,8258.4
+01000,SQGDP2,52,Finance and insurance,,23884.0
+01000,SQGDP2,53,Real estate and rental and leasing,,43790.9
+01000,SQGDP2,54,"Professional, scientific, and technical services",,24338.7
+01000,SQGDP2,55,Management of companies and enterprises,,3173.9
+01000,SQGDP2,56,Administrative and support and waste management and remediation services,,9151.1
+01000,SQGDP2,61,Educational services,,1741.4
+01000,SQGDP2,62,Health care and social assistance,,25402.4
+01000,SQGDP2,71,"Arts, entertainment, and recreation",,1480.3
+01000,SQGDP2,72,Accommodation and food services,,11109.9
+01000,SQGDP2,81,Other services (except government and government enterprises),,8739.5
+01000,SQGDP2,92,Government and government enterprises,,54397.5
+02000,SQGDP2,,,,79839.2
+02000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+02000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,13916.7
+02000,SQGDP2,22,Utilities,,1537.0
+02000,SQGDP2,23,Construction,,(D)
+02000,SQGDP2,31-33,Manufacturing,,(D)
+02000,SQGDP2,42,Wholesale trade,,2314.1
+02000,SQGDP2,44-45,Retail trade,,3640.8
+02000,SQGDP2,48-49,Transportation and warehousing,,10877.3
+02000,SQGDP2,51,Information,,(D)
+02000,SQGDP2,52,Finance and insurance,,(D)
+02000,SQGDP2,53,Real estate and rental and leasing,,(D)
+02000,SQGDP2,54,"Professional, scientific, and technical services",,2684.3
+02000,SQGDP2,55,Management of companies and enterprises,,600.2
+02000,SQGDP2,56,Administrative and support and waste management and remediation services,,1540.1
+02000,SQGDP2,61,Educational services,,243.3
+02000,SQGDP2,62,Health care and social assistance,,6694.1
+02000,SQGDP2,71,"Arts, entertainment, and recreation",,(D)
+02000,SQGDP2,72,Accommodation and food services,,(D)
+02000,SQGDP2,81,Other services (except government and government enterprises),,(D)
+02000,SQGDP2,92,Government and government enterprises,,13888.3
+04000,SQGDP2,,,,629548.8
+04000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,2899.0
+04000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,9679.0
+04000,SQGDP2,22,Utilities,,11853.1
+04000,SQGDP2,23,Construction,,39307.9
+04000,SQGDP2,31-33,Manufacturing,,48945.5
+04000,SQGDP2,42,Wholesale trade,,35253.0
+04000,SQGDP2,44-45,Retail trade,,43964.4
+04000,SQGDP2,48-49,Transportation and warehousing,,20408.1
+04000,SQGDP2,51,Information,,22030.0
+04000,SQGDP2,52,Finance and insurance,,61010.2
+04000,SQGDP2,53,Real estate and rental and leasing,,106659.3
+04000,SQGDP2,54,"Professional, scientific, and technical services",,35108.0
+04000,SQGDP2,55,Management of companies and enterprises,,9201.0
+04000,SQGDP2,56,Administrative and support and waste management and remediation services,,25078.6
+04000,SQGDP2,61,Educational services,,6607.2
+04000,SQGDP2,62,Health care and social assistance,,53119.8
+04000,SQGDP2,71,"Arts, entertainment, and recreation",,5735.6
+04000,SQGDP2,72,Accommodation and food services,,21753.2
+04000,SQGDP2,81,Other services (except government and government enterprises),,11659.6
+04000,SQGDP2,92,Government and government enterprises,,59276.3
+05000,SQGDP2,,,,207953.6
+05000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,3652.2
+05000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+05000,SQGDP2,22,Utilities,,(D)
+05000,SQGDP2,23,Construction,,(D)
+05000,SQGDP2,31-33,Manufacturing,,27505.8
+05000,SQGDP2,42,Wholesale trade,,(D)
+05000,SQGDP2,44-45,Retail trade,,15414.6
+05000,SQGDP2,48-49,Transportation and warehousing,,8770.5
+05000,SQGDP2,51,Information,,(D)
+05000,SQGDP2,52,Finance and insurance,,13261.9
+05000,SQGDP2,53,Real estate and rental and leasing,,22688.5
+05000,SQGDP2,54,"Professional, scientific, and technical services",,8635.4
+05000,SQGDP2,55,Management of companies and enterprises,,11311.4
+05000,SQGDP2,56,Administrative and support and waste management and remediation services,,6258.4
+05000,SQGDP2,61,Educational services,,1208.8
+05000,SQGDP2,62,Health care and social assistance,,17566.1
+05000,SQGDP2,71,"Arts, entertainment, and recreation",,1309.5
+05000,SQGDP2,72,Accommodation and food services,,6121.0
+05000,SQGDP2,81,Other services (except government and government enterprises),,(D)
+05000,SQGDP2,92,Government and government enterprises,,22432.4
+06000,SQGDP2,,,,4594546.7
+06000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,51954.3
+06000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,11882.8
+06000,SQGDP2,22,Utilities,,68825.7
+06000,SQGDP2,23,Construction,,156423.7
+06000,SQGDP2,31-33,Manufacturing,,444018.9
+06000,SQGDP2,42,Wholesale trade,,282943.9
+06000,SQGDP2,44-45,Retail trade,,241345.1
+06000,SQGDP2,48-49,Transportation and warehousing,,122630.7
+06000,SQGDP2,51,Information,,575607.6
+06000,SQGDP2,52,Finance and insurance,,241436.5
+06000,SQGDP2,53,Real estate and rental and leasing,,628852.1
+06000,SQGDP2,54,"Professional, scientific, and technical services",,438809.5
+06000,SQGDP2,55,Management of companies and enterprises,,91115.5
+06000,SQGDP2,56,Administrative and support and waste management and remediation services,,120725.2
+06000,SQGDP2,61,Educational services,,47902.3
+06000,SQGDP2,62,Health care and social assistance,,325130.4
+06000,SQGDP2,71,"Arts, entertainment, and recreation",,57148.2
+06000,SQGDP2,72,Accommodation and food services,,135968.0
+06000,SQGDP2,81,Other services (except government and government enterprises),,81475.4
+06000,SQGDP2,92,Government and government enterprises,,470350.9
+08000,SQGDP2,,,,616511.5
+08000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,2951.1
+08000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,22657.5
+08000,SQGDP2,22,Utilities,,6956.9
+08000,SQGDP2,23,Construction,,34094.8
+08000,SQGDP2,31-33,Manufacturing,,33527.2
+08000,SQGDP2,42,Wholesale trade,,33477.4
+08000,SQGDP2,44-45,Retail trade,,32649.7
+08000,SQGDP2,48-49,Transportation and warehousing,,20684.1
+08000,SQGDP2,51,Information,,41112.8
+08000,SQGDP2,52,Finance and insurance,,36316.9
+08000,SQGDP2,53,Real estate and rental and leasing,,95761.5
+08000,SQGDP2,54,"Professional, scientific, and technical services",,70722.9
+08000,SQGDP2,55,Management of companies and enterprises,,11700.0
+08000,SQGDP2,56,Administrative and support and waste management and remediation services,,16729.9
+08000,SQGDP2,61,Educational services,,4980.0
+08000,SQGDP2,62,Health care and social assistance,,39908.0
+08000,SQGDP2,71,"Arts, entertainment, and recreation",,9239.4
+08000,SQGDP2,72,Accommodation and food services,,22712.4
+08000,SQGDP2,81,Other services (except government and government enterprises),,13842.7
+08000,SQGDP2,92,Government and government enterprises,,66486.3
+09000,SQGDP2,,,,410614.5
+09000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+09000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+09000,SQGDP2,22,Utilities,,6531.2
+09000,SQGDP2,23,Construction,,(D)
+09000,SQGDP2,31-33,Manufacturing,,46045.0
+09000,SQGDP2,42,Wholesale trade,,22468.3
+09000,SQGDP2,44-45,Retail trade,,21703.6
+09000,SQGDP2,48-49,Transportation and warehousing,,8453.9
+09000,SQGDP2,51,Information,,(D)
+09000,SQGDP2,52,Finance and insurance,,71129.5
+09000,SQGDP2,53,Real estate and rental and leasing,,52588.6
+09000,SQGDP2,54,"Professional, scientific, and technical services",,29297.6
+09000,SQGDP2,55,Management of companies and enterprises,,8352.8
+09000,SQGDP2,56,Administrative and support and waste management and remediation services,,11582.7
+09000,SQGDP2,61,Educational services,,9836.3
+09000,SQGDP2,62,Health care and social assistance,,33142.3
+09000,SQGDP2,71,"Arts, entertainment, and recreation",,3825.4
+09000,SQGDP2,72,Accommodation and food services,,9851.2
+09000,SQGDP2,81,Other services (except government and government enterprises),,7574.9
+09000,SQGDP2,92,Government and government enterprises,,34182.7
+10000,SQGDP2,,,,130560.9
+10000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+10000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+10000,SQGDP2,22,Utilities,,(D)
+10000,SQGDP2,23,Construction,,(D)
+10000,SQGDP2,31-33,Manufacturing,,9143.3
+10000,SQGDP2,42,Wholesale trade,,(D)
+10000,SQGDP2,44-45,Retail trade,,4697.4
+10000,SQGDP2,48-49,Transportation and warehousing,,2432.8
+10000,SQGDP2,51,Information,,(D)
+10000,SQGDP2,52,Finance and insurance,,46090.4
+10000,SQGDP2,53,Real estate and rental and leasing,,18594.4
+10000,SQGDP2,54,"Professional, scientific, and technical services",,8062.3
+10000,SQGDP2,55,Management of companies and enterprises,,1999.8
+10000,SQGDP2,56,Administrative and support and waste management and remediation services,,3062.5
+10000,SQGDP2,61,Educational services,,610.4
+10000,SQGDP2,62,Health care and social assistance,,9346.6
+10000,SQGDP2,71,"Arts, entertainment, and recreation",,608.0
+10000,SQGDP2,72,Accommodation and food services,,2507.6
+10000,SQGDP2,81,Other services (except government and government enterprises),,(D)
+10000,SQGDP2,92,Government and government enterprises,,10334.6
+11000,SQGDP2,,,,197821.2
+11000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+11000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,0.0
+11000,SQGDP2,22,Utilities,,(D)
+11000,SQGDP2,23,Construction,,(D)
+11000,SQGDP2,31-33,Manufacturing,,(D)
+11000,SQGDP2,42,Wholesale trade,,(D)
+11000,SQGDP2,44-45,Retail trade,,(D)
+11000,SQGDP2,48-49,Transportation and warehousing,,(D)
+11000,SQGDP2,51,Information,,(D)
+11000,SQGDP2,52,Finance and insurance,,(D)
+11000,SQGDP2,53,Real estate and rental and leasing,,(D)
+11000,SQGDP2,54,"Professional, scientific, and technical services",,(D)
+11000,SQGDP2,55,Management of companies and enterprises,,(D)
+11000,SQGDP2,56,Administrative and support and waste management and remediation services,,5635.4
+11000,SQGDP2,61,Educational services,,6308.4
+11000,SQGDP2,62,Health care and social assistance,,9653.0
+11000,SQGDP2,71,"Arts, entertainment, and recreation",,(D)
+11000,SQGDP2,72,Accommodation and food services,,(D)
+11000,SQGDP2,81,Other services (except government and government enterprises),,13667.3
+11000,SQGDP2,92,Government and government enterprises,,54153.5
+12000,SQGDP2,,,,1937508.6
+12000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,8011.9
+12000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,2383.2
+12000,SQGDP2,22,Utilities,,39690.6
+12000,SQGDP2,23,Construction,,99926.4
+12000,SQGDP2,31-33,Manufacturing,,103519.5
+12000,SQGDP2,42,Wholesale trade,,133571.6
+12000,SQGDP2,44-45,Retail trade,,137983.7
+12000,SQGDP2,48-49,Transportation and warehousing,,69832.4
+12000,SQGDP2,51,Information,,75771.4
+12000,SQGDP2,52,Finance and insurance,,127447.6
+12000,SQGDP2,53,Real estate and rental and leasing,,398219.9
+12000,SQGDP2,54,"Professional, scientific, and technical services",,156632.7
+12000,SQGDP2,55,Management of companies and enterprises,,26904.7
+12000,SQGDP2,56,Administrative and support and waste management and remediation services,,73781.7
+12000,SQGDP2,61,Educational services,,16217.3
+12000,SQGDP2,62,Health care and social assistance,,157757.0
+12000,SQGDP2,71,"Arts, entertainment, and recreation",,28011.9
+12000,SQGDP2,72,Accommodation and food services,,84663.3
+12000,SQGDP2,81,Other services (except government and government enterprises),,43724.7
+12000,SQGDP2,92,Government and government enterprises,,153457.0
+13000,SQGDP2,,,,998331.7
+13000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,2587.1
+13000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,2266.1
+13000,SQGDP2,22,Utilities,,17882.5
+13000,SQGDP2,23,Construction,,48424.7
+13000,SQGDP2,31-33,Manufacturing,,95307.2
+13000,SQGDP2,42,Wholesale trade,,85209.7
+13000,SQGDP2,44-45,Retail trade,,55996.9
+13000,SQGDP2,48-49,Transportation and warehousing,,39379.2
+13000,SQGDP2,51,Information,,66183.0
+13000,SQGDP2,52,Finance and insurance,,99397.5
+13000,SQGDP2,53,Real estate and rental and leasing,,140741.1
+13000,SQGDP2,54,"Professional, scientific, and technical services",,70582.6
+13000,SQGDP2,55,Management of companies and enterprises,,18643.0
+13000,SQGDP2,56,Administrative and support and waste management and remediation services,,31244.3
+13000,SQGDP2,61,Educational services,,10448.4
+13000,SQGDP2,62,Health care and social assistance,,69294.2
+13000,SQGDP2,71,"Arts, entertainment, and recreation",,7084.0
+13000,SQGDP2,72,Accommodation and food services,,27010.0
+13000,SQGDP2,81,Other services (except government and government enterprises),,16642.5
+13000,SQGDP2,92,Government and government enterprises,,94007.7
+15000,SQGDP2,,,,129464.8
+15000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+15000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+15000,SQGDP2,22,Utilities,,2948.8
+15000,SQGDP2,23,Construction,,7289.1
+15000,SQGDP2,31-33,Manufacturing,,(D)
+15000,SQGDP2,42,Wholesale trade,,4206.3
+15000,SQGDP2,44-45,Retail trade,,9173.3
+15000,SQGDP2,48-49,Transportation and warehousing,,7976.2
+15000,SQGDP2,51,Information,,(D)
+15000,SQGDP2,52,Finance and insurance,,6220.8
+15000,SQGDP2,53,Real estate and rental and leasing,,21515.0
+15000,SQGDP2,54,"Professional, scientific, and technical services",,5823.2
+15000,SQGDP2,55,Management of companies and enterprises,,1357.0
+15000,SQGDP2,56,Administrative and support and waste management and remediation services,,3767.5
+15000,SQGDP2,61,Educational services,,1391.3
+15000,SQGDP2,62,Health care and social assistance,,9672.9
+15000,SQGDP2,71,"Arts, entertainment, and recreation",,1605.0
+15000,SQGDP2,72,Accommodation and food services,,12667.8
+15000,SQGDP2,81,Other services (except government and government enterprises),,3038.3
+15000,SQGDP2,92,Government and government enterprises,,24571.8
+16000,SQGDP2,,,,149835.5
+16000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,5240.3
+16000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,3253.8
+16000,SQGDP2,22,Utilities,,2209.9
+16000,SQGDP2,23,Construction,,10192.8
+16000,SQGDP2,31-33,Manufacturing,,16246.7
+16000,SQGDP2,42,Wholesale trade,,10155.1
+16000,SQGDP2,44-45,Retail trade,,11200.6
+16000,SQGDP2,48-49,Transportation and warehousing,,4058.2
+16000,SQGDP2,51,Information,,3931.4
+16000,SQGDP2,52,Finance and insurance,,8116.4
+16000,SQGDP2,53,Real estate and rental and leasing,,21728.7
+16000,SQGDP2,54,"Professional, scientific, and technical services",,9463.2
+16000,SQGDP2,55,Management of companies and enterprises,,1804.6
+16000,SQGDP2,56,Administrative and support and waste management and remediation services,,4909.2
+16000,SQGDP2,61,Educational services,,1196.2
+16000,SQGDP2,62,Health care and social assistance,,12846.8
+16000,SQGDP2,71,"Arts, entertainment, and recreation",,1160.3
+16000,SQGDP2,72,Accommodation and food services,,4590.1
+16000,SQGDP2,81,Other services (except government and government enterprises),,2841.1
+16000,SQGDP2,92,Government and government enterprises,,14690.0
+17000,SQGDP2,,,,1334140.4
+17000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,13071.4
+17000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,2206.5
+17000,SQGDP2,22,Utilities,,24872.6
+17000,SQGDP2,23,Construction,,46111.2
+17000,SQGDP2,31-33,Manufacturing,,159610.3
+17000,SQGDP2,42,Wholesale trade,,113274.3
+17000,SQGDP2,44-45,Retail trade,,68256.7
+17000,SQGDP2,48-49,Transportation and warehousing,,52659.9
+17000,SQGDP2,51,Information,,57321.6
+17000,SQGDP2,52,Finance and insurance,,150249.5
+17000,SQGDP2,53,Real estate and rental and leasing,,166121.5
+17000,SQGDP2,54,"Professional, scientific, and technical services",,109902.7
+17000,SQGDP2,55,Management of companies and enterprises,,17594.3
+17000,SQGDP2,56,Administrative and support and waste management and remediation services,,41325.4
+17000,SQGDP2,61,Educational services,,17237.5
+17000,SQGDP2,62,Health care and social assistance,,97115.2
+17000,SQGDP2,71,"Arts, entertainment, and recreation",,15370.1
+17000,SQGDP2,72,Accommodation and food services,,39357.9
+17000,SQGDP2,81,Other services (except government and government enterprises),,27831.9
+17000,SQGDP2,92,Government and government enterprises,,114649.8
+18000,SQGDP2,,,,581319.6
+18000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,6585.6
+18000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+18000,SQGDP2,22,Utilities,,(D)
+18000,SQGDP2,23,Construction,,(D)
+18000,SQGDP2,31-33,Manufacturing,,145538.8
+18000,SQGDP2,42,Wholesale trade,,(D)
+18000,SQGDP2,44-45,Retail trade,,32848.0
+18000,SQGDP2,48-49,Transportation and warehousing,,21479.5
+18000,SQGDP2,51,Information,,(D)
+18000,SQGDP2,52,Finance and insurance,,36358.7
+18000,SQGDP2,53,Real estate and rental and leasing,,61683.9
+18000,SQGDP2,54,"Professional, scientific, and technical services",,29228.9
+18000,SQGDP2,55,Management of companies and enterprises,,6452.7
+18000,SQGDP2,56,Administrative and support and waste management and remediation services,,15350.3
+18000,SQGDP2,61,Educational services,,5556.4
+18000,SQGDP2,62,Health care and social assistance,,48194.7
+18000,SQGDP2,71,"Arts, entertainment, and recreation",,5719.1
+18000,SQGDP2,72,Accommodation and food services,,16677.9
+18000,SQGDP2,81,Other services (except government and government enterprises),,12949.7
+18000,SQGDP2,92,Government and government enterprises,,45168.6
+19000,SQGDP2,,,,291917.4
+19000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,15259.9
+19000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,546.8
+19000,SQGDP2,22,Utilities,,4537.5
+19000,SQGDP2,23,Construction,,14228.9
+19000,SQGDP2,31-33,Manufacturing,,51298.7
+19000,SQGDP2,42,Wholesale trade,,17479.4
+19000,SQGDP2,44-45,Retail trade,,16144.7
+19000,SQGDP2,48-49,Transportation and warehousing,,8972.4
+19000,SQGDP2,51,Information,,7542.2
+19000,SQGDP2,52,Finance and insurance,,45430.4
+19000,SQGDP2,53,Real estate and rental and leasing,,24890.9
+19000,SQGDP2,54,"Professional, scientific, and technical services",,10699.9
+19000,SQGDP2,55,Management of companies and enterprises,,4418.6
+19000,SQGDP2,56,Administrative and support and waste management and remediation services,,5623.8
+19000,SQGDP2,61,Educational services,,2169.6
+19000,SQGDP2,62,Health care and social assistance,,18023.4
+19000,SQGDP2,71,"Arts, entertainment, and recreation",,2509.7
+19000,SQGDP2,72,Accommodation and food services,,6441.8
+19000,SQGDP2,81,Other services (except government and government enterprises),,5825.0
+19000,SQGDP2,92,Government and government enterprises,,29873.8
+20000,SQGDP2,,,,248353.4
+20000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,8222.6
+20000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,1474.0
+20000,SQGDP2,22,Utilities,,4642.5
+20000,SQGDP2,23,Construction,,11085.4
+20000,SQGDP2,31-33,Manufacturing,,39386.1
+20000,SQGDP2,42,Wholesale trade,,15927.8
+20000,SQGDP2,44-45,Retail trade,,15035.3
+20000,SQGDP2,48-49,Transportation and warehousing,,10160.6
+20000,SQGDP2,51,Information,,7049.3
+20000,SQGDP2,52,Finance and insurance,,15400.9
+20000,SQGDP2,53,Real estate and rental and leasing,,27644.6
+20000,SQGDP2,54,"Professional, scientific, and technical services",,14849.2
+20000,SQGDP2,55,Management of companies and enterprises,,4180.4
+20000,SQGDP2,56,Administrative and support and waste management and remediation services,,7512.5
+20000,SQGDP2,61,Educational services,,1516.8
+20000,SQGDP2,62,Health care and social assistance,,20521.7
+20000,SQGDP2,71,"Arts, entertainment, and recreation",,1429.0
+20000,SQGDP2,72,Accommodation and food services,,6955.8
+20000,SQGDP2,81,Other services (except government and government enterprises),,5915.2
+20000,SQGDP2,92,Government and government enterprises,,29443.6
+21000,SQGDP2,,,,333017.8
+21000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,3053.3
+21000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,3109.3
+21000,SQGDP2,22,Utilities,,5754.0
+21000,SQGDP2,23,Construction,,13062.9
+21000,SQGDP2,31-33,Manufacturing,,53214.2
+21000,SQGDP2,42,Wholesale trade,,27215.7
+21000,SQGDP2,44-45,Retail trade,,20608.9
+21000,SQGDP2,48-49,Transportation and warehousing,,16520.7
+21000,SQGDP2,51,Information,,7824.4
+21000,SQGDP2,52,Finance and insurance,,26448.1
+21000,SQGDP2,53,Real estate and rental and leasing,,37065.0
+21000,SQGDP2,54,"Professional, scientific, and technical services",,14366.1
+21000,SQGDP2,55,Management of companies and enterprises,,3801.4
+21000,SQGDP2,56,Administrative and support and waste management and remediation services,,9722.6
+21000,SQGDP2,61,Educational services,,1775.6
+21000,SQGDP2,62,Health care and social assistance,,30469.5
+21000,SQGDP2,71,"Arts, entertainment, and recreation",,1793.9
+21000,SQGDP2,72,Accommodation and food services,,11230.3
+21000,SQGDP2,81,Other services (except government and government enterprises),,7063.2
+21000,SQGDP2,92,Government and government enterprises,,38918.4
+22000,SQGDP2,,,,368808.2
+22000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+22000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+22000,SQGDP2,22,Utilities,,(D)
+22000,SQGDP2,23,Construction,,(D)
+22000,SQGDP2,31-33,Manufacturing,,(D)
+22000,SQGDP2,42,Wholesale trade,,(D)
+22000,SQGDP2,44-45,Retail trade,,23806.6
+22000,SQGDP2,48-49,Transportation and warehousing,,15223.3
+22000,SQGDP2,51,Information,,(D)
+22000,SQGDP2,52,Finance and insurance,,19308.8
+22000,SQGDP2,53,Real estate and rental and leasing,,39212.2
+22000,SQGDP2,54,"Professional, scientific, and technical services",,17978.7
+22000,SQGDP2,55,Management of companies and enterprises,,3827.7
+22000,SQGDP2,56,Administrative and support and waste management and remediation services,,10280.9
+22000,SQGDP2,61,Educational services,,3917.3
+22000,SQGDP2,62,Health care and social assistance,,29368.8
+22000,SQGDP2,71,"Arts, entertainment, and recreation",,3618.0
+22000,SQGDP2,72,Accommodation and food services,,11971.2
+22000,SQGDP2,81,Other services (except government and government enterprises),,7357.3
+22000,SQGDP2,92,Government and government enterprises,,38070.7
+23000,SQGDP2,,,,106120.8
+23000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,1110.1
+23000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+23000,SQGDP2,22,Utilities,,(D)
+23000,SQGDP2,23,Construction,,(D)
+23000,SQGDP2,31-33,Manufacturing,,8856.9
+23000,SQGDP2,42,Wholesale trade,,5418.5
+23000,SQGDP2,44-45,Retail trade,,8837.7
+23000,SQGDP2,48-49,Transportation and warehousing,,(D)
+23000,SQGDP2,51,Information,,(D)
+23000,SQGDP2,52,Finance and insurance,,8158.5
+23000,SQGDP2,53,Real estate and rental and leasing,,16415.8
+23000,SQGDP2,54,"Professional, scientific, and technical services",,6862.3
+23000,SQGDP2,55,Management of companies and enterprises,,3091.1
+23000,SQGDP2,56,Administrative and support and waste management and remediation services,,2711.8
+23000,SQGDP2,61,Educational services,,1549.1
+23000,SQGDP2,62,Health care and social assistance,,12012.0
+23000,SQGDP2,71,"Arts, entertainment, and recreation",,1301.3
+23000,SQGDP2,72,Accommodation and food services,,5086.4
+23000,SQGDP2,81,Other services (except government and government enterprises),,2350.8
+23000,SQGDP2,92,Government and government enterprises,,12220.2
+24000,SQGDP2,,,,590205.3
+24000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+24000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+24000,SQGDP2,22,Utilities,,9642.5
+24000,SQGDP2,23,Construction,,34092.7
+24000,SQGDP2,31-33,Manufacturing,,(D)
+24000,SQGDP2,42,Wholesale trade,,31775.7
+24000,SQGDP2,44-45,Retail trade,,31400.0
+24000,SQGDP2,48-49,Transportation and warehousing,,13559.0
+24000,SQGDP2,51,Information,,(D)
+24000,SQGDP2,52,Finance and insurance,,27781.1
+24000,SQGDP2,53,Real estate and rental and leasing,,93035.5
+24000,SQGDP2,54,"Professional, scientific, and technical services",,59154.0
+24000,SQGDP2,55,Management of companies and enterprises,,5881.6
+24000,SQGDP2,56,Administrative and support and waste management and remediation services,,18341.8
+24000,SQGDP2,61,Educational services,,8393.8
+24000,SQGDP2,62,Health care and social assistance,,46959.4
+24000,SQGDP2,71,"Arts, entertainment, and recreation",,7587.0
+24000,SQGDP2,72,Accommodation and food services,,17259.7
+24000,SQGDP2,81,Other services (except government and government enterprises),,14116.3
+24000,SQGDP2,92,Government and government enterprises,,111285.4
+25000,SQGDP2,,,,866032.0
+25000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+25000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+25000,SQGDP2,22,Utilities,,(D)
+25000,SQGDP2,23,Construction,,(D)
+25000,SQGDP2,31-33,Manufacturing,,79808.9
+25000,SQGDP2,42,Wholesale trade,,39454.0
+25000,SQGDP2,44-45,Retail trade,,35081.6
+25000,SQGDP2,48-49,Transportation and warehousing,,(D)
+25000,SQGDP2,51,Information,,(D)
+25000,SQGDP2,52,Finance and insurance,,80294.2
+25000,SQGDP2,53,Real estate and rental and leasing,,120502.7
+25000,SQGDP2,54,"Professional, scientific, and technical services",,120568.7
+25000,SQGDP2,55,Management of companies and enterprises,,18219.4
+25000,SQGDP2,56,Administrative and support and waste management and remediation services,,23517.8
+25000,SQGDP2,61,Educational services,,22986.6
+25000,SQGDP2,62,Health care and social assistance,,77593.6
+25000,SQGDP2,71,"Arts, entertainment, and recreation",,8406.6
+25000,SQGDP2,72,Accommodation and food services,,27249.6
+25000,SQGDP2,81,Other services (except government and government enterprises),,16160.9
+25000,SQGDP2,92,Government and government enterprises,,73013.5
+26000,SQGDP2,,,,783643.9
+26000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,5465.5
+26000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,1800.2
+26000,SQGDP2,22,Utilities,,16486.8
+26000,SQGDP2,23,Construction,,31025.1
+26000,SQGDP2,31-33,Manufacturing,,123816.0
+26000,SQGDP2,42,Wholesale trade,,59978.3
+26000,SQGDP2,44-45,Retail trade,,51089.6
+26000,SQGDP2,48-49,Transportation and warehousing,,22246.9
+26000,SQGDP2,51,Information,,22533.0
+26000,SQGDP2,52,Finance and insurance,,47024.3
+26000,SQGDP2,53,Real estate and rental and leasing,,105770.0
+26000,SQGDP2,54,"Professional, scientific, and technical services",,62851.2
+26000,SQGDP2,55,Management of companies and enterprises,,14659.2
+26000,SQGDP2,56,Administrative and support and waste management and remediation services,,22796.5
+26000,SQGDP2,61,Educational services,,5550.7
+26000,SQGDP2,62,Health care and social assistance,,66136.8
+26000,SQGDP2,71,"Arts, entertainment, and recreation",,6857.4
+26000,SQGDP2,72,Accommodation and food services,,23000.7
+26000,SQGDP2,81,Other services (except government and government enterprises),,18728.2
+26000,SQGDP2,92,Government and government enterprises,,75827.5
+27000,SQGDP2,,,,552295.8
+27000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,8354.8
+27000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,1816.8
+27000,SQGDP2,22,Utilities,,9491.7
+27000,SQGDP2,23,Construction,,27728.6
+27000,SQGDP2,31-33,Manufacturing,,66693.9
+27000,SQGDP2,42,Wholesale trade,,41727.2
+27000,SQGDP2,44-45,Retail trade,,30500.9
+27000,SQGDP2,48-49,Transportation and warehousing,,17773.2
+27000,SQGDP2,51,Information,,18136.5
+27000,SQGDP2,52,Finance and insurance,,49883.0
+27000,SQGDP2,53,Real estate and rental and leasing,,67715.0
+27000,SQGDP2,54,"Professional, scientific, and technical services",,37927.8
+27000,SQGDP2,55,Management of companies and enterprises,,17423.6
+27000,SQGDP2,56,Administrative and support and waste management and remediation services,,13331.0
+27000,SQGDP2,61,Educational services,,4951.9
+27000,SQGDP2,62,Health care and social assistance,,56474.5
+27000,SQGDP2,71,"Arts, entertainment, and recreation",,5922.2
+27000,SQGDP2,72,Accommodation and food services,,13661.9
+27000,SQGDP2,81,Other services (except government and government enterprises),,11736.5
+27000,SQGDP2,92,Government and government enterprises,,51044.7
+28000,SQGDP2,,,,171938.1
+28000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,1916.0
+28000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,991.8
+28000,SQGDP2,22,Utilities,,5805.4
+28000,SQGDP2,23,Construction,,6299.5
+28000,SQGDP2,31-33,Manufacturing,,26544.6
+28000,SQGDP2,42,Wholesale trade,,9035.9
+28000,SQGDP2,44-45,Retail trade,,13932.2
+28000,SQGDP2,48-49,Transportation and warehousing,,7068.3
+28000,SQGDP2,51,Information,,3111.7
+28000,SQGDP2,52,Finance and insurance,,10655.6
+28000,SQGDP2,53,Real estate and rental and leasing,,21115.7
+28000,SQGDP2,54,"Professional, scientific, and technical services",,6575.7
+28000,SQGDP2,55,Management of companies and enterprises,,1890.9
+28000,SQGDP2,56,Administrative and support and waste management and remediation services,,4932.7
+28000,SQGDP2,61,Educational services,,1119.4
+28000,SQGDP2,62,Health care and social assistance,,13123.8
+28000,SQGDP2,71,"Arts, entertainment, and recreation",,942.2
+28000,SQGDP2,72,Accommodation and food services,,6629.7
+28000,SQGDP2,81,Other services (except government and government enterprises),,3781.8
+28000,SQGDP2,92,Government and government enterprises,,26465.2
+29000,SQGDP2,,,,508113.7
+29000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+29000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+29000,SQGDP2,22,Utilities,,8404.2
+29000,SQGDP2,23,Construction,,(D)
+29000,SQGDP2,31-33,Manufacturing,,56806.5
+29000,SQGDP2,42,Wholesale trade,,35338.3
+29000,SQGDP2,44-45,Retail trade,,32691.3
+29000,SQGDP2,48-49,Transportation and warehousing,,16734.5
+29000,SQGDP2,51,Information,,(D)
+29000,SQGDP2,52,Finance and insurance,,48062.1
+29000,SQGDP2,53,Real estate and rental and leasing,,63363.5
+29000,SQGDP2,54,"Professional, scientific, and technical services",,34211.6
+29000,SQGDP2,55,Management of companies and enterprises,,10992.0
+29000,SQGDP2,56,Administrative and support and waste management and remediation services,,14591.2
+29000,SQGDP2,61,Educational services,,5795.0
+29000,SQGDP2,62,Health care and social assistance,,46969.5
+29000,SQGDP2,71,"Arts, entertainment, and recreation",,5465.2
+29000,SQGDP2,72,Accommodation and food services,,15494.1
+29000,SQGDP2,81,Other services (except government and government enterprises),,11583.4
+29000,SQGDP2,92,Government and government enterprises,,50241.1
+30000,SQGDP2,,,,86733.1
+30000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,2847.2
+30000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,3144.7
+30000,SQGDP2,22,Utilities,,1671.4
+30000,SQGDP2,23,Construction,,5453.2
+30000,SQGDP2,31-33,Manufacturing,,4497.9
+30000,SQGDP2,42,Wholesale trade,,4983.3
+30000,SQGDP2,44-45,Retail trade,,6113.9
+30000,SQGDP2,48-49,Transportation and warehousing,,3267.2
+30000,SQGDP2,51,Information,,2460.5
+30000,SQGDP2,52,Finance and insurance,,5339.8
+30000,SQGDP2,53,Real estate and rental and leasing,,12479.0
+30000,SQGDP2,54,"Professional, scientific, and technical services",,5718.1
+30000,SQGDP2,55,Management of companies and enterprises,,377.3
+30000,SQGDP2,56,Administrative and support and waste management and remediation services,,2208.0
+30000,SQGDP2,61,Educational services,,448.5
+30000,SQGDP2,62,Health care and social assistance,,8443.2
+30000,SQGDP2,71,"Arts, entertainment, and recreation",,1120.6
+30000,SQGDP2,72,Accommodation and food services,,4062.3
+30000,SQGDP2,81,Other services (except government and government enterprises),,1923.5
+30000,SQGDP2,92,Government and government enterprises,,10173.3
+31000,SQGDP2,,,,221784.4
+31000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+31000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+31000,SQGDP2,22,Utilities,,(D)
+31000,SQGDP2,23,Construction,,10268.1
+31000,SQGDP2,31-33,Manufacturing,,21442.9
+31000,SQGDP2,42,Wholesale trade,,(D)
+31000,SQGDP2,44-45,Retail trade,,10458.5
+31000,SQGDP2,48-49,Transportation and warehousing,,(D)
+31000,SQGDP2,51,Information,,7725.8
+31000,SQGDP2,52,Finance and insurance,,43033.3
+31000,SQGDP2,53,Real estate and rental and leasing,,18366.7
+31000,SQGDP2,54,"Professional, scientific, and technical services",,8800.4
+31000,SQGDP2,55,Management of companies and enterprises,,3642.3
+31000,SQGDP2,56,Administrative and support and waste management and remediation services,,4752.7
+31000,SQGDP2,61,Educational services,,1281.8
+31000,SQGDP2,62,Health care and social assistance,,15315.5
+31000,SQGDP2,71,"Arts, entertainment, and recreation",,1246.0
+31000,SQGDP2,72,Accommodation and food services,,4902.7
+31000,SQGDP2,81,Other services (except government and government enterprises),,4152.3
+31000,SQGDP2,92,Government and government enterprises,,21731.2
+32000,SQGDP2,,,,299787.8
+32000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,568.0
+32000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,9287.9
+32000,SQGDP2,22,Utilities,,3475.1
+32000,SQGDP2,23,Construction,,23512.7
+32000,SQGDP2,31-33,Manufacturing,,13572.3
+32000,SQGDP2,42,Wholesale trade,,12687.1
+32000,SQGDP2,44-45,Retail trade,,18993.8
+32000,SQGDP2,48-49,Transportation and warehousing,,12758.0
+32000,SQGDP2,51,Information,,10482.9
+32000,SQGDP2,52,Finance and insurance,,20280.1
+32000,SQGDP2,53,Real estate and rental and leasing,,44986.8
+32000,SQGDP2,54,"Professional, scientific, and technical services",,15973.3
+32000,SQGDP2,55,Management of companies and enterprises,,8735.2
+32000,SQGDP2,56,Administrative and support and waste management and remediation services,,9898.9
+32000,SQGDP2,61,Educational services,,1647.3
+32000,SQGDP2,62,Health care and social assistance,,17794.6
+32000,SQGDP2,71,"Arts, entertainment, and recreation",,8431.7
+32000,SQGDP2,72,Accommodation and food services,,35309.7
+32000,SQGDP2,81,Other services (except government and government enterprises),,4808.4
+32000,SQGDP2,92,Government and government enterprises,,26583.9
+33000,SQGDP2,,,,135322.3
+33000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,272.0
+33000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,259.4
+33000,SQGDP2,22,Utilities,,1902.7
+33000,SQGDP2,23,Construction,,4039.4
+33000,SQGDP2,31-33,Manufacturing,,13114.0
+33000,SQGDP2,42,Wholesale trade,,8628.7
+33000,SQGDP2,44-45,Retail trade,,9087.6
+33000,SQGDP2,48-49,Transportation and warehousing,,2310.2
+33000,SQGDP2,51,Information,,5650.3
+33000,SQGDP2,52,Finance and insurance,,12867.1
+33000,SQGDP2,53,Real estate and rental and leasing,,18883.5
+33000,SQGDP2,54,"Professional, scientific, and technical services",,13118.8
+33000,SQGDP2,55,Management of companies and enterprises,,2214.7
+33000,SQGDP2,56,Administrative and support and waste management and remediation services,,5658.1
+33000,SQGDP2,61,Educational services,,3027.4
+33000,SQGDP2,62,Health care and social assistance,,12096.8
+33000,SQGDP2,71,"Arts, entertainment, and recreation",,1555.5
+33000,SQGDP2,72,Accommodation and food services,,5846.1
+33000,SQGDP2,81,Other services (except government and government enterprises),,3099.5
+33000,SQGDP2,92,Government and government enterprises,,11690.5
+34000,SQGDP2,,,,943276.3
+34000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,1279.5
+34000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,954.1
+34000,SQGDP2,22,Utilities,,15408.1
+34000,SQGDP2,23,Construction,,29477.3
+34000,SQGDP2,31-33,Manufacturing,,86279.7
+34000,SQGDP2,42,Wholesale trade,,89477.1
+34000,SQGDP2,44-45,Retail trade,,52932.0
+34000,SQGDP2,48-49,Transportation and warehousing,,35429.3
+34000,SQGDP2,51,Information,,46925.2
+34000,SQGDP2,52,Finance and insurance,,58729.8
+34000,SQGDP2,53,Real estate and rental and leasing,,145358.2
+34000,SQGDP2,54,"Professional, scientific, and technical services",,93169.6
+34000,SQGDP2,55,Management of companies and enterprises,,23088.1
+34000,SQGDP2,56,Administrative and support and waste management and remediation services,,35267.3
+34000,SQGDP2,61,Educational services,,10593.7
+34000,SQGDP2,62,Health care and social assistance,,82219.6
+34000,SQGDP2,71,"Arts, entertainment, and recreation",,8876.2
+34000,SQGDP2,72,Accommodation and food services,,24964.7
+34000,SQGDP2,81,Other services (except government and government enterprises),,18873.4
+34000,SQGDP2,92,Government and government enterprises,,83973.3
+35000,SQGDP2,,,,162948.7
+35000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,1670.2
+35000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,23870.4
+35000,SQGDP2,22,Utilities,,2508.1
+35000,SQGDP2,23,Construction,,6899.2
+35000,SQGDP2,31-33,Manufacturing,,5087.4
+35000,SQGDP2,42,Wholesale trade,,5366.6
+35000,SQGDP2,44-45,Retail trade,,9856.9
+35000,SQGDP2,48-49,Transportation and warehousing,,4449.4
+35000,SQGDP2,51,Information,,3553.3
+35000,SQGDP2,52,Finance and insurance,,6130.4
+35000,SQGDP2,53,Real estate and rental and leasing,,19010.8
+35000,SQGDP2,54,"Professional, scientific, and technical services",,12687.7
+35000,SQGDP2,55,Management of companies and enterprises,,674.9
+35000,SQGDP2,56,Administrative and support and waste management and remediation services,,4605.7
+35000,SQGDP2,61,Educational services,,855.0
+35000,SQGDP2,62,Health care and social assistance,,11841.8
+35000,SQGDP2,71,"Arts, entertainment, and recreation",,1216.4
+35000,SQGDP2,72,Accommodation and food services,,5775.2
+35000,SQGDP2,81,Other services (except government and government enterprises),,3390.8
+35000,SQGDP2,92,Government and government enterprises,,33498.5
+36000,SQGDP2,,,,2677635.8
+36000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,2988.9
+36000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,1333.6
+36000,SQGDP2,22,Utilities,,35856.3
+36000,SQGDP2,23,Construction,,68517.7
+36000,SQGDP2,31-33,Manufacturing,,94944.8
+36000,SQGDP2,42,Wholesale trade,,110573.1
+36000,SQGDP2,44-45,Retail trade,,110360.7
+36000,SQGDP2,48-49,Transportation and warehousing,,71427.8
+36000,SQGDP2,51,Information,,241410.6
+36000,SQGDP2,52,Finance and insurance,,596535.1
+36000,SQGDP2,53,Real estate and rental and leasing,,368295.4
+36000,SQGDP2,54,"Professional, scientific, and technical services",,230930.6
+36000,SQGDP2,55,Management of companies and enterprises,,38586.3
+36000,SQGDP2,56,Administrative and support and waste management and remediation services,,66181.6
+36000,SQGDP2,61,Educational services,,50808.1
+36000,SQGDP2,62,Health care and social assistance,,191561.2
+36000,SQGDP2,71,"Arts, entertainment, and recreation",,35330.5
+36000,SQGDP2,72,Accommodation and food services,,69415.8
+36000,SQGDP2,81,Other services (except government and government enterprises),,45616.7
+36000,SQGDP2,92,Government and government enterprises,,246961.1
+37000,SQGDP2,,,,960765.1
+37000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+37000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+37000,SQGDP2,22,Utilities,,17082.3
+37000,SQGDP2,23,Construction,,(D)
+37000,SQGDP2,31-33,Manufacturing,,125316.0
+37000,SQGDP2,42,Wholesale trade,,55541.2
+37000,SQGDP2,44-45,Retail trade,,56855.2
+37000,SQGDP2,48-49,Transportation and warehousing,,23727.8
+37000,SQGDP2,51,Information,,(D)
+37000,SQGDP2,52,Finance and insurance,,106833.9
+37000,SQGDP2,53,Real estate and rental and leasing,,120515.6
+37000,SQGDP2,54,"Professional, scientific, and technical services",,72044.4
+37000,SQGDP2,55,Management of companies and enterprises,,19294.6
+37000,SQGDP2,56,Administrative and support and waste management and remediation services,,33885.6
+37000,SQGDP2,61,Educational services,,11899.2
+37000,SQGDP2,62,Health care and social assistance,,65214.0
+37000,SQGDP2,71,"Arts, entertainment, and recreation",,7686.1
+37000,SQGDP2,72,Accommodation and food services,,28209.9
+37000,SQGDP2,81,Other services (except government and government enterprises),,19607.5
+37000,SQGDP2,92,Government and government enterprises,,103476.4
+38000,SQGDP2,,,,89371.2
+38000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,5628.4
+38000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,13754.5
+38000,SQGDP2,22,Utilities,,(D)
+38000,SQGDP2,23,Construction,,4750.5
+38000,SQGDP2,31-33,Manufacturing,,7748.7
+38000,SQGDP2,42,Wholesale trade,,6892.6
+38000,SQGDP2,44-45,Retail trade,,4936.3
+38000,SQGDP2,48-49,Transportation and warehousing,,(D)
+38000,SQGDP2,51,Information,,(D)
+38000,SQGDP2,52,Finance and insurance,,5008.0
+38000,SQGDP2,53,Real estate and rental and leasing,,7966.6
+38000,SQGDP2,54,"Professional, scientific, and technical services",,(D)
+38000,SQGDP2,55,Management of companies and enterprises,,845.0
+38000,SQGDP2,56,Administrative and support and waste management and remediation services,,1324.1
+38000,SQGDP2,61,Educational services,,269.1
+38000,SQGDP2,62,Health care and social assistance,,7034.5
+38000,SQGDP2,71,"Arts, entertainment, and recreation",,(D)
+38000,SQGDP2,72,Accommodation and food services,,(D)
+38000,SQGDP2,81,Other services (except government and government enterprises),,(D)
+38000,SQGDP2,92,Government and government enterprises,,8817.9
+39000,SQGDP2,,,,1047564.9
+39000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,5524.0
+39000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,3933.4
+39000,SQGDP2,22,Utilities,,18954.9
+39000,SQGDP2,23,Construction,,44615.0
+39000,SQGDP2,31-33,Manufacturing,,150161.6
+39000,SQGDP2,42,Wholesale trade,,67540.0
+39000,SQGDP2,44-45,Retail trade,,59370.8
+39000,SQGDP2,48-49,Transportation and warehousing,,34102.2
+39000,SQGDP2,51,Information,,28514.9
+39000,SQGDP2,52,Finance and insurance,,142376.7
+39000,SQGDP2,53,Real estate and rental and leasing,,124996.7
+39000,SQGDP2,54,"Professional, scientific, and technical services",,56673.6
+39000,SQGDP2,55,Management of companies and enterprises,,30326.3
+39000,SQGDP2,56,Administrative and support and waste management and remediation services,,28356.0
+39000,SQGDP2,61,Educational services,,8041.5
+39000,SQGDP2,62,Health care and social assistance,,87365.9
+39000,SQGDP2,71,"Arts, entertainment, and recreation",,9540.5
+39000,SQGDP2,72,Accommodation and food services,,25920.2
+39000,SQGDP2,81,Other services (except government and government enterprises),,21065.2
+39000,SQGDP2,92,Government and government enterprises,,100185.5
+40000,SQGDP2,,,,297026.9
+40000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,3886.2
+40000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,31679.9
+40000,SQGDP2,22,Utilities,,6495.0
+40000,SQGDP2,23,Construction,,11654.7
+40000,SQGDP2,31-33,Manufacturing,,27807.5
+40000,SQGDP2,42,Wholesale trade,,14848.6
+40000,SQGDP2,44-45,Retail trade,,18399.7
+40000,SQGDP2,48-49,Transportation and warehousing,,13904.5
+40000,SQGDP2,51,Information,,7395.1
+40000,SQGDP2,52,Finance and insurance,,16749.1
+40000,SQGDP2,53,Real estate and rental and leasing,,30515.9
+40000,SQGDP2,54,"Professional, scientific, and technical services",,13080.6
+40000,SQGDP2,55,Management of companies and enterprises,,4615.0
+40000,SQGDP2,56,Administrative and support and waste management and remediation services,,9529.2
+40000,SQGDP2,61,Educational services,,1841.8
+40000,SQGDP2,62,Health care and social assistance,,23518.3
+40000,SQGDP2,71,"Arts, entertainment, and recreation",,1944.8
+40000,SQGDP2,72,Accommodation and food services,,8576.5
+40000,SQGDP2,81,Other services (except government and government enterprises),,6492.6
+40000,SQGDP2,92,Government and government enterprises,,44092.0
+41000,SQGDP2,,,,363275.8
+41000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,6390.1
+41000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,504.4
+41000,SQGDP2,22,Utilities,,6220.4
+41000,SQGDP2,23,Construction,,17083.7
+41000,SQGDP2,31-33,Manufacturing,,38745.7
+41000,SQGDP2,42,Wholesale trade,,21003.2
+41000,SQGDP2,44-45,Retail trade,,20061.2
+41000,SQGDP2,48-49,Transportation and warehousing,,10741.7
+41000,SQGDP2,51,Information,,17890.4
+41000,SQGDP2,52,Finance and insurance,,19138.8
+41000,SQGDP2,53,Real estate and rental and leasing,,54090.4
+41000,SQGDP2,54,"Professional, scientific, and technical services",,23001.8
+41000,SQGDP2,55,Management of companies and enterprises,,9922.0
+41000,SQGDP2,56,Administrative and support and waste management and remediation services,,9952.0
+41000,SQGDP2,61,Educational services,,2860.8
+41000,SQGDP2,62,Health care and social assistance,,36522.3
+41000,SQGDP2,71,"Arts, entertainment, and recreation",,3328.2
+41000,SQGDP2,72,Accommodation and food services,,11761.1
+41000,SQGDP2,81,Other services (except government and government enterprises),,8731.7
+41000,SQGDP2,92,Government and government enterprises,,45325.7
+42000,SQGDP2,,,,1126099.1
+42000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,3561.8
+42000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,18507.4
+42000,SQGDP2,22,Utilities,,18540.2
+42000,SQGDP2,23,Construction,,42623.7
+42000,SQGDP2,31-33,Manufacturing,,118983.8
+42000,SQGDP2,42,Wholesale trade,,69251.9
+42000,SQGDP2,44-45,Retail trade,,63131.9
+42000,SQGDP2,48-49,Transportation and warehousing,,39979.1
+42000,SQGDP2,51,Information,,50869.6
+42000,SQGDP2,52,Finance and insurance,,97747.2
+42000,SQGDP2,53,Real estate and rental and leasing,,141565.7
+42000,SQGDP2,54,"Professional, scientific, and technical services",,92446.0
+42000,SQGDP2,55,Management of companies and enterprises,,34524.9
+42000,SQGDP2,56,Administrative and support and waste management and remediation services,,28989.3
+42000,SQGDP2,61,Educational services,,26594.4
+42000,SQGDP2,62,Health care and social assistance,,118583.9
+42000,SQGDP2,71,"Arts, entertainment, and recreation",,13470.7
+42000,SQGDP2,72,Accommodation and food services,,28499.1
+42000,SQGDP2,81,Other services (except government and government enterprises),,25559.3
+42000,SQGDP2,92,Government and government enterprises,,92669.3
+44000,SQGDP2,,,,93262.2
+44000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+44000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+44000,SQGDP2,22,Utilities,,1763.2
+44000,SQGDP2,23,Construction,,(D)
+44000,SQGDP2,31-33,Manufacturing,,7020.3
+44000,SQGDP2,42,Wholesale trade,,5969.4
+44000,SQGDP2,44-45,Retail trade,,5148.3
+44000,SQGDP2,48-49,Transportation and warehousing,,1923.9
+44000,SQGDP2,51,Information,,(D)
+44000,SQGDP2,52,Finance and insurance,,12129.5
+44000,SQGDP2,53,Real estate and rental and leasing,,12859.7
+44000,SQGDP2,54,"Professional, scientific, and technical services",,6413.5
+44000,SQGDP2,55,Management of companies and enterprises,,1986.9
+44000,SQGDP2,56,Administrative and support and waste management and remediation services,,2918.5
+44000,SQGDP2,61,Educational services,,2721.2
+44000,SQGDP2,62,Health care and social assistance,,9303.4
+44000,SQGDP2,71,"Arts, entertainment, and recreation",,891.4
+44000,SQGDP2,72,Accommodation and food services,,3943.8
+44000,SQGDP2,81,Other services (except government and government enterprises),,1966.8
+44000,SQGDP2,92,Government and government enterprises,,10429.5
+45000,SQGDP2,,,,407221.4
+45000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+45000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+45000,SQGDP2,22,Utilities,,8426.6
+45000,SQGDP2,23,Construction,,(D)
+45000,SQGDP2,31-33,Manufacturing,,54583.2
+45000,SQGDP2,42,Wholesale trade,,31177.8
+45000,SQGDP2,44-45,Retail trade,,29155.5
+45000,SQGDP2,48-49,Transportation and warehousing,,9422.2
+45000,SQGDP2,51,Information,,(D)
+45000,SQGDP2,52,Finance and insurance,,21516.2
+45000,SQGDP2,53,Real estate and rental and leasing,,63054.3
+45000,SQGDP2,54,"Professional, scientific, and technical services",,26479.0
+45000,SQGDP2,55,Management of companies and enterprises,,4102.6
+45000,SQGDP2,56,Administrative and support and waste management and remediation services,,14224.0
+45000,SQGDP2,61,Educational services,,2827.7
+45000,SQGDP2,62,Health care and social assistance,,25937.2
+45000,SQGDP2,71,"Arts, entertainment, and recreation",,2731.5
+45000,SQGDP2,72,Accommodation and food services,,17665.2
+45000,SQGDP2,81,Other services (except government and government enterprises),,9071.5
+45000,SQGDP2,92,Government and government enterprises,,50333.7
+46000,SQGDP2,,,,87895.9
+46000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+46000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+46000,SQGDP2,22,Utilities,,(D)
+46000,SQGDP2,23,Construction,,(D)
+46000,SQGDP2,31-33,Manufacturing,,6028.2
+46000,SQGDP2,42,Wholesale trade,,5768.2
+46000,SQGDP2,44-45,Retail trade,,5750.6
+46000,SQGDP2,48-49,Transportation and warehousing,,(D)
+46000,SQGDP2,51,Information,,(D)
+46000,SQGDP2,52,Finance and insurance,,(D)
+46000,SQGDP2,53,Real estate and rental and leasing,,(D)
+46000,SQGDP2,54,"Professional, scientific, and technical services",,3240.7
+46000,SQGDP2,55,Management of companies and enterprises,,950.0
+46000,SQGDP2,56,Administrative and support and waste management and remediation services,,1342.4
+46000,SQGDP2,61,Educational services,,475.6
+46000,SQGDP2,62,Health care and social assistance,,8450.8
+46000,SQGDP2,71,"Arts, entertainment, and recreation",,585.1
+46000,SQGDP2,72,Accommodation and food services,,3281.1
+46000,SQGDP2,81,Other services (except government and government enterprises),,1830.2
+46000,SQGDP2,92,Government and government enterprises,,8279.1
+47000,SQGDP2,,,,625717.3
+47000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,1301.4
+47000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,1988.4
+47000,SQGDP2,22,Utilities,,8470.7
+47000,SQGDP2,23,Construction,,24552.4
+47000,SQGDP2,31-33,Manufacturing,,74467.6
+47000,SQGDP2,42,Wholesale trade,,47174.5
+47000,SQGDP2,44-45,Retail trade,,43297.6
+47000,SQGDP2,48-49,Transportation and warehousing,,28652.4
+47000,SQGDP2,51,Information,,24355.4
+47000,SQGDP2,52,Finance and insurance,,40364.4
+47000,SQGDP2,53,Real estate and rental and leasing,,78825.7
+47000,SQGDP2,54,"Professional, scientific, and technical services",,42146.1
+47000,SQGDP2,55,Management of companies and enterprises,,9746.3
+47000,SQGDP2,56,Administrative and support and waste management and remediation services,,23221.3
+47000,SQGDP2,61,Educational services,,6076.0
+47000,SQGDP2,62,Health care and social assistance,,57078.6
+47000,SQGDP2,71,"Arts, entertainment, and recreation",,13162.0
+47000,SQGDP2,72,Accommodation and food services,,26801.2
+47000,SQGDP2,81,Other services (except government and government enterprises),,14736.1
+47000,SQGDP2,92,Government and government enterprises,,59299.4
+48000,SQGDP2,,,,3193828.0
+48000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,15672.4
+48000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,251484.1
+48000,SQGDP2,22,Utilities,,58348.4
+48000,SQGDP2,23,Construction,,150934.1
+48000,SQGDP2,31-33,Manufacturing,,376270.7
+48000,SQGDP2,42,Wholesale trade,,269701.0
+48000,SQGDP2,44-45,Retail trade,,171532.7
+48000,SQGDP2,48-49,Transportation and warehousing,,123265.3
+48000,SQGDP2,51,Information,,130993.8
+48000,SQGDP2,52,Finance and insurance,,240993.8
+48000,SQGDP2,53,Real estate and rental and leasing,,395910.6
+48000,SQGDP2,54,"Professional, scientific, and technical services",,239259.6
+48000,SQGDP2,55,Management of companies and enterprises,,39967.7
+48000,SQGDP2,56,Administrative and support and waste management and remediation services,,99089.3
+48000,SQGDP2,61,Educational services,,21727.0
+48000,SQGDP2,62,Health care and social assistance,,173950.5
+48000,SQGDP2,71,"Arts, entertainment, and recreation",,19840.1
+48000,SQGDP2,72,Accommodation and food services,,82057.8
+48000,SQGDP2,81,Other services (except government and government enterprises),,56604.2
+48000,SQGDP2,92,Government and government enterprises,,276224.9
+49000,SQGDP2,,,,344534.5
+49000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+49000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,6125.3
+49000,SQGDP2,22,Utilities,,(D)
+49000,SQGDP2,23,Construction,,(D)
+49000,SQGDP2,31-33,Manufacturing,,33823.6
+49000,SQGDP2,42,Wholesale trade,,(D)
+49000,SQGDP2,44-45,Retail trade,,21452.8
+49000,SQGDP2,48-49,Transportation and warehousing,,11470.1
+49000,SQGDP2,51,Information,,(D)
+49000,SQGDP2,52,Finance and insurance,,35611.3
+49000,SQGDP2,53,Real estate and rental and leasing,,47841.9
+49000,SQGDP2,54,"Professional, scientific, and technical services",,25274.1
+49000,SQGDP2,55,Management of companies and enterprises,,3631.3
+49000,SQGDP2,56,Administrative and support and waste management and remediation services,,9632.5
+49000,SQGDP2,61,Educational services,,4562.7
+49000,SQGDP2,62,Health care and social assistance,,19240.2
+49000,SQGDP2,71,"Arts, entertainment, and recreation",,3142.9
+49000,SQGDP2,72,Accommodation and food services,,8807.4
+49000,SQGDP2,81,Other services (except government and government enterprises),,7776.1
+49000,SQGDP2,92,Government and government enterprises,,33891.4
+50000,SQGDP2,,,,52121.2
+50000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+50000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+50000,SQGDP2,22,Utilities,,(D)
+50000,SQGDP2,23,Construction,,(D)
+50000,SQGDP2,31-33,Manufacturing,,4249.9
+50000,SQGDP2,42,Wholesale trade,,2532.9
+50000,SQGDP2,44-45,Retail trade,,4017.9
+50000,SQGDP2,48-49,Transportation and warehousing,,(D)
+50000,SQGDP2,51,Information,,(D)
+50000,SQGDP2,52,Finance and insurance,,(D)
+50000,SQGDP2,53,Real estate and rental and leasing,,(D)
+50000,SQGDP2,54,"Professional, scientific, and technical services",,3831.4
+50000,SQGDP2,55,Management of companies and enterprises,,344.5
+50000,SQGDP2,56,Administrative and support and waste management and remediation services,,1680.1
+50000,SQGDP2,61,Educational services,,985.3
+50000,SQGDP2,62,Health care and social assistance,,5584.5
+50000,SQGDP2,71,"Arts, entertainment, and recreation",,(D)
+50000,SQGDP2,72,Accommodation and food services,,(D)
+50000,SQGDP2,81,Other services (except government and government enterprises),,(D)
+50000,SQGDP2,92,Government and government enterprises,,6343.2
+51000,SQGDP2,,,,854398.4
+51000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,1522.5
+51000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,2829.2
+51000,SQGDP2,22,Utilities,,14065.6
+51000,SQGDP2,23,Construction,,41904.2
+51000,SQGDP2,31-33,Manufacturing,,67927.3
+51000,SQGDP2,42,Wholesale trade,,42131.0
+51000,SQGDP2,44-45,Retail trade,,46666.1
+51000,SQGDP2,48-49,Transportation and warehousing,,23122.9
+51000,SQGDP2,51,Information,,43544.1
+51000,SQGDP2,52,Finance and insurance,,55309.8
+51000,SQGDP2,53,Real estate and rental and leasing,,119884.2
+51000,SQGDP2,54,"Professional, scientific, and technical services",,103005.3
+51000,SQGDP2,55,Management of companies and enterprises,,20503.8
+51000,SQGDP2,56,Administrative and support and waste management and remediation services,,25879.0
+51000,SQGDP2,61,Educational services,,7091.7
+51000,SQGDP2,62,Health care and social assistance,,56234.0
+51000,SQGDP2,71,"Arts, entertainment, and recreation",,6442.3
+51000,SQGDP2,72,Accommodation and food services,,24056.5
+51000,SQGDP2,81,Other services (except government and government enterprises),,19838.3
+51000,SQGDP2,92,Government and government enterprises,,132440.7
+53000,SQGDP2,,,,942592.3
+53000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,8116.2
+53000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,648.1
+53000,SQGDP2,22,Utilities,,9194.5
+53000,SQGDP2,23,Construction,,35136.2
+53000,SQGDP2,31-33,Manufacturing,,71740.8
+53000,SQGDP2,42,Wholesale trade,,51600.6
+53000,SQGDP2,44-45,Retail trade,,89838.2
+53000,SQGDP2,48-49,Transportation and warehousing,,28575.8
+53000,SQGDP2,51,Information,,165046.3
+53000,SQGDP2,52,Finance and insurance,,34266.1
+53000,SQGDP2,53,Real estate and rental and leasing,,120603.4
+53000,SQGDP2,54,"Professional, scientific, and technical services",,74400.5
+53000,SQGDP2,55,Management of companies and enterprises,,13829.6
+53000,SQGDP2,56,Administrative and support and waste management and remediation services,,24730.0
+53000,SQGDP2,61,Educational services,,4572.3
+53000,SQGDP2,62,Health care and social assistance,,58646.9
+53000,SQGDP2,71,"Arts, entertainment, and recreation",,6846.8
+53000,SQGDP2,72,Accommodation and food services,,25884.6
+53000,SQGDP2,81,Other services (except government and government enterprises),,17882.4
+53000,SQGDP2,92,Government and government enterprises,,101033.1
+54000,SQGDP2,,,,121368.9
+54000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,381.1
+54000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,19934.9
+54000,SQGDP2,22,Utilities,,3565.4
+54000,SQGDP2,23,Construction,,5384.6
+54000,SQGDP2,31-33,Manufacturing,,10144.7
+54000,SQGDP2,42,Wholesale trade,,5561.0
+54000,SQGDP2,44-45,Retail trade,,7984.3
+54000,SQGDP2,48-49,Transportation and warehousing,,2933.1
+54000,SQGDP2,51,Information,,2385.8
+54000,SQGDP2,52,Finance and insurance,,5063.6
+54000,SQGDP2,53,Real estate and rental and leasing,,11717.3
+54000,SQGDP2,54,"Professional, scientific, and technical services",,5091.7
+54000,SQGDP2,55,Management of companies and enterprises,,1072.6
+54000,SQGDP2,56,Administrative and support and waste management and remediation services,,3084.3
+54000,SQGDP2,61,Educational services,,600.0
+54000,SQGDP2,62,Health care and social assistance,,13751.6
+54000,SQGDP2,71,"Arts, entertainment, and recreation",,676.7
+54000,SQGDP2,72,Accommodation and food services,,3513.4
+54000,SQGDP2,81,Other services (except government and government enterprises),,2369.9
+54000,SQGDP2,92,Government and government enterprises,,16152.8
+55000,SQGDP2,,,,508806.7
+55000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,5950.8
+55000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,(D)
+55000,SQGDP2,22,Utilities,,(D)
+55000,SQGDP2,23,Construction,,(D)
+55000,SQGDP2,31-33,Manufacturing,,85395.7
+55000,SQGDP2,42,Wholesale trade,,30836.3
+55000,SQGDP2,44-45,Retail trade,,29116.7
+55000,SQGDP2,48-49,Transportation and warehousing,,(D)
+55000,SQGDP2,51,Information,,(D)
+55000,SQGDP2,52,Finance and insurance,,49546.5
+55000,SQGDP2,53,Real estate and rental and leasing,,59879.7
+55000,SQGDP2,54,"Professional, scientific, and technical services",,25730.7
+55000,SQGDP2,55,Management of companies and enterprises,,11463.9
+55000,SQGDP2,56,Administrative and support and waste management and remediation services,,11848.7
+55000,SQGDP2,61,Educational services,,4757.1
+55000,SQGDP2,62,Health care and social assistance,,46118.4
+55000,SQGDP2,71,"Arts, entertainment, and recreation",,4034.4
+55000,SQGDP2,72,Accommodation and food services,,14873.3
+55000,SQGDP2,81,Other services (except government and government enterprises),,(D)
+55000,SQGDP2,92,Government and government enterprises,,49276.1
+56000,SQGDP2,,,,57118.0
+56000,SQGDP2,11,"Agriculture, forestry, fishing and hunting",,(D)
+56000,SQGDP2,21,"Mining, quarrying, and oil and gas extraction",,7777.7
+56000,SQGDP2,22,Utilities,,(D)
+56000,SQGDP2,23,Construction,,3577.7
+56000,SQGDP2,31-33,Manufacturing,,(D)
+56000,SQGDP2,42,Wholesale trade,,2084.6
+56000,SQGDP2,44-45,Retail trade,,(D)
+56000,SQGDP2,48-49,Transportation and warehousing,,(D)
+56000,SQGDP2,51,Information,,(D)
+56000,SQGDP2,52,Finance and insurance,,(D)
+56000,SQGDP2,53,Real estate and rental and leasing,,(D)
+56000,SQGDP2,54,"Professional, scientific, and technical services",,2449.7
+56000,SQGDP2,55,Management of companies and enterprises,,(D)
+56000,SQGDP2,56,Administrative and support and waste management and remediation services,,1158.5
+56000,SQGDP2,61,Educational services,,213.4
+56000,SQGDP2,62,Health care and social assistance,,2559.6
+56000,SQGDP2,71,"Arts, entertainment, and recreation",,(D)
+56000,SQGDP2,72,Accommodation and food services,,(D)
+56000,SQGDP2,81,Other services (except government and government enterprises),,(D)
+56000,SQGDP2,92,Government and government enterprises,,8331.0

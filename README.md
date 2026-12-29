@@ -22,7 +22,8 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 | --- | --- |
 | `#2026-12-r2/US/profile/Trends/jobs` | National update, annual payroll growth map and state directory |
 | `#2026-12-r2/US/profile/Trends/jobs?indicator=gdp` | Real output growth and current-dollar size. Use `indicator=cpi` or `indicator=earnings` for prices or pay. |
-| `#2026-12-r2/IN/profile/Trends/jobs` | Indiana labor, leading industries, household figures and Kokomo story |
+| `#2026-12-r2/IN/profile/Trends/jobs` | Indiana labor, GDP, leading industries, household figures and Kokomo story |
+| `#2026-12-r2/IN/profile/Trends/jobs?output` | Open Indiana’s GDP and industry output directly. Also available by searching “Indiana GDP”. |
 | `#2026-12-r2/WA/IN/Overview/rent` | 2025 ACS rent and the separate caution about overlapping income shares |
 | `#2026-12-r2/IN/US/Overview/income` | Indiana's private manufacturing jobs, the US share and poverty estimates |
 | `#2026-12-r2/WA/IN/Trends/unemployment` | November 2025 to November 2026 changes in percentage points |
@@ -30,4 +31,4 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 
 Run `python3 -B scripts/edition.py` to verify the [dated inputs](data/2026-12-r2/README.md). Both editions use the same local search behavior, with separate suggestion history. Shared measurement is off. See the [delivery register](docs/plans/004-delivery.md) for verification and review status.
 
-Reproduce the [December 29 national indicators](data/national/README.md) offline with `python3 -B scripts/national.py`. Run `python3 -B -m unittest discover -s tests` to check the published values and source pin. These series have no state comparisons. Regional price levels remain a separate measure.
+Reproduce the [December 29 national indicators](data/national/README.md) offline with `python3 -B scripts/national.py` and the [state GDP figures](data/state-gdp/README.md) with `python3 -B scripts/state_gdp.py`. Run `python3 -B -m unittest discover -s tests` to check the published values and source pins. GDP appears on the national overview and state profiles. Regional price levels remain a separate measure.

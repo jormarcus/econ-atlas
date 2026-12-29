@@ -342,6 +342,7 @@ export const indicatorLabels = {
 
 export type View = {
   indicator?: Indicator;
+  output?: true;
   single?: true;
   edition?: Edition;
   a: string;
@@ -382,6 +383,7 @@ export function unavailableEdition(hash: string) {
 export function withRanking(view: View, ranking: View["ranking"]): View {
   const next = { ...view, ranking };
   delete next.indicator;
+  delete next.output;
   return next;
 }
 
@@ -392,6 +394,7 @@ export function link(v: View) {
   const national = v.single && v.a === "US" && v.edition === review;
   const detail = [
     national && !v.ranking && v.indicator && "indicator=" + v.indicator,
+    v.single && v.a !== "US" && v.edition === review && !v.ranking && v.output && "output",
     v.ranking,
     v.sources && "sources",
     profile && v.industry && "industry",
@@ -431,6 +434,8 @@ export function parse(hash: string): View {
     ...(date === review && (single || a === "US" || b === "US") && options.includes("industry")
       ? { industry: true } : {}),
     ...(indicator && !ranking && { indicator }),
+    ...(single && a !== "US" && date === review && !ranking && options.includes("output")
+      ? { output: true } : {}),
     ...(options.includes("sources") && { sources: true }),
     ...(ranking && { ranking }),
     story:
