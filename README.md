@@ -22,6 +22,7 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 | --- | --- |
 | `#2026-12-r2/US/profile/Trends/jobs` | National update, annual payroll growth map and state directory |
 | `#2026-12-r2/US/profile/Trends/jobs?map=gdp` | Map and state directory showing real GDP growth from Q3 2025 to Q3 2026 |
+| `#2026-12-r2/US/profile/Trends/jobs?map=gdp&year=2020` | Explore a historical GDP year on the map. Selecting a state opens that year in its GDP history. |
 | `#2026-12-r2/US/profile/Trends/jobs?indicator=gdp` | Real output growth and current-dollar size. Use `indicator=cpi` or `indicator=earnings` for prices or pay. |
 | `#2026-12-r2/IN/profile/Trends/jobs` | Indiana labor, GDP, leading industries, household figures and Kokomo story |
 | `#2026-12-r2/IN/profile/Trends/jobs?output` | Open Indiana’s GDP, seven-year growth history and industry output. Also available by searching “Indiana GDP”. |

@@ -760,6 +760,12 @@ h1 {
   font-size: 0.875rem;
   font-weight: 600;
 }
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 100%;
+}
 .map-layer-label select {
   min-height: 44px;
   min-width: 0;
@@ -801,11 +807,21 @@ h1 {
   overflow: hidden;
   margin: 8px auto 3px;
 }
+.scale-gdp {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 4px repeat(4, minmax(0, 1fr));
+}
 .ticks {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   padding-inline: 8.33%;
   font-size: 0.8rem;
+}
+.ticks-gdp {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-inline: 6.25%;
+}
+.ticks-gdp span {
+  min-width: 0;
 }
 .missing {
   display: inline-block;
@@ -1040,6 +1056,10 @@ h1 {
 .state-growth-row strong {
   text-align: right;
 }
+.state-growth-row[aria-current="true"] {
+  background: #e2edfc;
+  border-radius: 4px;
+}
 .state-growth-axis {
   color: #415a7b;
 }
@@ -1234,7 +1254,8 @@ header {
     padding-inline: 0;
     grid-template-columns: repeat(3, 1fr);
   }
-  .ticks span:nth-child(even) {
+  .ticks:not(.ticks-gdp) span:nth-child(even),
+  .ticks-gdp span:not(:first-child, :nth-child(4), :last-child) {
     display: none;
   }
 }

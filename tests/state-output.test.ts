@@ -54,4 +54,7 @@ test("GDP history renders exact dates and rates alongside the diverging bars", (
   assert.match(html, /Q3 2020<\/span>.*state-growth-loss.*>-1\.0%<\/strong>/);
   assert.match(html, /Q3 2026<\/span>.*state-growth-gain.*>\+2\.0%<\/strong>/);
   assert.equal(html.match(/class="state-growth-track"/g)?.length, 7);
+  const selected = renderToStaticMarkup(React.createElement(StateOutput, { code: "IN", gdpYear: 2020 }));
+  assert.match(selected, /id="gdp-year-2020" aria-current="true" tabindex="-1"/);
+  assert.equal(selected.match(/aria-current="true"/g)?.length, 1);
 });

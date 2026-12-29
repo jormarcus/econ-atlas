@@ -31,6 +31,7 @@ import { search } from "../src/search";
 import { profileFor } from "../src/profile";
 import snapshot from "../data/2026-12-r2/snapshot.json";
 import gdp from "../data/state-gdp/2026-12-23/summary.json";
+import history from "../data/state-gdp/2026-12-23/growth-history.json";
 
 Object.assign(globalThis, { React });
 const root = parse("");
@@ -131,6 +132,49 @@ test("the GDP map option stays in the current national overview", () => {
   assert.equal(mapLayer(root).gdp, false);
   assert.equal(mapLayer(gdpView).reading("DC"), "-0.1%");
   assert.equal(mapLayer(gdpView).reading("missing"), "Unavailable");
+});
+
+test("every historical map and list route to the matching profile growth reading", () => {
+  for (const [index, year] of history.years.entries()) {
+    const isLatest = index === history.years.length - 1;
+    const view: View = { ...root, map: "gdp", ...(!isLatest && { gdpYear: year }) };
+    const map = renderToStaticMarkup(React.createElement(MapPanel, { view, go: () => {} }));
+    const list = renderToStaticMarkup(React.createElement(Directory, { view }));
+    const layer = mapLayer(view);
+    assert.deepEqual(parse(link(view)), view);
+    assert.ok(map.includes(`Q3 ${year - 1} – Q3 ${year}`));
+    assert.ok(list.includes(layer.period));
+    assert.match(map, /GDP year/);
+    for (const [code, values] of Object.entries(history.places)) {
+      const rate = values[index];
+      const label = (rate > 0 ? "+" : "") + rate.toFixed(1) + "%";
+      const target: View = { ...placeView(code), output: true, ...(!isLatest && { gdpYear: year }) };
+      assert.equal(layer.rateFor(code), rate, code);
+      assert.equal(layer.reading(code), label, code);
+      assert.ok(map.includes('fill="' + layer.fill(rate) + '"><title>' + places[code].name + " · " + label + "</title>"), code);
+      assert.ok(list.includes('href="' + link(target).replaceAll("&", "&amp;") + '"><span>' + places[code].name + "</span><b>" + label + "</b>"), code);
+      assert.deepEqual(layer.destination(code), target);
+      assert.deepEqual(parse(link(target)), target);
+    }
+  }
+});
+
+test("GDP map years use the same color thresholds and unsupported years fall back", () => {
+  const latest: View = { ...root, map: "gdp" };
+  for (const year of history.years) {
+    const layer = mapLayer({ ...latest, gdpYear: year });
+    assert.equal(layer.fill(-13.2), layer.fill(-6));
+    assert.equal(layer.fill(12.3), layer.fill(6));
+    assert.notEqual(layer.fill(-6), layer.fill(-5.9));
+    assert.notEqual(layer.fill(6), layer.fill(5.9));
+    assert.equal(layer.fill(0), shade(0));
+  }
+  for (const year of [2019, 2026, 2027]) {
+    assert.deepEqual(parse(link(latest) + "&year=" + year), latest);
+  }
+  for (const view of [root, placeView("US", edition), placeView("WA"), compare(root, "WA")]) {
+    assert.deepEqual(parse(link(view) + "?year=2020"), view);
+  }
 });
 
 test("missing, unchanged and declining payrolls retain direct profiles", () => {
