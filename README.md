@@ -10,7 +10,7 @@ A living map of the economy that anyone can explore, click and ask about. It loo
 
 ## Explore the US economy
 
-Use Node 22 or 24 and pnpm 10. Run `pnpm install --frozen-lockfile` then `pnpm dev`. The December 2026 edition runs from checked-in data and local images without keys. Start on the national jobs update. Select a state or DC on the map or in the searchable list to open a profile. Try “Indiana”, “Lynnwood Link” or “Ohio vs Michigan rent”. Choose Compare to add another place to the selected measure.
+Use Node 22 or 24 and pnpm 10. Run `pnpm install --frozen-lockfile` then `pnpm dev`. The December 2026 edition runs from checked-in data and local images without keys. Start with national payrolls, unemployment, real GDP, consumer prices and hourly pay before inflation. Search “GDP”, “CPI-U” or “hourly earnings” for US sources. The map continues to show payroll growth. Select a state or DC on the map or in the searchable list to open a profile. Try “Indiana”, “Lynnwood Link” or “Ohio vs Michigan rent”. Choose Compare to add another place to the selected measure.
 
 Run `pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build` before review. See [snapshot notes](data/README.md) for sources and coverage.
 
@@ -21,6 +21,7 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 | Fragment | Expected result |
 | --- | --- |
 | `#2026-12-r2/US/profile/Trends/jobs` | National update, annual payroll growth map and state directory |
+| `#2026-12-r2/US/profile/Trends/jobs?indicator=gdp` | Real output growth and current-dollar size. Use `indicator=cpi` or `indicator=earnings` for prices or pay. |
 | `#2026-12-r2/IN/profile/Trends/jobs` | Indiana labor, leading industries, household figures and Kokomo story |
 | `#2026-12-r2/WA/IN/Overview/rent` | 2025 ACS rent and the separate caution about overlapping income shares |
 | `#2026-12-r2/IN/US/Overview/income` | Indiana's private manufacturing jobs, the US share and poverty estimates |
@@ -28,3 +29,5 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 | `#2026-12-r2/MI/WI/Overview/rent?low&sources` | Inconclusive rent comparison, rankings and source notes |
 
 Run `python3 -B scripts/edition.py` to verify the [dated inputs](data/2026-12-r2/README.md). Both editions use the same local search behavior, with separate suggestion history. Shared measurement is off. See the [delivery register](docs/plans/004-delivery.md) for verification and review status.
+
+Reproduce the [December 29 national indicators](data/national/README.md) offline with `python3 -B scripts/national.py`. Run `python3 -B -m unittest discover -s tests` to check the published values and source pin. These series have no state comparisons. Regional price levels remain a separate measure.

@@ -1,0 +1,18 @@
+{
+  "gdp": {
+    "prior": "24112.966",
+    "current": "24663.360",
+    "percent": "2.3"
+  },
+  "nominalTrillions": "33.07",
+  "cpi": {
+    "prior": "324.122",
+    "current": "336.040",
+    "percent": "3.7"
+  },
+  "earnings": {
+    "prior": "37.00",
+    "current": "38.10",
+    "percent": "3.0"
+  }
+}

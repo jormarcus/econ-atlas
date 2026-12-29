@@ -1,4 +1,7 @@
 import {
+  indicatorLabels,
+  indicators,
+  type Indicator,
   states,
   projects,
   catalog,
@@ -28,6 +31,16 @@ export function unsupported(text: string) {
   if (/\binsurance\b/i.test(text)) return "Insurance";
   if (/\bwages?\b/i.test(text)) return "Wages";
 }
+const nationalTerms: Record<Indicator, RegExp> = {
+  gdp: /^(?:(?:real|nominal) )?(?:gdp|gross domestic product|economic output|output)(?: growth| size)?$|^economic growth$/,
+  cpi: /^(?:inflation|consumer inflation|consumer prices?|consumer price index|cpi(?: u)?)(?: rate| growth| inflation)?$/,
+  earnings: /^(?:(?:average|private|nonfarm|nominal|hourly) )*(?:earnings|pay|wages?)(?: growth| before inflation)?$/,
+};
+
+function nationalTopic(text: string) {
+  return indicators.find((key) => nationalTerms[key].test(text));
+}
+
 export type Result = { title: string; view: View; measure?: boolean };
 export function search(text: string, v: View): Result[] {
   const { places, tabs, measures } = catalog(v.edition);
@@ -119,6 +132,16 @@ export function search(text: string, v: View): Result[] {
     query = "";
   }
   const [a, b] = selection;
+  const indicator = nationalTopic(query.replace(/^(?:national|the) /, ""));
+  if (indicator) {
+    const us = selection.length ? a === "US" && !b : v.single && v.a === "US";
+    if (v.edition !== review || (!us && !/^national /.test(query)) ||
+        selection.some((code) => code !== "US")) return [];
+    return [{
+      title: indicatorLabels[indicator] + " · United States",
+      view: { ...placeView(), indicator },
+    }];
+  }
   const context =
     selection.length === 2
       ? { ...start, a, b, id: v.id, tab: v.tab }
