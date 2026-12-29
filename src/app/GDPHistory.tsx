@@ -1,10 +1,12 @@
 import { axisLimit, formatRealGrowth } from "../state-gdp";
 
 export default function GDPHistory({
+  heading: Heading,
   years,
   rates,
   selected,
 }: {
+  heading: "h2" | "h3";
   years: readonly number[];
   rates: readonly number[];
   selected?: number;
@@ -12,7 +14,7 @@ export default function GDPHistory({
   return (
     <div className="gdp-growth-history">
       <div>
-        <h3>Real GDP growth over time</h3>
+        <Heading>Real GDP growth over time</Heading>
         <p>Each bar compares the third quarter with the same quarter a year earlier.</p>
       </div>
       <div>

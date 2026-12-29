@@ -47,6 +47,7 @@ test("national detail exposes dated evidence and distinguishes levels from chang
   assert.match(gdp, /\$33\.07 trillion/);
   assert.match(gdp, /2026-12-23/);
   assert.match(gdp, /A191RX/);
+  assert.match(gdp, /<h2>Real GDP growth over time<\/h2>/);
   assert.match(gdp, /Q3 2020<\/span>.*gdp-growth-loss.*>-1\.4%<\/strong>/);
   assert.match(gdp, /Q3 2026<\/span>.*gdp-growth-gain.*>\+2\.3%<\/strong>/);
   assert.equal(gdp.match(/class="gdp-growth-track"/g)?.length, 7);

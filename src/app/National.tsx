@@ -37,7 +37,7 @@ function Evidence({ id }: { id: Indicator }) {
         </>
       )}
       {" "}· Published <time>{source.published}</time>
-      {id === "gdp" && <GDPHistory years={history.years} rates={history.rates} />}
+      {id === "gdp" && <GDPHistory heading="h2" years={history.years} rates={history.rates} />}
     </div>
   );
 }

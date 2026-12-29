@@ -1028,7 +1028,7 @@ h1 {
   margin-top: 1.15rem;
   padding-top: 1rem;
 }
-.gdp-growth-history h3 {
+.gdp-growth-history > div > :is(h2, h3) {
   font-size: 1.125rem;
   margin: 0;
 }

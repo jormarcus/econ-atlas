@@ -53,7 +53,7 @@ export default function StateOutput({ code, gdpYear }: { code: string; gdpYear?:
           </div>
         </div>
       ) : <p>GDP figures are unavailable for this place.</p>}
-      {stats && rates && <GDPHistory years={gdpYears} rates={rates} selected={gdpYear} />}
+      {stats && rates && <GDPHistory heading="h3" years={gdpYears} rates={rates} selected={gdpYear} />}
       <details>
         <summary>Source and methods · BEA, <time dateTime={release.published}>{published}</time></summary>
         <p>GDP measures the value created by producers in a place. Real growth compares the same quarter a year apart. The annual rate expresses the quarter’s economic size at a yearly pace.</p>
