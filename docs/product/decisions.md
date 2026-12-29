@@ -102,3 +102,9 @@ Accept when each source supports its dated claim and the reader can open and ret
 Jordan asked to continue building features. Extend the existing initiative collection with East Link, a second documented Washington case. The state profile should let readers distinguish the 2024 Eastside opening from the 2026 lake crossing. Assign each project its own link. Keep the existing Lynnwood and Kokomo link segments valid.
 
 Accept when both Washington timelines are independently reachable from the US overview, state profile, search and comparisons involving Washington. Earlier editions retain their original collection. Check the source dates, reload and Back, keyboard focus, and mobile layout. Review the delivered East Link milestone by March 29, 2027.
+
+### 2026-12-29 · State GDP growth history
+
+Jordan asked to continue feature work after the initiative update. Add a seven-point real GDP history to each current state profile. Use Q3 2020 through Q3 2026 and compare each point with the same quarter one year earlier. Use the December 23 BEA vintage for the whole series so the latest point agrees with the profile headline.
+
+Show one zero-centered scale across all states and DC. Label every point and keep the values available as text. Accept when the series reproduces from the saved source rows, the chart distinguishes declines and gains, and the chart fits narrow and enlarged-text layouts. Preserve earlier editions, national details, and comparison links.

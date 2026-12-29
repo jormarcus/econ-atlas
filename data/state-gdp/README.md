@@ -22,3 +22,12 @@ With a saved copy of the original archive, verify the extract against the source
 ```sh
 python3 -B scripts/state_gdp.py --extract /path/to/SQGDP.zip | diff -u data/state-gdp/2026-12-23/observations.csv -
 ```
+
+## Real GDP history
+
+[Historical observations](2026-12-23/real-history.csv) contain SQGDP1 line 1 for Q3 2019 through Q3 2026. The [profile chart](2026-12-23/growth-history.json) shows seven year-over-year changes, from Q3 2020 through Q3 2026. All historical figures come from the same December 23 release. Each change uses the unrounded levels one year apart and rounds once to one decimal place. The shared chart scale rounds the largest absolute displayed change up to a multiple of two percentage points.
+
+```sh
+python3 -B scripts/state_gdp.py --history | diff -u data/state-gdp/2026-12-23/growth-history.json -
+python3 -B scripts/state_gdp.py --history --extract /path/to/SQGDP.zip | diff -u data/state-gdp/2026-12-23/real-history.csv -
+```

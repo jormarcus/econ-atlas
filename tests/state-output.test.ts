@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
+import * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { test } from "node:test";
 import { compare, edition, link, parse, placeView, states, withRanking } from "../src/atlas";
 import { search } from "../src/search";
 import data from "../data/state-gdp/2026-12-23/summary.json";
+import StateOutput from "../src/app/StateOutput";
 
 test("every current state profile has GDP data", () => {
   assert.deepEqual(Object.keys(data.places).sort(), [...states].sort());
@@ -42,4 +45,13 @@ test("GDP deep links leave earlier editions and comparisons intact", () => {
   const ranked = withRanking({ ...state, output: true }, "high");
   assert.equal(ranked.output, undefined);
   assert.equal(parse(link(ranked) + "&output").output, undefined);
+});
+
+test("GDP history renders exact dates and rates alongside the diverging bars", () => {
+  Object.assign(globalThis, { React });
+  const html = renderToStaticMarkup(React.createElement(StateOutput, { code: "IN" }));
+  assert.match(html, /aria-label="Change in real GDP by year"/);
+  assert.match(html, /Q3 2020<\/span>.*state-growth-loss.*>-1\.0%<\/strong>/);
+  assert.match(html, /Q3 2026<\/span>.*state-growth-gain.*>\+2\.0%<\/strong>/);
+  assert.equal(html.match(/class="state-growth-track"/g)?.length, 7);
 });
