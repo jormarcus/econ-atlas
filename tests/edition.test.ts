@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import snapshot from "../data/2026-12-r2/snapshot.json";
 import {
-  alternative, catalog, format, headline, initial, laborSources, link,
+  alternative, catalog, current, format, headline, initial, laborSources, link,
   opening, overlap, parse, ranks, replace, review, unavailableEdition, value,
 } from "../src/atlas";
 import { historyKey, recentPicks, search } from "../src/search";
@@ -11,10 +11,12 @@ const candidate = "#2026-12-r2/WA/IN/Overview/rent";
 const original = "#2026-12/WA/IN/Overview/rent";
 
 test("dated links restore the selected measure, project, ranks and sources", () => {
-  for (const hash of ["", "#WA/IN/Overview/rent", original]) {
-    assert.deepEqual(parse(hash), initial);
-    assert.equal(link(parse(hash)), original);
+  for (const hash of ["", "#WA/IN/Overview/rent", candidate]) {
+    assert.deepEqual(parse(hash), opening(current));
+    assert.equal(link(parse(hash)), candidate);
   }
+  assert.deepEqual(parse(original), initial);
+  assert.equal(link(parse(original)), original);
   const view = parse(candidate);
   assert.equal(view.edition, review);
   assert.equal(link(opening(view.edition)), candidate);
@@ -29,10 +31,12 @@ test("dated links restore the selected measure, project, ranks and sources", () 
   assert.deepEqual(parse("#2026-12/WA/IN/Trends/unemployment"), initial);
   const unknown = "#2026-12-r3/IN/US/Housing/home?high&sources";
   assert.equal(unavailableEdition(unknown), "2026-12-r3");
-  assert.equal(link(parse(unknown)), unknown.replace("-r3", ""));
+  assert.equal(link(parse(unknown)), unknown.replace("-r3", "-r2"));
+  const trend = parse("#2026-11/WA/IN/Trends/unemployment");
+  assert.ok(catalog(trend.edition).measures[trend.id]);
 });
 
-test("the candidate uses 2025 ACS estimates and flags overlapping rent shares", () => {
+test("r2 uses 2025 ACS estimates and flags overlapping rent shares", () => {
   assert.equal(headline("WA", "IN", "rent", review), "Monthly rent is $686 higher in Washington.");
   assert.equal(headline("IN", "WA", "rent", review), headline("WA", "IN", "rent", review));
   assert.equal(headline("WA", "IN", "rent"), "Monthly rent is $720 higher in Washington.");
@@ -104,7 +108,7 @@ test("search and recent measures respect the edition and retain the question", (
   assert.deepEqual(recentPicks(raw, review, 31 * 86400000), []);
 });
 
-test("only candidate profiles restore the industry explanation", () => {
+test("only r2 profiles restore the industry explanation", () => {
   const url = "#2026-12-r2/IN/US/Overview/income?high&sources&industry";
   const profile = parse(url);
   assert.equal(profile.industry, true);

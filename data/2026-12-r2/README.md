@@ -1,4 +1,4 @@
-# December 2026 comparison candidate · r2
+# December 2026 comparison · r2
 
 [snapshot.json](snapshot.json) contains only `places`, keyed by the 50 state postal codes, DC and US. US uses national estimates. Each record has the original comparison fields and four November labor endpoints. SHA-256
 `2767d1f318085a019b6d610fc3815986025719ddcc1d2bf13666520e450c936c`.
@@ -48,4 +48,4 @@ The [BLS release extract](../labor/2026-12-28.json) was retrieved December 28, 2
 - `jobsPrior` and `jobsCurrent` are nonfarm payroll levels in thousands of jobs. November 2026 is preliminary everywhere.
 - `unemploymentPrior` and `unemploymentCurrent` are rates in percent. November 2026 is preliminary for states and DC. The national rate carries no preliminary marker.
 
-On December 28, the lead replayed all seven complete Census downloads and reproduced this snapshot byte for byte. Independent extraction matched all 832 updated values and margins. Census Summary File, BLS and BEA aggregate figures use agency credits and the [reuse review](../../docs/research/profile-release.md#reuse-and-integration). Econ Atlas calculates homeownership, educational attainment and labor changes. This edition stays in [review](../../docs/plans/004-delivery.md).
+On December 28, the lead replayed all seven complete Census downloads and reproduced this snapshot byte for byte. Independent extraction matched all 832 updated values and margins. Census Summary File, BLS and BEA aggregate figures use agency credits and the [reuse review](../../docs/research/profile-release.md#reuse-and-integration). Econ Atlas calculates homeownership, educational attainment and labor changes. This is the [default edition](../../docs/product/decisions.md).

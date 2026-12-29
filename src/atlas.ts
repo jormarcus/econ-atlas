@@ -5,6 +5,9 @@ import stories from "../data/projects.json";
 export const edition = "2026-12";
 export const review = "2026-12-r2";
 export type Edition = typeof edition | typeof review;
+// What the root and undated links open. A view without an edition, and every
+// `date` default below, still means the original one so its links keep working.
+export const current: Edition = review;
 
 export const places: Record<
   string,
@@ -365,7 +368,7 @@ export function link(v: View) {
 }
 export function parse(hash: string): View {
   const [path, detail = ""] = hash.split("?");
-  const date = datedPath.exec(path)?.[1] === review ? review : edition;
+  const date = datedPath.exec(path)?.[1] === edition ? edition : current;
   const { tabs } = catalog(date);
   const [a, b, tab, id, story = ""] = path
     .replace(datedPath, "")

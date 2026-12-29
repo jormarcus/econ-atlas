@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   initial,
+  current,
+  opening,
   alternative,
   link,
   unavailableEdition,
@@ -61,7 +63,7 @@ test("links preserve the comparison and reject malformed inputs", () => {
     "#OH/OH/Overview/rent",
     "#OH/MI/toString/jobs",
   ])
-    assert.deepEqual(parse(bad), initial);
+    assert.deepEqual(parse(bad), opening(current));
 });
 test("local search disambiguates topics, projects, profiles and pairs", () => {
   const find = (q: string) => search(q, initial).map((r) => r.view);
@@ -102,7 +104,7 @@ test("missing estimates keep the comparison and offer a supported row", () => {
 test("edition fallback preserves the request and detail links round trip", () => {
   const old = "#2026-11/OH/MI/Housing/home?low&sources";
   assert.equal(unavailableEdition(old), "2026-11");
-  assert.equal(link(parse(old)), old.replace("2026-11", "2026-12"));
+  assert.equal(link(parse(old)), old.replace("2026-11", "2026-12-r2"));
   for (const story of ["WA", "IN"]) {
     const v = { ...initial, story, sources: true, ranking: "high" as const };
     assert.deepEqual(parse(link(v)), v);

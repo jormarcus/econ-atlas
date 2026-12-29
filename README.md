@@ -14,9 +14,9 @@ Use Node 22 or 24 and pnpm 10. Run `pnpm install --frozen-lockfile` then `pnpm d
 
 Run `pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build` before review. See [snapshot notes](data/README.md) for sources and coverage.
 
-## Review the second December candidate
+## December 2026 editions
 
-The root and `#2026-12/WA/IN/Overview/rent` keep the original edition. Append one of these fragments to the running app URL to review the candidate.
+The root and undated links open the second December edition, `2026-12-r2`. Links dated `#2026-12/`, such as `#2026-12/WA/IN/Overview/rent`, keep the original values and sources. Append one of these fragments to the running app URL to open a specific view.
 
 | Fragment | Expected result |
 | --- | --- |
@@ -25,4 +25,4 @@ The root and `#2026-12/WA/IN/Overview/rent` keep the original edition. Append on
 | `#2026-12-r2/WA/IN/Trends/unemployment` | November 2025 to November 2026 changes in percentage points |
 | `#2026-12-r2/MI/WI/Overview/rent?low&sources` | Inconclusive rent comparison, rankings and source notes |
 
-Run `python3 -B scripts/edition.py` to verify the [dated inputs](data/2026-12-r2/README.md). The candidate uses the same local search behavior, with separate suggestion history. Shared measurement is off. See the [delivery register](docs/plans/004-delivery.md) for verification and review status.
+Run `python3 -B scripts/edition.py` to verify the [dated inputs](data/2026-12-r2/README.md). Both editions use the same local search behavior, with separate suggestion history. Shared measurement is off. See the [delivery register](docs/plans/004-delivery.md) for verification and review status.
