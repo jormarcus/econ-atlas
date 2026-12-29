@@ -845,6 +845,22 @@ h1 {
   margin: 12px 0 30px;
   align-items: flex-start;
 }
+.overview .story-collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+}
+.story-collection .line {
+  min-height: 48px;
+}
+@media (min-width: 1200px) {
+  .story-collection .line {
+    min-height: 75px;
+  }
+  .story-collection .story:has(.line[aria-expanded="true"]) {
+    grid-column: span 2;
+  }
+}
 .overview .story {
   padding: 14px;
 }
@@ -859,6 +875,10 @@ h1 {
 }
 .overview .story .action {
   display: block;
+}
+.overview .story .project-profile {
+  border: 0;
+  padding-left: 0;
 }
 .home,
 .overview .action,

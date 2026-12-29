@@ -2,6 +2,7 @@
   "IN": {
     "name": "Kokomo battery plant",
     "city": "Kokomo, Indiana",
+    "image": "/IN.jpg",
     "q": "Did the plant start making batteries?",
     "body": "Yes. Stellantis says its first Kokomo plant began production before its original target.",
     "events": [
@@ -22,6 +23,7 @@
   "WA": {
     "name": "Lynnwood Link",
     "city": "Lynnwood, Washington",
+    "image": "/WA.jpg",
     "q": "Did the new rail line open on time?",
     "body": "It depends on the schedule. The extension opened in 2024, meeting the groundbreaking target after an earlier date slipped.",
     "events": [
@@ -43,5 +45,86 @@
     ],
     "note": "An opening date tells us when riders could board. Final costs need separate evidence.",
     "reviewed": "2026-12-27"
+  },
+  "AZ": {
+    "name": "TSMC Arizona’s first fab",
+    "city": "Phoenix, Arizona",
+    "status": "Production started",
+    "currentOnly": true,
+    "q": "When did the first Phoenix chip fab start production?",
+    "body": "TSMC reported high-volume production in the fourth quarter of 2024. The start fell within the original target year and came ahead of the revised first-half 2025 target.",
+    "events": [
+      [
+        "May 2020",
+        "Original target. TSMC expected first-fab production to start in 2024.",
+        "https://pr.tsmc.com/english/news/2033"
+      ],
+      [
+        "April 2024",
+        "Revised target. TSMC planned production for the first half of 2025.",
+        "https://pr.tsmc.com/english/news/3122"
+      ],
+      [
+        "Q4 2024",
+        "Production start. TSMC’s annual report records high-volume production at the first fab.",
+        "https://investor.tsmc.com/static/annualReports/2024/english/index.html"
+      ]
+    ],
+    "note": "This timeline covers the first fab. Current output and later facilities require separate evidence.",
+    "reviewed": "2026-12-29"
+  },
+  "GA": {
+    "name": "Vogtle Unit 4",
+    "city": "Near Waynesboro, Georgia",
+    "status": "In commercial service",
+    "currentOnly": true,
+    "q": "When did Unit 4 enter service, and what did regulators approve?",
+    "body": "Unit 4 entered commercial service on April 29, 2024. Before opening, Georgia’s utility regulator approved a $7.562 billion cap on Georgia Power customers’ share of capital costs for both Units 3 and 4.",
+    "events": [
+      [
+        "February 2012",
+        "License. The Nuclear Regulatory Commission issued the combined license for Unit 4.",
+        "https://www.nrc.gov/facilities-safety/new-reactors/large-light-water-reactors/combined-license-holders-for-new-reactors/vog4"
+      ],
+      [
+        "December 2023",
+        "Cost recovery. The Georgia Public Service Commission approved the $7.562 billion limit for Georgia Power customers.",
+        "https://psc.ga.gov/site/assets/files/7846/media_advisory_12_19_23_vogtle_prudency_agreement.pdf#page=1"
+      ],
+      [
+        "April 29, 2024",
+        "Commercial operation. Georgia Power reported that Unit 4 began serving customers.",
+        "https://www.georgiapower.com/news-hub/press-releases/vogtle-unit-4-enters-commercial-operation.html"
+      ]
+    ],
+    "note": "The cap applies to capital costs recovered from Georgia Power customers. Total spending by all project owners is a separate figure.",
+    "reviewed": "2026-12-29"
+  },
+  "OH": {
+    "name": "Intel Ohio One",
+    "city": "New Albany, Ohio",
+    "status": "Construction reported",
+    "currentOnly": true,
+    "q": "How did the schedule for Intel’s first Ohio fab change?",
+    "body": "Intel’s 2022 plan expected initial production in 2025. Its February 2025 update put first-fab operations in 2030–2031. The company reported that the first fab’s roof trusses were going up in December 2026.",
+    "events": [
+      [
+        "2022",
+        "Original target. Intel expected initial production at its Ohio site to begin in 2025.",
+        "https://download.intel.com/newsroom/2022/manufacturing/ohio-by-the-numbers-080322.pdf#page=1"
+      ],
+      [
+        "February 2025",
+        "Revised forecast. Intel targeted first-fab construction completion in 2030 and operations in 2030–2031.",
+        "https://www.intel.com/content/www/us/en/newsroom/news/corporate/ohio-one-construction-timeline-update.html"
+      ],
+      [
+        "December 3, 2026",
+        "Construction progress. Intel reported that the first fab’s trusses were going up.",
+        "https://www.intel.com/content/www/us/en/newsroom/opinion/inventing-next-semiconductors-america.html"
+      ]
+    ],
+    "note": "The construction update documents physical progress. The 2030–2031 operating window remains a dated forecast.",
+    "reviewed": "2026-12-29"
   }
 }

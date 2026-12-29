@@ -13,7 +13,25 @@ export const places: Record<
   string,
   { name: string; [key: string]: number | string | null }
 > = snapshot.places;
-export const projects: Record<string, typeof stories.WA> = stories;
+type Project = {
+  name: string;
+  city: string;
+  image?: string;
+  status?: string;
+  currentOnly?: boolean;
+  q: string;
+  body: string;
+  events: string[][];
+  note: string;
+  reviewed: string;
+};
+export const projects: Record<string, Project> = stories;
+
+export function projectFor(code: string, date: View["edition"]) {
+  if (!Object.hasOwn(projects, code)) return undefined;
+  const project = projects[code];
+  return !project.currentOnly || date === review ? project : undefined;
+}
 export const states = Object.keys(places)
   .filter((k) => k !== "US")
   .sort((a, b) => places[a].name.localeCompare(places[b].name));
@@ -389,7 +407,7 @@ export function withRanking(view: View, ranking: View["ranking"]): View {
 
 export function link(v: View) {
   const path = [v.edition ?? edition, v.a, v.single ? "profile" : v.b, v.tab, v.id];
-  if (v.story) path.push(v.story);
+  if (projectFor(v.story, v.edition)) path.push(v.story);
   const profile = v.edition === review && (v.single || v.a === "US" || v.b === "US");
   const national = v.single && v.a === "US" && v.edition === review;
   const detail = [
@@ -439,7 +457,7 @@ export function parse(hash: string): View {
     ...(options.includes("sources") && { sources: true }),
     ...(ranking && { ranking }),
     story:
-      ((single && a === "US") || [a, b].includes(story)) && Object.hasOwn(projects, story) ? story : "",
+      ((single && a === "US") || [a, b].includes(story)) && projectFor(story, date) ? story : "",
   };
 }
 export function replace(v: View, k: string, left = false) {

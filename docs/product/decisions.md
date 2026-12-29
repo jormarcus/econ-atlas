@@ -90,3 +90,9 @@ Use the [December 23 BEA release](https://www.bea.gov/news/2026/gdp-third-estima
 - Check keyboard access, narrow layouts, doubled text, and profile navigation. Capture desktop and phone screenshots. Preserve the national overview, state labor and jobs data, earlier-edition links, and comparisons. Hold unsupported figures and revisit after reader evidence or the next BEA release.
 
 Jordan selected the Local Mac for implementation and verification. The state GDP section uses the [dated BEA extract](../../data/state-gdp/README.md) and a direct link from GDP search results.
+
+### 2026-12-29 · Expand initiative timelines
+
+Jordan asked to merge Phase 3 and move on to Phase 4 of [Plan 005](../plans/active/005_us-overview.plan.md). State GDP merged in [PR #16](https://github.com/jormarcus/econ-atlas/pull/16). Start the initiative increment with three [documented cases](../research/phase-4-initiatives.md) covering production, a utility cost recovery decision and a revised construction schedule. Keep Lynnwood and Kokomo in the collection. No reader or search evidence is available.
+
+Accept when each source supports its dated claim and the reader can open and return from the timeline on the national overview and relevant profile. Preserve the earlier edition and comparison links. Keep the cost scope visible and mark forecasts and company-reported milestones. Review Intel by January 29, 2027 and at new milestones. Review the delivered cases by March 29, 2027. Hold California rail until the evidence requirements in the plan are met.
