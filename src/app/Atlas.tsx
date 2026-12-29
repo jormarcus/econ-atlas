@@ -613,6 +613,12 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
   );
 }
 
+function focusStateOutput() {
+  const heading = document.getElementById("state-output");
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ block: "start" });
+}
+
 export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [view, setView] = useState(() => placeView());
   const fromMeasures = useRef(false);
@@ -644,9 +650,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
       trigger?.focus({ preventScroll: true });
       trigger?.scrollIntoView({ block: "center" });
     } else if (view.output) {
-      const heading = document.getElementById("state-output");
-      heading?.focus({ preventScroll: true });
-      heading?.scrollIntoView({ block: "start" });
+      focusStateOutput();
     } else if (view.single && (keepDetail || view.id !== "jobs"))
       document
         .querySelector(".sheet:not(.household)")
@@ -671,7 +675,11 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   ]);
   function go(next: View) {
     if (view.single && !next.single) window.scrollTo(0, 0);
-    location.hash = link(next);
+    const hash = link(next);
+    if (next.output && !next.story && !next.ranking && hash === location.hash) {
+      focusStateOutput();
+    }
+    location.hash = hash;
     setUnavailable("");
     setView(next);
   }

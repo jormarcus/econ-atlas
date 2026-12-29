@@ -46,7 +46,7 @@ export default function StateOutput({ code }: { code: string }) {
             <h3>Largest disclosed industries</h3>
             <p>Share of GDP in {release.quarter}</p>
             {stats.industries.length ? (
-              <ol>
+              <ol role="list">
                 {stats.industries.map(({name, share}) => (
                   <li key={name}>
                     <div><span>{name}</span><strong>{decimal.format(share)}%</strong></div>

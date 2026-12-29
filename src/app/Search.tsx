@@ -66,6 +66,10 @@ export default function Search({
                   s.view.story === r.view.story,
               ) === i,
           );
+  const currentGDP = submitted && !results.length && view.edition !== review
+    ? search(submitted, { ...view, edition: review })
+        .find(({ view: result }) => result.output || result.indicator === "gdp")
+    : undefined;
   function choose({ view: next, measure }: Result) {
     if (measure) {
       const updated = [...recent(), { id: next.id, time: Date.now() }].slice(
@@ -149,18 +153,25 @@ export default function Search({
           {!results.length && (
             <>
               <p role="status">
-                {nationalOnly
+                {currentGDP
+                  ? "GDP is available in the current edition."
+                  : nationalOnly
                   ? "No match for this request. CPI-U and private hourly pay before inflation are available for the US in the current edition."
                   : gap
                   ? gap + " data is unavailable in this edition."
                   : "No match. Was your question about one of these topics?"}
               </p>
+              {currentGDP && (
+                <button type="button" onClick={() => choose(currentGDP)}>
+                  Open {currentGDP.title}
+                </button>
+              )}
               {nationalOnly && (
                 <button type="button" onClick={() => choose({
                   title: "US overview", view: placeView("US", review),
                 })}>Open current US overview</button>
               )}
-              {!nationalOnly && !gap &&
+              {!currentGDP && !nationalOnly && !gap &&
                 missingTopics.map((topic) => (
                   <button
                     key={topic}
