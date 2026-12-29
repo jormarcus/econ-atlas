@@ -96,3 +96,9 @@ Jordan selected the Local Mac for implementation and verification. The state GDP
 Jordan asked to merge Phase 3 and move on to Phase 4 of [Plan 005](../plans/active/005_us-overview.plan.md). State GDP merged in [PR #16](https://github.com/jormarcus/econ-atlas/pull/16). Start the initiative increment with three [documented cases](../research/phase-4-initiatives.md) covering production, a utility cost recovery decision and a revised construction schedule. Keep Lynnwood and Kokomo in the collection. No reader or search evidence is available.
 
 Accept when each source supports its dated claim and the reader can open and return from the timeline on the national overview and relevant profile. Preserve the earlier edition and comparison links. Keep the cost scope visible and mark forecasts and company-reported milestones. Review Intel by January 29, 2027 and at new milestones. Review the delivered cases by March 29, 2027. Hold California rail until the evidence requirements in the plan are met.
+
+### 2026-12-29 · Multiple initiatives per state
+
+Jordan asked to continue building features. Extend the existing initiative collection with East Link, a second documented Washington case. The state profile should let readers distinguish the 2024 Eastside opening from the 2026 lake crossing. Assign each project its own link. Keep the existing Lynnwood and Kokomo link segments valid.
+
+Accept when both Washington timelines are independently reachable from the US overview, state profile, search and comparisons involving Washington. Earlier editions retain their original collection. Check the source dates, reload and Back, keyboard focus, and mobile layout. Review the delivered East Link milestone by March 29, 2027.

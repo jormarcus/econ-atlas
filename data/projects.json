@@ -1,26 +1,6 @@
 {
-  "IN": {
-    "name": "Kokomo battery plant",
-    "city": "Kokomo, Indiana",
-    "image": "/IN.jpg",
-    "q": "Did the plant start making batteries?",
-    "body": "Yes. Stellantis says its first Kokomo plant began production before its original target.",
-    "events": [
-      [
-        "May 2022",
-        "The partners targeted early 2025 for production.",
-        "https://www.stellantis.com/en/news/press-releases/2022/may/stellantis-and-samsung-announce-battery-plant-in-kokomo"
-      ],
-      [
-        "Late 2024",
-        "Stellantis reported that production had begun.",
-        "https://www.stellantis.com/content/dam/stellantis-corporate/sustainability/esg-disclosures/Stellantis-Expanded-Sustainability-Statement-2024.pdf#page=39"
-      ]
-    ],
-    "note": "The start of production alone tells us little about current output or jobs delivered.",
-    "reviewed": "2026-12-27"
-  },
   "WA": {
+    "state": "WA",
     "name": "Lynnwood Link",
     "city": "Lynnwood, Washington",
     "image": "/WA.jpg",
@@ -46,7 +26,30 @@
     "note": "An opening date tells us when riders could board. Final costs need separate evidence.",
     "reviewed": "2026-12-27"
   },
+  "IN": {
+    "state": "IN",
+    "name": "Kokomo battery plant",
+    "city": "Kokomo, Indiana",
+    "image": "/IN.jpg",
+    "q": "Did the plant start making batteries?",
+    "body": "Yes. Stellantis says its first Kokomo plant began production before its original target.",
+    "events": [
+      [
+        "May 2022",
+        "The partners targeted early 2025 for production.",
+        "https://www.stellantis.com/en/news/press-releases/2022/may/stellantis-and-samsung-announce-battery-plant-in-kokomo"
+      ],
+      [
+        "Late 2024",
+        "Stellantis reported that production had begun.",
+        "https://www.stellantis.com/content/dam/stellantis-corporate/sustainability/esg-disclosures/Stellantis-Expanded-Sustainability-Statement-2024.pdf#page=39"
+      ]
+    ],
+    "note": "The start of production alone tells us little about current output or jobs delivered.",
+    "reviewed": "2026-12-27"
+  },
   "AZ": {
+    "state": "AZ",
     "name": "TSMC Arizona’s first fab",
     "city": "Phoenix, Arizona",
     "status": "Production started",
@@ -74,6 +77,7 @@
     "reviewed": "2026-12-29"
   },
   "GA": {
+    "state": "GA",
     "name": "Vogtle Unit 4",
     "city": "Near Waynesboro, Georgia",
     "status": "In commercial service",
@@ -101,6 +105,7 @@
     "reviewed": "2026-12-29"
   },
   "OH": {
+    "state": "OH",
     "name": "Intel Ohio One",
     "city": "New Albany, Ohio",
     "status": "Construction reported",
@@ -125,6 +130,34 @@
       ]
     ],
     "note": "The construction update documents physical progress. The 2030–2031 operating window remains a dated forecast.",
+    "reviewed": "2026-12-29"
+  },
+  "east-link": {
+    "state": "WA",
+    "name": "East Link",
+    "city": "Seattle and the Eastside, Washington",
+    "status": "Crosslake service opened",
+    "currentOnly": true,
+    "q": "When could riders take light rail across Lake Washington?",
+    "body": "Crosslake service began on March 28, 2026. The first eight Eastside stations had opened in April 2024. Sound Transit’s 2016 schedule called for the ten East Link stations to open in 2023.",
+    "events": [
+      [
+        "2016",
+        "Construction schedule. Sound Transit projected service at ten East Link stations in 2023.",
+        "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/sound-transit-kicks-east-link-light-rail-construction"
+      ],
+      [
+        "April 27, 2024",
+        "Eastside opening. The first eight 2 Line stations opened between South Bellevue and Redmond Technology.",
+        "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/light-rail-opens-eastside"
+      ],
+      [
+        "March 28, 2026",
+        "Crosslake opening. The 2 Line began carrying riders between Seattle and the Eastside, with new stops at Judkins Park and Mercer Island.",
+        "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/link-light-rail-opens-across-lake-washington"
+      ]
+    ],
+    "note": "This timeline follows the East Link extension. Downtown Redmond opened under a separate extension in May 2025.",
     "reviewed": "2026-12-29"
   }
 }

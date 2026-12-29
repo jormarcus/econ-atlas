@@ -13,7 +13,8 @@ export const places: Record<
   string,
   { name: string; [key: string]: number | string | null }
 > = snapshot.places;
-type Project = {
+export type Project = {
+  state: string;
   name: string;
   city: string;
   image?: string;
@@ -25,12 +26,16 @@ type Project = {
   note: string;
   reviewed: string;
 };
-export const projects: Record<string, Project> = stories;
+const projects: Record<string, Project> = stories;
 
-export function projectFor(code: string, date: View["edition"]) {
-  if (!Object.hasOwn(projects, code)) return undefined;
-  const project = projects[code];
+export function projectFor(id: string, date: View["edition"]) {
+  if (!Object.hasOwn(projects, id)) return undefined;
+  const project = projects[id];
   return !project.currentOnly || date === review ? project : undefined;
+}
+
+export function projectsInEdition(date: View["edition"]) {
+  return Object.entries(projects).filter(([id]) => projectFor(id, date));
 }
 export const states = Object.keys(places)
   .filter((k) => k !== "US")
@@ -405,9 +410,17 @@ export function withRanking(view: View, ranking: View["ranking"]): View {
   return next;
 }
 
+function storyInView({ a, b, single, edition, story }: Pick<View, "a" | "b" | "single" | "edition" | "story">) {
+  const project = projectFor(story, edition);
+  return project && ((single && a === "US") || project.state === a || project.state === b)
+    ? story
+    : "";
+}
+
 export function link(v: View) {
   const path = [v.edition ?? edition, v.a, v.single ? "profile" : v.b, v.tab, v.id];
-  if (projectFor(v.story, v.edition)) path.push(v.story);
+  const story = storyInView(v);
+  if (story) path.push(story);
   const profile = v.edition === review && (v.single || v.a === "US" || v.b === "US");
   const national = v.single && v.a === "US" && v.edition === review;
   const detail = [
@@ -456,8 +469,7 @@ export function parse(hash: string): View {
       ? { output: true } : {}),
     ...(options.includes("sources") && { sources: true }),
     ...(ranking && { ranking }),
-    story:
-      ((single && a === "US") || [a, b].includes(story)) && projectFor(story, date) ? story : "",
+    story: storyInView({ a, b, single: single || undefined, edition: date, story }),
   };
 }
 export function replace(v: View, k: string, left = false) {

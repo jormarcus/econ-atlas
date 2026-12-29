@@ -4,8 +4,7 @@ import {
   indicators,
   type Indicator,
   states,
-  projects,
-  projectFor,
+  projectsInEdition,
   catalog,
   opening,
   placeView,
@@ -75,16 +74,15 @@ export function search(text: string, v: View): Result[] {
       view: { ...withRanking(v, "low"), tab: "Housing", id, story: "" },
     }));
   if (query.length >= 3 && !Object.values(places).some((place) => place.name.toLowerCase().startsWith(query))) {
-    for (const k of Object.keys(projects)) {
-      const project = projectFor(k, v.edition);
-      if (project && project.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().includes(query)) {
+    for (const [id, project] of projectsInEdition(v.edition)) {
+      if (project.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().includes(query)) {
         results.push({
           title: project.name,
           view: {
-            ...([v.a, v.b].includes(k) || (v.single && v.a === "US")
+            ...([v.a, v.b].includes(project.state) || (v.single && v.a === "US")
               ? v
-              : placeView(k, v.edition)),
-            story: k,
+              : placeView(project.state, v.edition)),
+            story: id,
           },
         });
       }

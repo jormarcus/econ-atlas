@@ -165,6 +165,14 @@ polygon:hover {
   flex: 1;
   min-width: 0;
 }
+.comparison-stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+}
+.comparison-stories .story:has(.line[aria-expanded="true"]) {
+  grid-column: 1 / -1;
+}
 .story img {
   width: 83px;
   height: 75px;
@@ -849,6 +857,10 @@ h1 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   align-items: start;
+}
+.overview .state-stories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .story-collection .line {
   min-height: 48px;

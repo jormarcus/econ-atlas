@@ -25,6 +25,7 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 | `#2026-12-r2/IN/profile/Trends/jobs` | Indiana labor, GDP, leading industries, household figures and Kokomo story |
 | `#2026-12-r2/IN/profile/Trends/jobs?output` | Open Indiana’s GDP and industry output directly. Also available by searching “Indiana GDP”. |
 | `#2026-12-r2/US/profile/Trends/jobs/OH` | Open the Intel Ohio One timeline from the national overview. Search “Intel Ohio One”, “Vogtle” or “TSMC Arizona” for the new initiatives. |
+| `#2026-12-r2/WA/profile/Trends/jobs/east-link` | Open the East Link timeline on Washington’s profile. The Lynnwood Link timeline uses the existing `/WA` story segment. |
 | `#2026-12-r2/WA/IN/Overview/rent` | 2025 ACS rent and the separate caution about overlapping income shares |
 | `#2026-12-r2/IN/US/Overview/income` | Indiana's private manufacturing jobs, the US share and poverty estimates |
 | `#2026-12-r2/WA/IN/Trends/unemployment` | November 2025 to November 2026 changes in percentage points |
