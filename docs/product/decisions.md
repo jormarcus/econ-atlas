@@ -120,3 +120,9 @@ Accept when the map and list agree for all 50 states and DC, each state opens it
 Jordan asked to continue feature work after the GDP map. Let readers switch the real GDP map and directory among the seven Q3 year-over-year readings already verified in the December 23 BEA release. Start on the latest year when someone first chooses GDP. Use the same color thresholds for all seven years and extend the scale to show larger declines and gains.
 
 Accept when the map, list, and state history agree for every place and year. A dated link should preserve the selected year and Back should restore it. Selecting a state in a historical year should open the matching row of its GDP history. Keep the latest GDP map links, payroll default, earlier edition, and comparison routes readable.
+
+### 2026-12-29 · US GDP growth history
+
+Jordan asked to continue after the GDP year selector. Add the seven Q3 year-over-year growth readings for the US within the national GDP detail. Use BEA's national A191RX series from the December 23 third estimate. The two latest levels in the download match the saved national extract. Use the existing zero-centered chart and scale so the bars read consistently between the national detail and individual profiles.
+
+Accept when Q3 2020–2026 reproduce from the saved national source rows and the last value matches the +2.3% headline. Keep the nominal GDP figure and source links visible. Verify keyboard, narrow layouts and enlarged text, and confirm that the GDP detail and a historical map year can be restored together. Keep the chart inside GDP details so the national opening remains compact. Recheck the series at the next BEA release and retain the dated detail if the endpoints fail verification.
