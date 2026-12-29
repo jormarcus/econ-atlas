@@ -1,0 +1,981 @@
+{
+  "release": {
+    "published": "2026-12-23",
+    "quarter": "Q3 2026",
+    "priorQuarter": "Q3 2025",
+    "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+    "archive": "https://apps.bea.gov/regional/zip/SQGDP.zip"
+  },
+  "sectorCount": 20,
+  "places": {
+    "AK": {
+      "nominalMillions": 79839.2,
+      "realGrowth": 0.4,
+      "industries": [
+        {
+          "name": "Mining, quarrying, and oil and gas extraction",
+          "share": 17.4
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 17.4
+        },
+        {
+          "name": "Transportation and warehousing",
+          "share": 13.6
+        }
+      ],
+      "withheld": 9
+    },
+    "AL": {
+      "nominalMillions": 361936.8,
+      "realGrowth": 2.4,
+      "industries": [
+        {
+          "name": "Government and government enterprises",
+          "share": 15.0
+        },
+        {
+          "name": "Manufacturing",
+          "share": 15.0
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.1
+        }
+      ],
+      "withheld": 0
+    },
+    "AR": {
+      "nominalMillions": 207953.6,
+      "realGrowth": 1.7,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 13.2
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 10.9
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 10.8
+        }
+      ],
+      "withheld": 6
+    },
+    "AZ": {
+      "nominalMillions": 629548.8,
+      "realGrowth": 1.9,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 16.9
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 9.7
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.4
+        }
+      ],
+      "withheld": 0
+    },
+    "CA": {
+      "nominalMillions": 4594546.7,
+      "realGrowth": 1.8,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 13.7
+        },
+        {
+          "name": "Information",
+          "share": 12.5
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 10.2
+        }
+      ],
+      "withheld": 0
+    },
+    "CO": {
+      "nominalMillions": 616511.5,
+      "realGrowth": 2.7,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 15.5
+        },
+        {
+          "name": "Professional, scientific, and technical services",
+          "share": 11.5
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 10.8
+        }
+      ],
+      "withheld": 0
+    },
+    "CT": {
+      "nominalMillions": 410614.5,
+      "realGrowth": 3.0,
+      "industries": [
+        {
+          "name": "Finance and insurance",
+          "share": 17.3
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.8
+        },
+        {
+          "name": "Manufacturing",
+          "share": 11.2
+        }
+      ],
+      "withheld": 4
+    },
+    "DC": {
+      "nominalMillions": 197821.2,
+      "realGrowth": -0.1,
+      "industries": [
+        {
+          "name": "Government and government enterprises",
+          "share": 27.4
+        },
+        {
+          "name": "Other services (except government and government enterprises)",
+          "share": 6.9
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 4.9
+        }
+      ],
+      "withheld": 14
+    },
+    "DE": {
+      "nominalMillions": 130560.9,
+      "realGrowth": 1.7,
+      "industries": [
+        {
+          "name": "Finance and insurance",
+          "share": 35.3
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 14.2
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 7.9
+        }
+      ],
+      "withheld": 7
+    },
+    "FL": {
+      "nominalMillions": 1937508.6,
+      "realGrowth": 3.2,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 20.6
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 8.1
+        },
+        {
+          "name": "Professional, scientific, and technical services",
+          "share": 8.1
+        }
+      ],
+      "withheld": 0
+    },
+    "GA": {
+      "nominalMillions": 998331.7,
+      "realGrowth": 2.1,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 14.1
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 10.0
+        },
+        {
+          "name": "Manufacturing",
+          "share": 9.5
+        }
+      ],
+      "withheld": 0
+    },
+    "HI": {
+      "nominalMillions": 129464.8,
+      "realGrowth": 1.3,
+      "industries": [
+        {
+          "name": "Government and government enterprises",
+          "share": 19.0
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 16.6
+        },
+        {
+          "name": "Accommodation and food services",
+          "share": 9.8
+        }
+      ],
+      "withheld": 4
+    },
+    "IA": {
+      "nominalMillions": 291917.4,
+      "realGrowth": 2.7,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 17.6
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 15.6
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 10.2
+        }
+      ],
+      "withheld": 0
+    },
+    "ID": {
+      "nominalMillions": 149835.5,
+      "realGrowth": 3.8,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 14.5
+        },
+        {
+          "name": "Manufacturing",
+          "share": 10.8
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.8
+        }
+      ],
+      "withheld": 0
+    },
+    "IL": {
+      "nominalMillions": 1334140.4,
+      "realGrowth": 2.2,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.5
+        },
+        {
+          "name": "Manufacturing",
+          "share": 12.0
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 11.3
+        }
+      ],
+      "withheld": 0
+    },
+    "IN": {
+      "nominalMillions": 581319.6,
+      "realGrowth": 2.0,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 25.0
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 10.6
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 8.3
+        }
+      ],
+      "withheld": 5
+    },
+    "KS": {
+      "nominalMillions": 248353.4,
+      "realGrowth": 1.5,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 15.9
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 11.9
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 11.1
+        }
+      ],
+      "withheld": 0
+    },
+    "KY": {
+      "nominalMillions": 333017.8,
+      "realGrowth": 0.7,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 16.0
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 11.7
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 11.1
+        }
+      ],
+      "withheld": 0
+    },
+    "LA": {
+      "nominalMillions": 368808.2,
+      "realGrowth": 1.0,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 10.6
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 10.3
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 8.0
+        }
+      ],
+      "withheld": 7
+    },
+    "MA": {
+      "nominalMillions": 866032.0,
+      "realGrowth": 2.1,
+      "industries": [
+        {
+          "name": "Professional, scientific, and technical services",
+          "share": 13.9
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 13.9
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 9.3
+        }
+      ],
+      "withheld": 6
+    },
+    "MD": {
+      "nominalMillions": 590205.3,
+      "realGrowth": 0.3,
+      "industries": [
+        {
+          "name": "Government and government enterprises",
+          "share": 18.9
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 15.8
+        },
+        {
+          "name": "Professional, scientific, and technical services",
+          "share": 10.0
+        }
+      ],
+      "withheld": 4
+    },
+    "ME": {
+      "nominalMillions": 106120.8,
+      "realGrowth": -0.1,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 15.5
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 11.5
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 11.3
+        }
+      ],
+      "withheld": 5
+    },
+    "MI": {
+      "nominalMillions": 783643.9,
+      "realGrowth": 2.5,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 15.8
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 13.5
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.7
+        }
+      ],
+      "withheld": 0
+    },
+    "MN": {
+      "nominalMillions": 552295.8,
+      "realGrowth": 2.8,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.3
+        },
+        {
+          "name": "Manufacturing",
+          "share": 12.1
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 10.2
+        }
+      ],
+      "withheld": 0
+    },
+    "MO": {
+      "nominalMillions": 508113.7,
+      "realGrowth": 2.2,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.5
+        },
+        {
+          "name": "Manufacturing",
+          "share": 11.2
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.9
+        }
+      ],
+      "withheld": 4
+    },
+    "MS": {
+      "nominalMillions": 171938.1,
+      "realGrowth": 0.9,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 15.4
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 15.4
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.3
+        }
+      ],
+      "withheld": 0
+    },
+    "MT": {
+      "nominalMillions": 86733.1,
+      "realGrowth": 1.7,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 14.4
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 11.7
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 9.7
+        }
+      ],
+      "withheld": 0
+    },
+    "NC": {
+      "nominalMillions": 960765.1,
+      "realGrowth": 2.4,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 13.0
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.5
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 11.1
+        }
+      ],
+      "withheld": 4
+    },
+    "ND": {
+      "nominalMillions": 89371.2,
+      "realGrowth": 1.9,
+      "industries": [
+        {
+          "name": "Mining, quarrying, and oil and gas extraction",
+          "share": 15.4
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.9
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 8.9
+        }
+      ],
+      "withheld": 7
+    },
+    "NE": {
+      "nominalMillions": 221784.4,
+      "realGrowth": 1.8,
+      "industries": [
+        {
+          "name": "Finance and insurance",
+          "share": 19.4
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.8
+        },
+        {
+          "name": "Manufacturing",
+          "share": 9.7
+        }
+      ],
+      "withheld": 5
+    },
+    "NH": {
+      "nominalMillions": 135322.3,
+      "realGrowth": 1.0,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 14.0
+        },
+        {
+          "name": "Professional, scientific, and technical services",
+          "share": 9.7
+        },
+        {
+          "name": "Manufacturing",
+          "share": 9.7
+        }
+      ],
+      "withheld": 0
+    },
+    "NJ": {
+      "nominalMillions": 943276.3,
+      "realGrowth": 1.6,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 15.4
+        },
+        {
+          "name": "Professional, scientific, and technical services",
+          "share": 9.9
+        },
+        {
+          "name": "Wholesale trade",
+          "share": 9.5
+        }
+      ],
+      "withheld": 0
+    },
+    "NM": {
+      "nominalMillions": 162948.7,
+      "realGrowth": 0.6,
+      "industries": [
+        {
+          "name": "Government and government enterprises",
+          "share": 20.6
+        },
+        {
+          "name": "Mining, quarrying, and oil and gas extraction",
+          "share": 14.6
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 11.7
+        }
+      ],
+      "withheld": 0
+    },
+    "NV": {
+      "nominalMillions": 299787.8,
+      "realGrowth": 1.5,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 15.0
+        },
+        {
+          "name": "Accommodation and food services",
+          "share": 11.8
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 8.9
+        }
+      ],
+      "withheld": 0
+    },
+    "NY": {
+      "nominalMillions": 2677635.8,
+      "realGrowth": 4.3,
+      "industries": [
+        {
+          "name": "Finance and insurance",
+          "share": 22.3
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 13.8
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.2
+        }
+      ],
+      "withheld": 0
+    },
+    "OH": {
+      "nominalMillions": 1047564.9,
+      "realGrowth": 2.3,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 14.3
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 13.6
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 11.9
+        }
+      ],
+      "withheld": 0
+    },
+    "OK": {
+      "nominalMillions": 297026.9,
+      "realGrowth": 1.9,
+      "industries": [
+        {
+          "name": "Government and government enterprises",
+          "share": 14.8
+        },
+        {
+          "name": "Mining, quarrying, and oil and gas extraction",
+          "share": 10.7
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 10.3
+        }
+      ],
+      "withheld": 0
+    },
+    "OR": {
+      "nominalMillions": 363275.8,
+      "realGrowth": 1.5,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 14.9
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 12.5
+        },
+        {
+          "name": "Manufacturing",
+          "share": 10.7
+        }
+      ],
+      "withheld": 0
+    },
+    "PA": {
+      "nominalMillions": 1126099.1,
+      "realGrowth": 1.7,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.6
+        },
+        {
+          "name": "Manufacturing",
+          "share": 10.6
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 10.5
+        }
+      ],
+      "withheld": 0
+    },
+    "RI": {
+      "nominalMillions": 93262.2,
+      "realGrowth": 0.9,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 13.8
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 13.0
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 11.2
+        }
+      ],
+      "withheld": 4
+    },
+    "SC": {
+      "nominalMillions": 407221.4,
+      "realGrowth": 2.9,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 15.5
+        },
+        {
+          "name": "Manufacturing",
+          "share": 13.4
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 12.4
+        }
+      ],
+      "withheld": 4
+    },
+    "SD": {
+      "nominalMillions": 87895.9,
+      "realGrowth": 2.3,
+      "industries": [
+        {
+          "name": "Health care and social assistance",
+          "share": 9.6
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.4
+        },
+        {
+          "name": "Manufacturing",
+          "share": 6.9
+        }
+      ],
+      "withheld": 8
+    },
+    "TN": {
+      "nominalMillions": 625717.3,
+      "realGrowth": 1.5,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.6
+        },
+        {
+          "name": "Manufacturing",
+          "share": 11.9
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.5
+        }
+      ],
+      "withheld": 0
+    },
+    "TX": {
+      "nominalMillions": 3193828.0,
+      "realGrowth": 2.8,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.4
+        },
+        {
+          "name": "Manufacturing",
+          "share": 11.8
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 8.6
+        }
+      ],
+      "withheld": 0
+    },
+    "UT": {
+      "nominalMillions": 344534.5,
+      "realGrowth": 3.4,
+      "industries": [
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 13.9
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 10.3
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 9.8
+        }
+      ],
+      "withheld": 5
+    },
+    "VA": {
+      "nominalMillions": 854398.4,
+      "realGrowth": 1.2,
+      "industries": [
+        {
+          "name": "Government and government enterprises",
+          "share": 15.5
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 14.0
+        },
+        {
+          "name": "Professional, scientific, and technical services",
+          "share": 12.1
+        }
+      ],
+      "withheld": 0
+    },
+    "VT": {
+      "nominalMillions": 52121.2,
+      "realGrowth": 1.1,
+      "industries": [
+        {
+          "name": "Government and government enterprises",
+          "share": 12.2
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 10.7
+        },
+        {
+          "name": "Manufacturing",
+          "share": 8.2
+        }
+      ],
+      "withheld": 11
+    },
+    "WA": {
+      "nominalMillions": 942592.3,
+      "realGrowth": 1.6,
+      "industries": [
+        {
+          "name": "Information",
+          "share": 17.5
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 12.8
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 10.7
+        }
+      ],
+      "withheld": 0
+    },
+    "WI": {
+      "nominalMillions": 508806.7,
+      "realGrowth": 1.6,
+      "industries": [
+        {
+          "name": "Manufacturing",
+          "share": 16.8
+        },
+        {
+          "name": "Real estate and rental and leasing",
+          "share": 11.8
+        },
+        {
+          "name": "Finance and insurance",
+          "share": 9.7
+        }
+      ],
+      "withheld": 6
+    },
+    "WV": {
+      "nominalMillions": 121368.9,
+      "realGrowth": 1.6,
+      "industries": [
+        {
+          "name": "Mining, quarrying, and oil and gas extraction",
+          "share": 16.4
+        },
+        {
+          "name": "Government and government enterprises",
+          "share": 13.3
+        },
+        {
+          "name": "Health care and social assistance",
+          "share": 11.3
+        }
+      ],
+      "withheld": 0
+    },
+    "WY": {
+      "nominalMillions": 57118.0,
+      "realGrowth": 1.5,
+      "industries": [
+        {
+          "name": "Government and government enterprises",
+          "share": 14.6
+        },
+        {
+          "name": "Mining, quarrying, and oil and gas extraction",
+          "share": 13.6
+        },
+        {
+          "name": "Construction",
+          "share": 6.3
+        }
+      ],
+      "withheld": 12
+    }
+  }
+}

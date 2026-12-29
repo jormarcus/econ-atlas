@@ -89,4 +89,4 @@ Use the [December 23 BEA release](https://www.bea.gov/news/2026/gdp-third-estima
 - Verify all 50 states and DC, a negative growth example, missing industry values, labels, and source links. Indiana is a reference check at $581.3 billion, +2.0% real growth, and 25.0% manufacturing output share. DC is a withheld-data check with 14 of 20 sector values withheld and real GDP down 0.1% year over year.
 - Check keyboard access, narrow layouts, doubled text, and profile navigation. Capture desktop and phone screenshots. Preserve the national overview, state labor and jobs data, earlier-edition links, and comparisons. Hold unsupported figures and revisit after reader evidence or the next BEA release.
 
-Jordan selected Codex Cloud for implementation and heavy checks. This entry records scope and research. Implementation is pending.
+Jordan selected the Local Mac for implementation and verification. The state GDP section uses the [dated BEA extract](../../data/state-gdp/README.md) and a direct link from GDP search results.

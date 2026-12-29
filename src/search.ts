@@ -133,6 +133,14 @@ export function search(text: string, v: View): Result[] {
   }
   const [a, b] = selection;
   const indicator = nationalTopic(query.replace(/^(?:national|the) /, ""));
+  const local = a ?? (v.single ? v.a : undefined);
+  const output = indicator === "gdp" || /^(?:state gdp|industry output|gdp by industry)$/.test(query);
+  if (v.edition === review && output && !b && local && local !== "US" && !query.startsWith("national ")) {
+    return [{
+      title: "Economic output · " + places[local].name,
+      view: { ...placeView(local, v.edition), output: true },
+    }];
+  }
   if (indicator) {
     const us = selection.length ? a === "US" && !b : v.single && v.a === "US";
     if (v.edition !== review || (!us && !/^national /.test(query)) ||

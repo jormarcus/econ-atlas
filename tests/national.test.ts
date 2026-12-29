@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { compare, edition, link, parse, placeView, withRanking } from "../src/atlas";
 import { search } from "../src/search";
 
-test("national searches restore source details without creating state measures", () => {
+test("national searches restore source details without creating comparisons", () => {
   for (const [term, indicator] of [
     ["GDP", "gdp"], ["US real GDP growth", "gdp"], ["inflation", "cpi"],
     ["CPI-U", "cpi"], ["consumer prices", "cpi"], ["wages", "earnings"],
@@ -16,7 +16,7 @@ test("national searches restore source details without creating state measures",
     assert.equal(result.view.indicator, indicator);
     assert.deepEqual(parse(link(result.view)), result.view);
     assert.equal(compare(result.view, "OH").indicator, undefined);
-    assert.deepEqual(search("Ohio " + term, placeView()), []);
+    if (indicator !== "gdp") assert.deepEqual(search("Ohio " + term, placeView()), []);
     assert.deepEqual(search("OH vs MI " + term, placeView()), []);
     assert.deepEqual(search(term, placeView("US", edition)), []);
   }
@@ -32,7 +32,7 @@ test("price levels, earnings and national-only detail have separate contexts", (
 
 test("a state search needs an explicit national request to switch context", () => {
   const ohio = placeView("OH");
-  assert.deepEqual(search("GDP", ohio), []);
+  assert.deepEqual(search("inflation", ohio), []);
   assert.equal(search("national GDP", ohio)[0].view.indicator, "gdp");
   assert.deepEqual(search("inflation", compare(ohio, "MI")), []);
 });

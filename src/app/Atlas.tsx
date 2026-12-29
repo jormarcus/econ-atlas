@@ -30,6 +30,7 @@ import { Measures, Households } from "./Measures";
 import type { Leaders } from "../industries";
 import National from "./National";
 import Search from "./Search";
+import StateOutput from "./StateOutput";
 
 const ProfileContext = dynamic(() => import("./ProfileContext"));
 const codes = [...states, "US"];
@@ -642,8 +643,11 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
       const trigger = document.getElementById(view.indicator);
       trigger?.focus({ preventScroll: true });
       trigger?.scrollIntoView({ block: "center" });
-    }
-    else if (view.single && (keepDetail || view.id !== "jobs"))
+    } else if (view.output) {
+      const heading = document.getElementById("state-output");
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "start" });
+    } else if (view.single && (keepDetail || view.id !== "jobs"))
       document
         .querySelector(".sheet:not(.household)")
         ?.scrollIntoView({ block: "start" });
@@ -659,6 +663,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     view.tab,
     view.id,
     view.indicator,
+    view.output,
     view.story,
     view.ranking,
     view.edition,
@@ -738,8 +743,10 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
             </a>
           )}
           <Labor view={view} />
-          {view.a === "US" && view.edition === review && (
-            <National selected={view.indicator} />
+          {view.edition === review && (
+            view.a === "US"
+              ? <National selected={view.indicator} />
+              : <StateOutput code={view.a} />
           )}
           {view.a === "US" ? (
             <div className="explorer">
