@@ -1,11 +1,13 @@
 # Plan 005 · How is the US economy doing?
 
-- **Status:** Draft. Jordan chose the country first. Implementation awaits approval.
+- **Status:** Active. Jordan approved implementation on 2026-12-28.
 - **Created:** 2026-12-28 · **Updated:** 2026-12-28
 - **Supersedes:** [004](../archive/004_state-comparison.plan.md) as the product direction. Preserve its dated comparisons and publication safeguards.
 - **Decision:** [Product record](../../product/decisions.md#2026-12-28--open-on-the-united-states)
 
 ## Changelog
+
+- 2026-12-28 · v2 · Jordan approved the plan. Start with the national labor update and state profiles.
 
 - 2026-12-28 · v1 · Lead with the US, open a state directly and keep comparison optional.
 

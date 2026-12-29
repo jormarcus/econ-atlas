@@ -67,3 +67,7 @@ Jordan chose `2026-12-r2` as the default. The root, undated, malformed and unkno
 Jordan chose the country first, followed by individual states. Comparison stays available on request. This replaces the Washington–Indiana opening as a product priority. [Plan 005](../plans/active/005_us-overview.plan.md) is a draft awaiting implementation approval. The app still opens on rent.
 
 The December r2 snapshot covers the US, all states and DC. No aggregate search report or reader observations exist. We expect readers to explain a national change and open their state without choosing a peer. Check every destination and dated comparison before acceptance. If observed, record successful unaided attempts out of all attempts for each task. Rework the lead if readers mistake jobs for people or miss the period. Block release on incorrect figures or broken links. Review by 2027-01-25, holding defaults if evidence is sparse.
+
+### 2026-12-28 · Plan 005 approved for implementation
+
+Jordan approved [Plan 005](../plans/active/005_us-overview.plan.md). Accept the first release when the national labor summary reproduces the dated inputs, map and list agree for all states and DC, each profile opens directly, and search, stories and dated comparisons pass the plan's navigation and accessibility checks. Retain the review date and reversal conditions above. No new reader or search evidence is available. Approval covers implementation only. Jordan retains merge and release decisions.
