@@ -1,7 +1,9 @@
 import { Fragment } from "react";
+import history from "../../data/national/2026-12-29/gdp-history.json";
 import data from "../../data/national/2026-12-29/summary.json";
 import sources from "../../data/national/2026-12-29/sources.json";
 import { indicatorLabels, indicators, link, placeView, type Indicator, type View } from "../atlas";
+import GDPHistory from "./GDPHistory";
 
 const { gdp, prices, earnings } = sources;
 
@@ -35,6 +37,7 @@ function Evidence({ id }: { id: Indicator }) {
         </>
       )}
       {" "}· Published <time>{source.published}</time>
+      {id === "gdp" && <GDPHistory years={history.years} rates={history.rates} />}
     </div>
   );
 }

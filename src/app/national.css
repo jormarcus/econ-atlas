@@ -31,11 +31,11 @@
   font-size: 2.15rem;
   letter-spacing: -.045em;
 }
-.indicatorGrid span {
+.indicatorGrid > a > span {
   font-size: .875rem;
   color: #415a7b;
 }
-.indicatorGrid span:last-child {
+.indicatorGrid > a > span:last-child {
   color: #1354ac;
   font-weight: bold;
   margin-top: .25rem;
@@ -60,6 +60,6 @@
     align-items: center;
   }
   .indicatorGrid b { font-size: 1.5rem; }
-  .indicatorGrid span { grid-column: 1/-1; }
+  .indicatorGrid > a > span { grid-column: 1/-1; }
   .indicatorGrid > a:not(:first-child) { border-top: 1px solid #c5d8ee; }
 }
