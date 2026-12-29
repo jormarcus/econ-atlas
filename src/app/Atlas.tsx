@@ -28,7 +28,7 @@ import {
   type Project,
   type View,
 } from "../atlas";
-import { Directory, Labor, Legend, mapLayer } from "./Labor";
+import { Directory, GDPMapSummary, Labor, Legend, mapLayer } from "./Labor";
 import { Measures, Households } from "./Measures";
 import type { Leaders } from "../industries";
 import National from "./National";
@@ -173,6 +173,7 @@ export function MapPanel({
           <p>Pick a state on the map to compare it with {places[a].name}.</p>
         </>
       )}
+      {layer.gdp && <GDPMapSummary layer={layer} />}
       <div
         id="map"
         onPointerDownCapture={({
