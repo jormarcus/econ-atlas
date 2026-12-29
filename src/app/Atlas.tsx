@@ -679,6 +679,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   }
   function searchGo(next: View) {
     go(next);
+    if (next.story || next.ranking) return;
     // An already selected detail may not trigger the hash navigation effect.
     if (next.output && view.output && next.a === view.a) {
       focusDetail("state-output", "start");
