@@ -1,19 +1,10 @@
 import { places } from "../atlas";
-import data from "../../data/state-gdp/2026-12-23/summary.json";
+import { formatRealGrowth, release, sectorCount, stateGDP } from "../state-gdp";
 import history from "../../data/state-gdp/2026-12-23/growth-history.json";
 
-type StateGDP = (typeof data.places)[keyof typeof data.places];
-const records: Partial<Record<string, StateGDP>> = data.places;
 const histories: Partial<Record<string, number[]>> = history.places;
-const { release, sectorCount } = data;
 
 const decimal = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const growth = new Intl.NumberFormat("en-US", {
-  style: "percent",
-  signDisplay: "exceptZero",
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
 const published = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
   timeZone: "UTC",
@@ -52,7 +43,7 @@ function GrowthHistory({ code }: { code: string }) {
                     style={{ width: `${50 * Math.abs(rate) / axisLimit}%` }}
                   />
                 </span>
-                <strong>{growth.format(rate / 100)}</strong>
+                <strong>{formatRealGrowth(rate)}</strong>
               </li>
             );
           })}
@@ -63,7 +54,7 @@ function GrowthHistory({ code }: { code: string }) {
 }
 
 export default function StateOutput({ code }: { code: string }) {
-  const stats = records[code];
+  const stats = stateGDP[code];
   return (
     <section className="state-output" aria-labelledby="state-output">
       <h2 id="state-output" tabIndex={-1}>Economic output in {places[code].name}</h2>
@@ -72,7 +63,7 @@ export default function StateOutput({ code }: { code: string }) {
           <dl className="gdp-figures">
             <div>
               <dt>Real GDP growth</dt>
-              <dd><strong>{growth.format(stats.realGrowth / 100)}</strong></dd>
+              <dd><strong>{formatRealGrowth(stats.realGrowth)}</strong></dd>
               <dd>{release.priorQuarter} to {release.quarter}, adjusted for price changes</dd>
             </div>
             <div>

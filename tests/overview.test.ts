@@ -8,6 +8,7 @@ import {
   Labor,
   Directory,
   growth,
+  mapLayer,
   matchingStates,
   shade,
 } from "../src/app/Labor";
@@ -15,6 +16,7 @@ import { leadingIndustries } from "../src/industries";
 import {
   catalog,
   compare,
+  edition,
   link,
   parse,
   places,
@@ -23,10 +25,12 @@ import {
   states,
   unavailableEdition,
   value,
+  type View,
 } from "../src/atlas";
 import { search } from "../src/search";
 import { profileFor } from "../src/profile";
 import snapshot from "../data/2026-12-r2/snapshot.json";
+import gdp from "../data/state-gdp/2026-12-23/summary.json";
 
 Object.assign(globalThis, { React });
 const root = parse("");
@@ -91,6 +95,42 @@ test("52 dated views reproduce the snapshot and all 51 map and text destinations
       k,
     );
   }
+});
+
+test("the GDP map, directory, and destinations agree with every dated state GDP figure", () => {
+  const view: View = { ...root, map: "gdp" };
+  const layer = mapLayer(view);
+  const map = renderToStaticMarkup(React.createElement(MapPanel, { view, go: () => {} }));
+  const list = renderToStaticMarkup(React.createElement(Directory, { view }));
+  assert.equal(link(view), "#2026-12-r2/US/profile/Trends/jobs?map=gdp");
+  assert.deepEqual(parse(link(view)), view);
+  assert.match(map, /Color map by/);
+  assert.match(map, /BEA state GDP/);
+  assert.match(map, /Q3 2025 – Q3 2026/);
+  assert.doesNotMatch(map, /Preliminary/);
+  assert.ok(list.includes(layer.period));
+  assert.deepEqual(Object.keys(gdp.places).sort(), [...states].sort());
+  for (const [code, row] of Object.entries(gdp.places)) {
+    const label = (row.realGrowth > 0 ? "+" : "") + row.realGrowth.toFixed(1) + "%";
+    const destination: View = { ...placeView(code), output: true };
+    assert.deepEqual(layer.destination(code), destination);
+    assert.deepEqual(parse(link(destination)), destination);
+    assert.ok(map.includes('fill="' + shade(row.realGrowth, 1.5) + '"><title>' + places[code].name + " · " + label + "</title>"), code);
+    assert.ok(list.includes('href="' + link(destination) + '"><span>' + places[code].name + "</span><b>" + label + "</b>"), code);
+  }
+});
+
+test("the GDP map option stays in the current national overview", () => {
+  const gdpView: View = { ...root, map: "gdp", indicator: "gdp", story: "AZ" };
+  assert.deepEqual(parse(link(gdpView)), gdpView);
+  for (const view of [placeView("US", edition), placeView("WA"), compare(root, "WA")]) {
+    assert.equal(link({ ...view, map: "gdp" }), link(view));
+    assert.deepEqual(parse(link(view) + "?map=gdp"), view);
+    assert.equal(mapLayer({ ...view, map: "gdp" }).gdp, false);
+  }
+  assert.equal(mapLayer(root).gdp, false);
+  assert.equal(mapLayer(gdpView).reading("DC"), "-0.1%");
+  assert.equal(mapLayer(gdpView).reading("missing"), "Unavailable");
 });
 
 test("missing, unchanged and declining payrolls retain direct profiles", () => {

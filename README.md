@@ -10,7 +10,7 @@ A living map of the economy that anyone can explore, click and ask about. It loo
 
 ## Explore the US economy
 
-Use Node 22 or 24 and pnpm 10. Run `pnpm install --frozen-lockfile` then `pnpm dev`. The December 2026 edition runs from checked-in data and local images without keys. Start with national payrolls, unemployment, real GDP, consumer prices and hourly pay before inflation. Search “GDP”, “CPI-U” or “hourly earnings” for US sources. The map continues to show payroll growth. Select a state or DC on the map or in the searchable list to open a profile. Try “Indiana”, “Lynnwood Link” or “Ohio vs Michigan rent”. Choose Compare to add another place to the selected measure.
+Use Node 22 or 24 and pnpm 10. Run `pnpm install --frozen-lockfile` then `pnpm dev`. The December 2026 edition runs from checked-in data and local images without keys. Start with national payrolls, unemployment, real GDP, consumer prices and hourly pay before inflation. Search “GDP”, “CPI-U” or “hourly earnings” for US sources. The map starts with payroll job growth. Select Real GDP growth to update the map and state list together. Select a state or DC on the map or in the searchable list to open a profile. Try “Indiana”, “Lynnwood Link” or “Ohio vs Michigan rent”. Choose Compare to add another place to the selected measure.
 
 Run `pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build` before review. See [snapshot notes](data/README.md) for sources and coverage.
 
@@ -21,6 +21,7 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 | Fragment | Expected result |
 | --- | --- |
 | `#2026-12-r2/US/profile/Trends/jobs` | National update, annual payroll growth map and state directory |
+| `#2026-12-r2/US/profile/Trends/jobs?map=gdp` | Map and state directory showing real GDP growth from Q3 2025 to Q3 2026 |
 | `#2026-12-r2/US/profile/Trends/jobs?indicator=gdp` | Real output growth and current-dollar size. Use `indicator=cpi` or `indicator=earnings` for prices or pay. |
 | `#2026-12-r2/IN/profile/Trends/jobs` | Indiana labor, GDP, leading industries, household figures and Kokomo story |
 | `#2026-12-r2/IN/profile/Trends/jobs?output` | Open Indiana’s GDP, seven-year growth history and industry output. Also available by searching “Indiana GDP”. |

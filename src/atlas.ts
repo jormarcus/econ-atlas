@@ -365,6 +365,7 @@ export const indicatorLabels = {
 
 export type View = {
   indicator?: Indicator;
+  map?: "gdp";
   output?: true;
   single?: true;
   edition?: Edition;
@@ -398,6 +399,10 @@ export function compare(view: View, peer: string): View {
   return { ...opening(view.edition), a: view.a, b: peer, tab: view.tab, id: view.id };
 }
 
+export function supportsMapLayers(view: Pick<View, "a" | "single" | "edition">) {
+  return view.single === true && view.a === "US" && view.edition === review;
+}
+
 const datedPath = /^#(\d{4}-\d{2}(?:-[a-z0-9-]+)?)(?:\/|$)/i;
 export function unavailableEdition(hash: string) {
   const requested = datedPath.exec(hash.split("?")[0])?.[1];
@@ -422,9 +427,10 @@ export function link(v: View) {
   const story = storyInView(v);
   if (story) path.push(story);
   const profile = v.edition === review && (v.single || v.a === "US" || v.b === "US");
-  const national = v.single && v.a === "US" && v.edition === review;
+  const national = supportsMapLayers(v);
   const detail = [
     national && !v.ranking && v.indicator && "indicator=" + v.indicator,
+    national && v.map === "gdp" && "map=gdp",
     v.single && v.a !== "US" && v.edition === review && !v.ranking && v.output && "output",
     v.ranking,
     v.sources && "sources",
@@ -450,7 +456,8 @@ export function parse(hash: string): View {
   )
     return opening(date);
   const options = detail.split("&");
-  const indicator = single && a === "US" && date === review
+  const national = supportsMapLayers({ a, single: single || undefined, edition: date });
+  const indicator = national
     ? indicators.find((key) => options.includes("indicator=" + key))
     : undefined;
   const ranking = options.find(
@@ -465,6 +472,7 @@ export function parse(hash: string): View {
     ...(date === review && (single || a === "US" || b === "US") && options.includes("industry")
       ? { industry: true } : {}),
     ...(indicator && !ranking && { indicator }),
+    ...(national && options.includes("map=gdp") && { map: "gdp" }),
     ...(single && a !== "US" && date === review && !ranking && options.includes("output")
       ? { output: true } : {}),
     ...(options.includes("sources") && { sources: true }),
