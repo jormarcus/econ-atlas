@@ -136,7 +136,7 @@ export function MapPanel({
                   onChange={(event) => go({ ...view, map: event.target.value === "gdp" ? "gdp" : undefined, gdpYear: undefined })}
                 >
                   <option value="jobs">Job growth</option>
-                  <option value="gdp">Real GDP growth</option>
+                  <option value="gdp">GDP growth</option>
                 </select>
               </label>
               {layer.gdp && (
@@ -678,8 +678,12 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   const storyState = projectFor(view.story, view.edition)?.state;
   useEffect(() => {
     function restore() {
+      const next = parse(location.hash);
+      if (supportsMapLayers(next) && !next.map && document.activeElement?.id === "map-year") {
+        document.getElementById("map-layer")?.focus({ preventScroll: true });
+      }
       setUnavailable(unavailableEdition(location.hash));
-      setView(parse(location.hash));
+      setView(next);
     }
     restore();
     window.addEventListener("hashchange", restore);
