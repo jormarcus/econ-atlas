@@ -71,3 +71,9 @@ The December r2 snapshot covers the US, all states and DC. No aggregate search r
 ### 2026-12-28 · Plan 005 approved for implementation
 
 Jordan approved [Plan 005](../plans/active/005_us-overview.plan.md). Accept the first release when the national labor summary reproduces the dated inputs, map and list agree for all states and DC, each profile opens directly, and search, stories and dated comparisons pass the plan's navigation and accessibility checks. Retain the review date and reversal conditions above. No new reader or search evidence is available. Approval covers implementation only. Jordan retains merge and release decisions.
+
+### 2026-12-29 · National indicators
+
+Jordan approved merging the first release and starting Phase 2 of [Plan 005](../plans/active/005_us-overview.plan.md). The first release merged in [PR #12](https://github.com/jormarcus/econ-atlas/pull/12) after independent review and browser checks. The next US opening should explain how output, consumer prices and pay changed alongside jobs and unemployment. Keep the state map on payroll growth. No new reader or aggregate search evidence is available.
+
+Accept when a reader can see each period, open the underlying agency evidence and distinguish real output growth from current-dollar size and pre-inflation pay from purchasing power. Verify same-quarter annual GDP growth, twelve-month national CPI-U and private payroll hourly earnings against dated releases. Preserve the original December edition and existing comparison links. Withhold unsupported figures and keep the verified opening if a release fails checks. Review unaided interpretation and source discovery by 2027-01-25, recording attempts and successes if available. Hold defaults without evidence.
