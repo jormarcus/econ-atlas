@@ -1020,7 +1020,7 @@ h1 {
   height: 100%;
   background: #1658c7;
 }
-.state-growth-history {
+.gdp-growth-history {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
   gap: 1rem 2.5rem;
@@ -1028,24 +1028,24 @@ h1 {
   margin-top: 1.15rem;
   padding-top: 1rem;
 }
-.state-growth-history h3 {
+.gdp-growth-history > div > :is(h2, h3) {
   font-size: 1.125rem;
   margin: 0;
 }
-.state-growth-history p {
+.gdp-growth-history p {
   color: #415a7b;
   font-size: 0.875rem;
   line-height: 1.5;
   margin: 0.35rem 0 0;
 }
-.state-growth-list {
+.gdp-growth-list {
   display: grid;
   gap: 0.35rem;
   list-style: none;
   margin: 0.25rem 0 0;
   padding: 0;
 }
-.state-growth-row {
+.gdp-growth-row {
   display: grid;
   grid-template-columns: 4.75em minmax(0, 1fr) 4em;
   align-items: center;
@@ -1053,42 +1053,42 @@ h1 {
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
-.state-growth-row strong {
+.gdp-growth-row strong {
   text-align: right;
 }
-.state-growth-row[aria-current="true"] {
+.gdp-growth-row[aria-current="true"] {
   background: #e2edfc;
   border-radius: 4px;
 }
-.state-growth-axis {
+.gdp-growth-axis {
   color: #415a7b;
 }
-.state-growth-axis > div {
+.gdp-growth-axis > div {
   display: flex;
   grid-column: 2;
   justify-content: space-between;
 }
-.state-growth-track {
+.gdp-growth-track {
   position: relative;
   height: 0.75rem;
   background: #eef3fa;
 }
-.state-growth-track::before {
+.gdp-growth-track::before {
   position: absolute;
   inset: 0 auto 0 50%;
   width: 1px;
   background: #577294;
   content: "";
 }
-.state-growth-track > span {
+.gdp-growth-track > span {
   position: absolute;
   height: 100%;
 }
-.state-growth-loss {
+.gdp-growth-loss {
   right: 50%;
   background: #a2472c;
 }
-.state-growth-gain {
+.gdp-growth-gain {
   left: 50%;
   background: #1658c7;
 }
@@ -1112,19 +1112,19 @@ h1 {
 }
 @media (max-width: 850px) {
   .state-output-grid,
-  .state-growth-history {
+  .gdp-growth-history {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 36rem) {
-  .state-growth-row {
+  .gdp-growth-row {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  .state-growth-track {
+  .gdp-growth-track {
     grid-column: 1 / -1;
     grid-row: 2;
   }
-  .state-growth-axis > div {
+  .gdp-growth-axis > div {
     grid-column: 1 / -1;
   }
 }
