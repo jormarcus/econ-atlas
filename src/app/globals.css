@@ -845,6 +845,11 @@ h1 {
   margin: 12px 0 30px;
   align-items: flex-start;
 }
+.overview .story-collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: stretch;
+}
 .overview .story {
   padding: 14px;
 }
@@ -859,6 +864,10 @@ h1 {
 }
 .overview .story .action {
   display: block;
+}
+.overview .story .project-profile {
+  border: 0;
+  padding-left: 0;
 }
 .home,
 .overview .action,

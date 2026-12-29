@@ -6,6 +6,7 @@ import regions from "../regions.json";
 import {
   places,
   projects,
+  projectFor,
   format,
   value,
   states,
@@ -261,20 +262,18 @@ export function MapPanel({
 function Stories({ view, go }: { view: View; go: (v: View) => void }) {
   const { a, b, story, edition } = view;
   const profile = a === "US" || b === "US";
-  const cards = view.single
-    ? a === "US"
-      ? ["WA", "IN"]
-      : projects[a]
-        ? [a]
-        : []
-    : [a, b].filter((k) => !profile || projects[k]);
+  const national = view.single && a === "US";
+  const expandedCoverage = national && edition === review;
+  const featured = expandedCoverage ? ["WA", ...Object.keys(projects).filter((code) => code !== "WA")] : ["WA", "IN"];
+  const candidates = national ? featured : view.single ? [a] : [a, b];
+  const cards = candidates.filter((code) => (!view.single && !profile) || projectFor(code, edition));
   return (
     cards.length > 0 && (
       <>
-        <small>Selected stories</small>
-        <div className="stories">
+        {expandedCoverage ? <h2>Selected initiatives</h2> : <small>Selected stories</small>}
+        <div className={expandedCoverage ? "stories story-collection" : "stories"}>
           {cards.map((k) => {
-            const p = projects[k];
+            const p = projectFor(k, edition);
             if (!p)
               return (
                 <div key={k} className="story">
@@ -304,24 +303,20 @@ function Stories({ view, go }: { view: View; go: (v: View) => void }) {
             return (
               <div key={k} className="story">
                 <button
+                  id={"story-" + k}
                   className="line"
                   aria-expanded={story === k}
+                  aria-controls={story === k ? "timeline-" + k : undefined}
                   onClick={() => go({ ...view, story: story === k ? "" : k })}
                 >
-                  <Image
-                    alt=""
-                    unoptimized
-                    src={"/" + k + ".jpg"}
-                    width={83}
-                    height={75}
-                  />
+                  {p.image && <Image alt="" unoptimized src={p.image} width={83} height={75} />}
                   <span>
-                    <small>{p.city}</small>
+                    <small>{p.city}{p.status && " · " + p.status}</small>
                     {p.name} {story === k ? "−" : <ExternalArrow />}
                   </span>
                 </button>
                 {story === k && (
-                  <div>
+                  <div id={"timeline-" + k}>
                     <p>
                       <strong>{p.q}</strong> {p.body}
                     </p>
@@ -330,25 +325,29 @@ function Stories({ view, go }: { view: View; go: (v: View) => void }) {
                         {date} · {t} <ExternalArrow />
                       </a>
                     ))}
-                    <p>
-                      {p.note} These milestones do not establish spending,
-                      construction completion or statewide job effects.
-                    </p>
+                    <p>{p.note}</p>
                     <button
                       className="action"
                       onClick={() => go({ ...view, story: "" })}
                     >
                       Close timeline
                     </button>
-                    <button
-                      className="action"
-                      onClick={() =>
-                        go({ ...opening(edition), a: k, b: "US", id: "income" })
-                      }
-                    >
-                      Explore {places[k].name} vs the US →
-                    </button>
-                    <p>Illustration · Reviewed {p.reviewed}</p>
+                    {view.single && a !== k && (
+                      <a className="project-profile" href={link(placeView(k, edition))}>
+                        Open {places[k].name} profile →
+                      </a>
+                    )}
+                    {!view.single && (
+                      <button
+                        className="action"
+                        onClick={() =>
+                          go({ ...opening(edition), a: k, b: "US", id: "income" })
+                        }
+                      >
+                        Explore {places[k].name} vs the US →
+                      </button>
+                    )}
+                    <p>{p.image && "Illustration · "}Reviewed <time dateTime={p.reviewed}>{p.reviewed}</time></p>
                   </div>
                 )}
               </div>
@@ -622,7 +621,12 @@ function focusDetail(id: string, block: ScrollLogicalPosition) {
 export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [view, setView] = useState(() => placeView());
   const fromMeasures = useRef(false);
+  const openedStory = useRef<{ code: string; origin: string } | null>(null);
   const [unavailable, setUnavailable] = useState("");
+  const storyOrigin = [
+    view.edition, view.single, view.a, view.b, view.tab, view.id,
+    view.indicator, view.output, view.ranking,
+  ].join("/");
   useEffect(() => {
     function restore() {
       setUnavailable(unavailableEdition(location.hash));
@@ -635,13 +639,14 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   useEffect(() => {
     const keepDetail = fromMeasures.current;
     fromMeasures.current = false;
+    const previousStory = openedStory.current;
+    openedStory.current = view.story ? { code: view.story, origin: storyOrigin } : null;
     if (unavailable) return;
-    if (view.story)
-      document
-        .querySelector(".story [aria-expanded=true]")
-        ?.closest(".story")
-        ?.scrollIntoView({ block: "nearest" });
-    else if (view.single && view.ranking) {
+    if (view.story) {
+      focusDetail("story-" + view.story, "nearest");
+    } else if (previousStory?.origin === storyOrigin) {
+      focusDetail("story-" + previousStory.code, "nearest");
+    } else if (view.single && view.ranking) {
       const board = document.getElementById("board");
       board?.querySelector("button")?.focus({ preventScroll: true });
       board?.scrollIntoView({ block: "start" });
@@ -658,19 +663,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
         .querySelector("#rank-summary")
         ?.scrollIntoView({ block: "nearest" });
     else if (view.single) window.scrollTo(0, 0);
-  }, [
-    view.a,
-    view.b,
-    view.single,
-    view.tab,
-    view.id,
-    view.indicator,
-    view.output,
-    view.story,
-    view.ranking,
-    view.edition,
-    unavailable,
-  ]);
+  }, [view.single, view.indicator, view.output, view.id, view.story, view.ranking, storyOrigin, unavailable]);
   function go(next: View) {
     if (view.single && !next.single) window.scrollTo(0, 0);
     location.hash = link(next);
@@ -679,7 +672,13 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   }
   function searchGo(next: View) {
     go(next);
-    if (next.story || next.ranking) return;
+    if (next.story) {
+      if (next.story === view.story && next.a === view.a) {
+        focusDetail("story-" + next.story, "nearest");
+      }
+      return;
+    }
+    if (next.ranking) return;
     // An already selected detail may not trigger the hash navigation effect.
     if (next.output && view.output && next.a === view.a) {
       focusDetail("state-output", "start");
