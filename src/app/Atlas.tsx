@@ -621,7 +621,7 @@ function focusDetail(id: string, block: ScrollLogicalPosition) {
 export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [view, setView] = useState(() => placeView());
   const fromMeasures = useRef(false);
-  const openedStory = useRef<{ code: string; origin: string } | null>(null);
+  const openedStory = useRef<{ code: string; origin: string; fromNational: boolean } | null>(null);
   const [unavailable, setUnavailable] = useState("");
   const storyOrigin = [
     view.edition, view.single, view.a, view.b, view.tab, view.id,
@@ -640,13 +640,15 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     const keepDetail = fromMeasures.current;
     fromMeasures.current = false;
     const previousStory = openedStory.current;
-    openedStory.current = view.story ? { code: view.story, origin: storyOrigin } : null;
+    openedStory.current = view.story
+      ? { code: view.story, origin: storyOrigin, fromNational: view.single === true && view.a === "US" }
+      : null;
     if (unavailable) return;
     if (view.story) {
       focusDetail("story-" + view.story, "nearest");
     } else if (previousStory?.origin === storyOrigin) {
       focusDetail("story-" + previousStory.code, "nearest");
-    } else if (view.single && previousStory?.code === view.a) {
+    } else if (view.single && previousStory?.fromNational && previousStory.code === view.a) {
       focusDetail("place-heading", "start");
     } else if (view.single && view.ranking) {
       const board = document.getElementById("board");
@@ -673,6 +675,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     setView(next);
   }
   function searchGo(next: View) {
+    if (!next.story) openedStory.current = null;
     go(next);
     if (next.story) {
       if (next.story === view.story && next.a === view.a) {
