@@ -458,6 +458,9 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
   );
   const sorted = ranks(id, edition);
   const source = m.source + " · " + m.year + " · " + m.note;
+  const trendsNote = edition === review
+    ? "Unemployment rate bars show November levels. Change bars extend left for declines and right for gains."
+    : "Bars extend left for declines and right for gains.";
   const display = (k: string, row: string) =>
     format(row, value(k, row, edition), false, edition);
   function select(t: string, row: string) {
@@ -469,7 +472,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
       ...[a, b].map((c) => Math.abs(value(c, row, edition)) || 0),
       0.0001,
     );
-    const diverging = tab === "Trends";
+    const diverging = tab === "Trends" && row !== "unemploymentCurrent";
     const width = (Math.abs(x) / scale) * (diverging ? 50 : 100);
     return (
       <b>
@@ -549,7 +552,7 @@ function Comparison({ view, go }: { view: View; go: (next: View) => void }) {
         {id === "rent"
           ? source
           : tab === "Trends"
-            ? "Bars extend left for declines and right for gains."
+            ? trendsNote
             : "Each row compares the two places on its own scale."}
       </p>
       {profile && tab !== "Trends" && (
