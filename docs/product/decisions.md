@@ -156,3 +156,9 @@ Accept when all 50 states and DC match the pinned estimates and margins, links o
 Jordan asked to continue after merging [PR #27](https://github.com/jormarcus/econ-atlas/pull/27). Add a monthly rent layer alongside rent burden. Use 2025 ACS B25064 median gross rent, including tenant-paid utilities. Put dollar estimates and the published 90% margins of error in the directory. Keep job growth as the default. There are no new reader or search observations.
 
 Accept when the map, directory and Housing detail agree for all 50 states and DC. Verify that switching between the rent layers updates the units and source, links restore each layer and Back returns to the map selector. Check keyboard access, narrow layouts and doubled text. Preserve previous editions and the existing layers. Keep the verified figures if a future ACS vintage fails the coverage or margin checks.
+
+### 2027-01-01 · Explore unemployment rates on the national map
+
+Jordan asked to continue after merging [PR #29](https://github.com/jormarcus/econ-atlas/pull/29). Add a layer for the seasonally adjusted November 2026 unemployment rate using the pinned BLS state figures. Show the national BLS rate for the same month as a reference. Label preliminary state and DC estimates. Keep job growth as the default and keep the rate level separate from its year-over-year change. There are no new reader or search observations.
+
+Accept when the map, directory and labor profile agree for all 50 states and DC, the reference matches the pinned national rate, and each map link opens the corresponding state’s unemployment rate. Verify share links, reload, Back, keyboard focus, narrow layouts and doubled text. Preserve earlier editions and other layers. Retain the verified rates if a later BLS release lacks comparable coverage.
