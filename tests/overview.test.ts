@@ -241,6 +241,39 @@ test("industry links default to manufacturing and stay in supported views", () =
   }
 });
 
+test("the rent burden layer shows all 51 ACS estimates and links to Housing", () => {
+  const view: View = { ...root, map: "burden" };
+  const layer = mapLayer(view);
+  const map = renderToStaticMarkup(React.createElement(MapPanel, { view, go: () => {} }));
+  const list = renderToStaticMarkup(React.createElement(Directory, { view }));
+  assert.equal(link(view), "#2026-12-r2/US/profile/Trends/jobs?map=burden");
+  assert.deepEqual(parse(link(view)), view);
+  assert.deepEqual(parse(link({ ...view, indicator: "gdp" })), { ...view, indicator: "gdp" });
+  assert.match(map, /Rent share of household income · 2025/);
+  assert.match(map, /Census ACS · B25071/);
+  assert.match(map, /90% margins of error in percentage points/);
+  assert.doesNotMatch(map, /GDP year|Preliminary/);
+  for (const code of states) {
+    const { burden, burdenError } = snapshot.places[code as keyof typeof snapshot.places];
+    const target = { ...placeView(code), tab: "Housing", id: "burden" };
+    const percent = `${burden.toFixed(1)}%`;
+    assert.equal(layer.rateFor(code), burden);
+    assert.equal(layer.reading(code), percent);
+    assert.deepEqual(layer.destination(code), target);
+    assert.deepEqual(parse(link(target)), target);
+    assert.ok(map.includes(`fill="${layer.fill(burden)}"><title>${places[code].name} · ${percent}</title>`), code);
+    assert.ok(list.includes(`<a href="${link(target)}"><span>${places[code].name}</span><span class="rent-reading"><b>${percent}</b><span>±${burdenError.toFixed(1)} pp</span>`), code);
+  }
+  for (const threshold of [26, 28, 30, 32]) {
+    assert.notEqual(layer.fill(threshold - 0.1), layer.fill(threshold));
+  }
+  assert.equal(layer.fill(NaN), "url(#missing)");
+  for (const other of [placeView("US", edition), placeView("WA"), compare(root, "WA")]) {
+    assert.equal(link({ ...other, map: "burden" }), link(other));
+    assert.deepEqual(parse(link(other) + "?map=burden"), other);
+  }
+});
+
 test("missing, unchanged and declining payrolls retain direct profiles", () => {
   const row = catalog(review).places.DC;
   const prior = row.jobsPrior;

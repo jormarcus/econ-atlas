@@ -2,6 +2,7 @@ import { useState } from "react";
 import nationalHistory from "../../data/national/2026-12-29/gdp-history.json";
 import {
   catalog,
+  format,
   laborSources,
   link,
   places,
@@ -36,47 +37,62 @@ export function shade(rate: number, band = 0.6) {
 }
 
 const industryBands = [
-  { start: 0, label: "Under 2%", color: "#e0f3f7" },
-  { start: 2, label: "2–<5%", color: "#a0d9eb" },
-  { start: 5, label: "5–<10%", color: "#509cda" },
-  { start: 10, label: "10–<20%", color: "#205db7" },
-  { start: 20, label: "20% and up", color: "#092c6f" },
+  { start: 0, label: "Under 2%" },
+  { start: 2, label: "2–<5%" },
+  { start: 5, label: "5–<10%" },
+  { start: 10, label: "10–<20%" },
+  { start: 20, label: "20% and up" },
 ];
+const rentBands = [
+  { start: 0, label: "Under 26%" },
+  { start: 26, label: "26–<28%" },
+  { start: 28, label: "28–<30%" },
+  { start: 30, label: "30–<32%" },
+  { start: 32, label: "32% and up" },
+];
+const shareColors = ["#e0f3f7", "#a0d9eb", "#509cda", "#205db7", "#092c6f"];
 
 export function mapLayer(view: View) {
   const map = supportsMapLayers(view) ? view.map : undefined;
   const gdp = map === "gdp";
+  const rent = map === "burden";
   const sector = map === "industry" ? view.sector ?? defaultGDPSector : undefined;
+  const bands = rent ? rentBands : sector ? industryBands : undefined;
   const year = isHistoricalGDPYear(view.gdpYear) ? view.gdpYear : latestGDPYear;
   const yearIndex = gdpYears.indexOf(year);
   const rateFor = (code: string) => {
     if (sector) return industryGDPShare(code, sector) ?? NaN;
+    if (rent) return value(code, "burden", view.edition);
     if (gdp) return gdpHistory[code]?.[yearIndex] ?? NaN;
     return value(code, "jobs", view.edition);
   };
-  const jobMeasure = catalog(view.edition).measures.jobs;
+  const { jobs: jobMeasure, burden: rentMeasure } = catalog(view.edition).measures;
   return {
     gdp,
+    rent,
     sector,
+    bands,
     year,
     fill: (rate: number) => {
       if (!Number.isFinite(rate)) return "url(#missing)";
-      if (sector) return industryBands.findLast(({ start }) => rate >= start)?.color ?? industryBands[0].color;
+      if (bands) return shareColors[Math.max(0, bands.findLastIndex(({ start }) => rate >= start))];
       if (!gdp) return shade(rate);
       if (rate <= -6) return "#852f1d";
       if (rate >= 6) return "#092c6f";
       return shade(rate, 1.5);
     },
-    label: sector ? gdpSectorNames[sector] : gdp ? "Real GDP growth" : "Nonfarm payroll growth",
-    period: sector ? release.quarter : gdp ? `Q3 ${year - 1} – Q3 ${year}` : view.edition === review ? "Nov 2025 – Nov 2026" : "Oct 2025 – Oct 2026",
-    source: sector || gdp ? release.url : jobMeasure.url,
+    label: rent ? "Rent share of household income" : sector ? gdpSectorNames[sector] : gdp ? "Real GDP growth" : "Nonfarm payroll growth",
+    period: rent ? rentMeasure.year : sector ? release.quarter : gdp ? `Q3 ${year - 1} – Q3 ${year}` : view.edition === review ? "Nov 2025 – Nov 2026" : "Oct 2025 – Oct 2026",
+    source: rent ? rentMeasure.url : sector || gdp ? release.url : jobMeasure.url,
     rateFor,
     reading: (code: string) => {
       if (sector) return stateGDP[code] ? formatGDPShare(rateFor(code)) : "Unavailable";
+      if (rent) return format("burden", rateFor(code), false, view.edition);
       return gdp ? formatRealGrowth(rateFor(code)) : growth(code, view.edition);
     },
     destination: (code: string): View => ({
       ...placeView(code, view.edition),
+      ...(rent && { tab: "Housing", id: "burden" }),
       ...(gdp && { output: true }),
       ...(sector && { output: true, sector }),
       ...(gdp && year !== latestGDPYear && { gdpYear: year }),
@@ -241,12 +257,20 @@ export function Directory({ view }: { view: View }) {
       />
       <small>{layer.label} · {layer.sector && "Share of GDP · "}{layer.period}</small>
       <div className="stateList">
-        {matches.map((k) => (
-          <a href={link(layer.destination(k))} key={k}>
-            <span>{places[k].name}</span>
-            <b>{layer.reading(k)}</b> ›
-          </a>
-        ))}
+        {matches.map((k) => {
+          const margin = layer.rent ? value(k, "burdenError", view.edition) : NaN;
+          return (
+            <a href={link(layer.destination(k))} key={k}>
+              <span>{places[k].name}</span>
+              {layer.rent ? (
+                <span className="rent-reading">
+                  <b>{layer.reading(k)}</b>
+                  <span>{Number.isFinite(margin) ? `±${margin.toFixed(1)} pp` : "Margin unavailable"}</span>
+                </span>
+              ) : <b>{layer.reading(k)}</b>} ›
+            </a>
+          );
+        })}
         {!matches.length && (
           <p role="status">No matches. Try a state name or DC.</p>
         )}
@@ -257,16 +281,19 @@ export function Directory({ view }: { view: View }) {
 
 export function Legend({ view }: { view: View }) {
   const layer = mapLayer(view);
-  if (layer.sector) {
+  if (layer.bands) {
     return (
-      <div className="legend industry-legend">
-        <strong>{layer.label} · Share of GDP · {layer.period}</strong>
-        <ul className="industry-bands" role="list">
-          {industryBands.map(({ label, color }) => (
-            <li key={label}><i style={{ background: color }} />{label}</li>
+      <div className="legend band-legend">
+        <strong>{layer.label} · {layer.sector && "Share of GDP · "}{layer.period}</strong>
+        <ul className="map-bands" role="list">
+          {layer.bands.map(({ start, label }) => (
+            <li key={label}><i style={{ background: layer.fill(start) }} />{label}</li>
           ))}
         </ul>
-        <p><i className="missing" /> Withheld by BEA · <a href={layer.source}>BEA state GDP</a></p>
+        <p><i className="missing" /> {layer.rent ? "Unavailable" : "Withheld by BEA"} ·{" "}
+          <a href={layer.source}>{layer.rent ? "Census ACS · B25071" : "BEA state GDP"}</a>
+        </p>
+        {layer.rent && <p>The list shows 90% margins of error in percentage points (pp). Estimates can overlap.</p>}
       </div>
     );
   }
