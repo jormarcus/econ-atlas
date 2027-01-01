@@ -58,3 +58,21 @@ test("GDP history renders exact dates and rates alongside the diverging bars", (
   assert.match(selected, /id="gdp-year-2020" aria-current="true" tabindex="-1"/);
   assert.equal(selected.match(/aria-current="true"/g)?.length, 1);
 });
+
+test("industry details distinguish withheld sectors from a published zero", () => {
+  Object.assign(globalThis, { React });
+  const render = (code: string) => renderToStaticMarkup(React.createElement(StateOutput, { code }));
+  const indiana = render("IN");
+  const district = render("DC");
+  const california = render("CA");
+  assert.match(indiana, /<details class="output-industries industry-breakdown"><summary>See the other 17 sectors/);
+  assert.match(indiana, /<span>Manufacturing<\/span><strong>25\.0%<\/strong>/);
+  assert.equal((california.match(/class="output-bar"/g) ?? []).length, 20);
+  assert.doesNotMatch(california, /Figures withheld by BEA/);
+  assert.equal((district.match(/class="output-bar"/g) ?? []).length, 6);
+  assert.match(district, /<span>Mining, quarrying, and oil and gas extraction<\/span><strong>0\.0%<\/strong>/);
+  const withheld = district.match(/<div class="withheld-industries">.*?<\/div>/)?.[0];
+  assert.match(withheld ?? "", /<h3>Figures withheld by BEA<\/h3>/);
+  assert.equal((withheld?.match(/<li>/g) ?? []).length, 14);
+  assert.match(withheld ?? "", /<li>Manufacturing<\/li>/);
+});

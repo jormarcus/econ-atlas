@@ -1,7 +1,10 @@
 import GDPHistory from "./GDPHistory";
+import industryBreakdown from "../../data/state-gdp/2026-12-23/industry-breakdown.json";
 import { places } from "../atlas";
 import { formatRealGrowth, gdpHistory, gdpYears, release, sectorCount, stateGDP } from "../state-gdp";
 
+type IndustryShare = { name: string; share: number };
+const breakdowns: Partial<Record<string, { industries: IndustryShare[]; withheld: string[] }>> = industryBreakdown;
 const decimal = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const published = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
@@ -14,9 +17,25 @@ function economySize(millions: number) {
     : `$${decimal.format(millions / 1_000)} billion`;
 }
 
+function IndustryShares({ industries, label }: { industries: IndustryShare[]; label: string }) {
+  return (
+    <ol aria-label={label} role="list">
+      {industries.map(({ name, share }) => (
+        <li key={name}>
+          <div><span>{name}</span><strong>{decimal.format(share)}%</strong></div>
+          <span className="output-bar" aria-hidden="true">
+            <span style={{ width: `${Math.max(0, Math.min(share, 100))}%` }} />
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function StateOutput({ code, gdpYear }: { code: string; gdpYear?: number }) {
   const stats = stateGDP[code];
   const rates = gdpHistory[code];
+  const breakdown = breakdowns[code];
   return (
     <section className="state-output" aria-labelledby="state-output">
       <h2 id="state-output" tabIndex={-1}>Economic output in {places[code].name}</h2>
@@ -38,21 +57,25 @@ export default function StateOutput({ code, gdpYear }: { code: string; gdpYear?:
             <h3>Largest disclosed industries</h3>
             <p>Share of GDP in {release.quarter}</p>
             {stats.industries.length ? (
-              <ol role="list">
-                {stats.industries.map(({name, share}) => (
-                  <li key={name}>
-                    <div><span>{name}</span><strong>{decimal.format(share)}%</strong></div>
-                    <span className="output-bar" aria-hidden="true">
-                      <span style={{ width: `${Math.max(0, Math.min(share, 100))}%` }} />
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              <IndustryShares industries={stats.industries} label="Largest disclosed GDP shares" />
             ) : <p>Industry shares are unavailable for this quarter.</p>}
             {stats.withheld > 0 && <p>BEA withheld {stats.withheld} of {sectorCount} industry figures.</p>}
           </div>
         </div>
       ) : <p>GDP figures are unavailable for this place.</p>}
+      {stats && breakdown && (
+        <details className="output-industries industry-breakdown" key={code}>
+          <summary>See the other {sectorCount - stats.industries.length} sectors</summary>
+          <p>Share of current-dollar GDP in {release.quarter}. These shares measure output by industry.</p>
+          {breakdown.industries.length > 0 && <IndustryShares industries={breakdown.industries} label="Additional published GDP shares" />}
+          {breakdown.withheld.length > 0 && (
+            <div className="withheld-industries">
+              <h3>Figures withheld by BEA</h3>
+              <ul>{breakdown.withheld.map((name) => <li key={name}>{name}</li>)}</ul>
+            </div>
+          )}
+        </details>
+      )}
       {stats && rates && <GDPHistory heading="h3" years={gdpYears} rates={rates} selected={gdpYear} />}
       <details>
         <summary>Source and methods · BEA, <time dateTime={release.published}>{published}</time></summary>

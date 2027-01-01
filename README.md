@@ -25,7 +25,7 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 | `#2026-12-r2/US/profile/Trends/jobs?map=gdp&year=2020` | Explore a historical GDP year on the map. Selecting a state opens that year in its GDP history. |
 | `#2026-12-r2/US/profile/Trends/jobs?indicator=gdp` | US real GDP growth since Q3 2020 and current-dollar GDP size. Use `indicator=cpi` or `indicator=earnings` for prices or pay. |
 | `#2026-12-r2/IN/profile/Trends/jobs` | Indiana labor, GDP, leading industries, household figures and Kokomo story |
-| `#2026-12-r2/IN/profile/Trends/jobs?output` | Open Indiana’s GDP, seven-year growth history and industry output. Also available by searching “Indiana GDP”. |
+| `#2026-12-r2/IN/profile/Trends/jobs?output` | Open Indiana’s GDP, seven-year growth history and expandable breakdown of 20 industry sectors. Also available by searching “Indiana GDP”. |
 | `#2026-12-r2/US/profile/Trends/jobs/OH` | Open the Intel Ohio One timeline from the national overview. Search “Intel Ohio One”, “Vogtle” or “TSMC Arizona” for the new initiatives. |
 | `#2026-12-r2/WA/profile/Trends/jobs/east-link` | Open the East Link timeline on Washington’s profile. The Lynnwood Link timeline uses the existing `/WA` story segment. |
 | `#2026-12-r2/WA/IN/Overview/rent` | 2025 ACS rent and the separate caution about overlapping income shares |

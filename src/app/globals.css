@@ -1129,6 +1129,18 @@ h1 {
   margin: 0.5rem 0 0;
   line-height: 1.5;
 }
+.industry-breakdown > ol,
+.withheld-industries {
+  max-width: 48rem;
+}
+.withheld-industries {
+  margin-top: 1rem;
+}
+.withheld-industries ul {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.25rem;
+  line-height: 1.5;
+}
 .state-output h2 {
   scroll-margin-top: 1rem;
 }
