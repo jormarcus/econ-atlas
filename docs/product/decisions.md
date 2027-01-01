@@ -144,3 +144,9 @@ Accept when each profile accounts for all 20 sectors, Indiana manufacturing stil
 Jordan shared four frames of a federal spending animation and asked about state coverage. No reader study or aggregate search evidence supports changing the opening view. Jordan approved [Plan 006](../plans/active/006_spending-history.plan.md) for implementation. Start with a US overview link to the latest verified actual year, cents per dollar spent and a vertical history with optional playback. Check OMB coverage from 1940. Follow with separate state profiles once Census general spending reconciles across all 50 states. Explain DC separately.
 
 Require dated, reconciled totals, accessible year selection, a table and restorable links. Withhold unverified years and preserve the prior edition on refresh failure. At first reader review, revise the interaction or wording unless four of five readers can find a category in two years and distinguish spending shares from their personal tax payments.
+
+### 2027-01-01 · Explore industry shares on the national map
+
+Jordan asked to continue with the industry layer after merging [PR #24](https://github.com/jormarcus/econ-atlas/pull/24). Reuse the verified Q3 2026 BEA shares so readers can see where a given sector accounts for more of state GDP. Keep payroll growth as the default map and start the industry layer on manufacturing. Use the same share bands for every sector. There are no new reader or search observations.
+
+Accept when the map and directory agree for all 20 sectors across all 50 states and DC, withheld figures stay distinct from published zeroes, and selecting a place opens the matching row of its GDP breakdown. Verify sector links, Back, keyboard focus, and narrow layouts with enlarged text. Preserve the earlier edition, GDP growth years, and national indicator links. Retain the verified layer if a future release fails the sector coverage or denominator checks.

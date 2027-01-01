@@ -1,10 +1,10 @@
 import GDPHistory from "./GDPHistory";
-import industryBreakdown from "../../data/state-gdp/2026-12-23/industry-breakdown.json";
 import { places } from "../atlas";
-import { formatRealGrowth, gdpHistory, gdpYears, release, sectorCount, stateGDP } from "../state-gdp";
+import {
+  formatGDPShare, formatRealGrowth, gdpHistory, gdpIndustryBreakdowns, gdpSectorNames,
+  gdpYears, release, sectorCount, stateGDP, type GDPSector, type IndustryShare,
+} from "../state-gdp";
 
-type IndustryShare = { name: string; share: number };
-const breakdowns: Partial<Record<string, { industries: IndustryShare[]; withheld: string[] }>> = industryBreakdown;
 const decimal = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const published = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
@@ -17,12 +17,12 @@ function economySize(millions: number) {
     : `$${decimal.format(millions / 1_000)} billion`;
 }
 
-function IndustryShares({ industries, label }: { industries: IndustryShare[]; label: string }) {
+function IndustryShares({ industries, label, selected }: { industries: IndustryShare[]; label: string; selected?: string }) {
   return (
     <ol aria-label={label} role="list">
       {industries.map(({ name, share }) => (
-        <li key={name}>
-          <div><span>{name}</span><strong>{decimal.format(share)}%</strong></div>
+        <li key={name} {...(selected === name && { id: "state-output-sector", tabIndex: -1 })}>
+          <div><span>{name}</span><strong>{formatGDPShare(share)}</strong></div>
           <span className="output-bar" aria-hidden="true">
             <span style={{ width: `${Math.max(0, Math.min(share, 100))}%` }} />
           </span>
@@ -35,17 +35,20 @@ function IndustryShares({ industries, label }: { industries: IndustryShare[]; la
 export default function StateOutput({
   code,
   gdpYear,
+  sector,
   sectorsOpen,
   toggleSectors,
 }: {
   code: string;
   gdpYear?: number;
+  sector?: GDPSector;
   sectorsOpen?: boolean;
   toggleSectors: () => void;
 }) {
   const stats = stateGDP[code];
   const rates = gdpHistory[code];
-  const breakdown = breakdowns[code];
+  const breakdown = gdpIndustryBreakdowns[code];
+  const selected = sector ? gdpSectorNames[sector] : undefined;
   return (
     <section className="state-output" aria-labelledby="state-output">
       <h2 id="state-output" tabIndex={-1}>Economic output in {places[code].name}</h2>
@@ -67,7 +70,7 @@ export default function StateOutput({
             <h3>Largest disclosed industries</h3>
             <p>Share of GDP in {release.quarter}</p>
             {stats.industries.length ? (
-              <IndustryShares industries={stats.industries} label="Largest disclosed GDP shares" />
+              <IndustryShares industries={stats.industries} label="Largest disclosed GDP shares" selected={selected} />
             ) : <p>Industry shares are unavailable for this quarter.</p>}
             {stats.withheld > 0 && <p>BEA withheld {stats.withheld} of {sectorCount} industry figures.</p>}
           </div>
@@ -82,11 +85,15 @@ export default function StateOutput({
             {sectorsOpen ? "Hide" : "See"} the other {sectorCount - stats.industries.length} sectors
           </summary>
           <p>Share of current-dollar GDP in {release.quarter}. These shares measure output by industry.</p>
-          {breakdown.industries.length > 0 && <IndustryShares industries={breakdown.industries} label="Additional published GDP shares" />}
+          {breakdown.industries.length > 0 && <IndustryShares industries={breakdown.industries} label="Additional published GDP shares" selected={selected} />}
           {breakdown.withheld.length > 0 && (
             <div className="withheld-industries">
               <h3>Figures withheld by BEA</h3>
-              <ul>{breakdown.withheld.map((name) => <li key={name}>{name}</li>)}</ul>
+              <ul>{breakdown.withheld.map((name) => (
+                <li key={name} {...(selected === name && { id: "state-output-sector", tabIndex: -1 })}>
+                  {name}{selected === name && " · Withheld by BEA"}
+                </li>
+              ))}</ul>
             </div>
           )}
         </details>

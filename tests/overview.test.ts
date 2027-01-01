@@ -32,6 +32,8 @@ import { profileFor } from "../src/profile";
 import snapshot from "../data/2026-12-r2/snapshot.json";
 import gdp from "../data/state-gdp/2026-12-23/summary.json";
 import history from "../data/state-gdp/2026-12-23/growth-history.json";
+import breakdown from "../data/state-gdp/2026-12-23/industry-breakdown.json";
+import { gdpSectors } from "../src/state-gdp";
 
 Object.assign(globalThis, { React });
 const root = parse("");
@@ -194,6 +196,48 @@ test("GDP maps show the national reading and count growth across the 50 states a
   }
   for (const view of [root, placeView("US", edition), compare(root, "WA")]) {
     assert.doesNotMatch(panel(view), /gdp-map-summary/);
+  }
+});
+
+test("the industry map and directory show each sector's state GDP share or withheld status", () => {
+  for (const [sector, name] of gdpSectors) {
+    const view: View = { ...root, map: "industry", sector };
+    const map = renderToStaticMarkup(React.createElement(MapPanel, { view, go: () => {} }));
+    const list = renderToStaticMarkup(React.createElement(Directory, { view }));
+    const layer = mapLayer(view);
+    assert.deepEqual(parse(link(view)), view);
+    assert.match(map, /Share of GDP · Q3 2026/);
+    assert.doesNotMatch(map, /GDP year|gdp-map-summary/);
+    for (const code of Object.keys(gdp.places) as (keyof typeof gdp.places)[]) {
+      const values = [...gdp.places[code].industries, ...breakdown[code].industries];
+      const entry = values.find((row) => row.name === name);
+      const destination: View = { ...placeView(code), output: true, sector };
+      const reading = entry ? `${entry.share.toFixed(1)}%` : "Withheld";
+      assert.equal(entry === undefined, (breakdown[code].withheld as string[]).includes(name));
+      assert.equal(layer.rateFor(code), entry?.share ?? NaN);
+      assert.equal(layer.reading(code), reading);
+      assert.equal(layer.fill(layer.rateFor(code)) === "url(#missing)", !entry);
+      assert.deepEqual(layer.destination(code), destination);
+      assert.deepEqual(parse(link(destination)), destination);
+      assert.ok(map.includes(`<title>${places[code].name} · ${reading}</title>`), `${code} ${sector}`);
+      assert.ok(list.includes(`href="${link(destination).replaceAll("&", "&amp;")}"><span>${places[code].name}</span><b>${reading}</b>`));
+    }
+  }
+});
+
+test("industry links default to manufacturing and stay in supported views", () => {
+  const manufacturing = parse(link(root) + "?map=industry&sector=unsupported&year=2020");
+  assert.deepEqual(manufacturing, { ...root, map: "industry", sector: "31-33" });
+  const layer = mapLayer(manufacturing);
+  assert.equal(layer.reading("IN"), "25.0%");
+  assert.equal(layer.reading("DC"), "Withheld");
+  assert.equal(mapLayer({ ...manufacturing, sector: "21" }).reading("DC"), "0.0%");
+  assert.equal(layer.fill(0), layer.fill(1.9));
+  for (const threshold of [2, 5, 10, 20]) {
+    assert.notEqual(layer.fill(threshold - 0.1), layer.fill(threshold));
+  }
+  for (const view of [placeView("US", edition), placeView("WA"), compare(root, "WA")]) {
+    assert.deepEqual(parse(link(view) + "?map=industry&sector=21"), view);
   }
 });
 
