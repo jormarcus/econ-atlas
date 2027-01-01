@@ -776,6 +776,28 @@ h1 {
   background: #f6faff;
   font-size: 1rem;
 }
+.gdp-map-summary {
+  margin: 0.85rem 0 1.3rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #c5d8ee;
+  border-radius: 12px;
+  background: #ffffff80;
+  text-align: left;
+}
+.gdp-map-summary p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.gdp-map-summary p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.65rem;
+  margin-bottom: 0.2rem;
+}
+.gdp-map-summary span {
+  color: #415a7b;
+}
 .explorer #map {
   margin: -2% -4% -3%;
   width: 108%;

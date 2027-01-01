@@ -126,3 +126,9 @@ Accept when the map, list, and state history agree for every place and year. A d
 Jordan asked to continue after the GDP year selector. Add the seven Q3 year-over-year growth readings for the US within the national GDP detail. Use BEA's national A191RX series from the December 23 third estimate. The two latest levels in the download match the saved national extract. Use the existing zero-centered chart and scale so the bars read consistently between the national detail and individual profiles.
 
 Accept when Q3 2020–2026 reproduce from the saved national source rows and the last value matches the +2.3% headline. Keep the nominal GDP figure and source links visible. Verify keyboard, narrow layouts and enlarged text, and confirm that the GDP detail and a historical map year can be restored together. Keep the chart inside GDP details so the national opening remains compact. Recheck the series at the next BEA release and retain the dated detail if the endpoints fail verification.
+
+### 2026-12-29 · National context on the GDP map
+
+Jordan asked to continue after US GDP history. Show the US growth rate for the selected map year and summarize how many of the 50 states and DC grew, declined, or rounded to zero. Use the verified national series for the US rate and count the displayed state readings for the same period. This gives the map a national reference and a way to read the states as a group without choosing peers. There are no new reader or search observations.
+
+Accept when each year matches the national history and all 51 state and DC entries are accounted for. Confirm Q3 2020 shows US growth of −1.4% with 15 growing, 35 declining and one rounding to zero. Keep the existing layer defaults and links. Test the year selector, enlarged text and keyboard updates. Retain the verified edition if the periods diverge on refresh. Recheck at the next BEA release.

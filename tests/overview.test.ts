@@ -177,6 +177,26 @@ test("GDP map years use the same color thresholds and unsupported years fall bac
   }
 });
 
+test("GDP maps show the national reading and count growth across the 50 states and DC", () => {
+  const panel = (view: View) => renderToStaticMarkup(React.createElement(MapPanel, { view, go: () => {} }));
+  for (const [year, rate, outcomes] of [
+    [2020, "-1.4%", "15 grew, 35 declined, and 1 showed 0.0% growth"],
+    [2021, "+5.3%", "51 grew and 0 declined"],
+    [2022, "+2.2%", "45 grew and 6 declined"],
+    [2023, "+3.2%", "50 grew and 1 declined"],
+    [2024, "+2.9%", "50 grew and 1 declined"],
+    [2025, "+2.6%", "48 grew and 3 declined"],
+    [2026, "+2.3%", "49 grew and 2 declined"],
+  ] as const) {
+    const html = panel({ ...root, map: "gdp", gdpYear: year });
+    assert.ok(html.includes(`<strong>US real GDP ${rate}</strong> <span>Q3 ${year - 1} – Q3 ${year}</span>`));
+    assert.ok(html.includes(`Across the 50 states and DC, ${outcomes}.`));
+  }
+  for (const view of [root, placeView("US", edition), compare(root, "WA")]) {
+    assert.doesNotMatch(panel(view), /gdp-map-summary/);
+  }
+});
+
 test("missing, unchanged and declining payrolls retain direct profiles", () => {
   const row = catalog(review).places.DC;
   const prior = row.jobsPrior;

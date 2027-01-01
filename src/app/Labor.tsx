@@ -1,4 +1,5 @@
 import { useState } from "react";
+import nationalHistory from "../../data/national/2026-12-29/gdp-history.json";
 import {
   catalog,
   laborSources,
@@ -59,6 +60,27 @@ export function mapLayer(view: View) {
       ...(gdp && year !== latestGDPYear && { gdpYear: year }),
     }),
   };
+}
+
+const growthOutcomes = new Intl.ListFormat("en-US", { type: "conjunction" });
+
+export function GDPMapSummary({ layer }: { layer: ReturnType<typeof mapLayer> }) {
+  const nationalRate = nationalHistory.rates[nationalHistory.years.indexOf(layer.year)];
+  const rates = states.map(layer.rateFor).filter(Number.isFinite);
+  const grew = rates.filter((rate) => rate > 0).length;
+  const declined = rates.filter((rate) => rate < 0).length;
+  const flat = rates.length - grew - declined;
+  const unavailable = states.length - rates.length;
+  const outcomes = [`${grew} grew`, `${declined} declined`];
+  if (flat) outcomes.push(`${flat} showed 0.0% growth`);
+  if (unavailable) outcomes.push(`${unavailable} had no rate available`);
+
+  return (
+    <div className="gdp-map-summary" role="status">
+      <p><strong>US real GDP {formatRealGrowth(nationalRate)}</strong> <span>{layer.period}</span></p>
+      <p>Across the 50 states and DC, {growthOutcomes.format(outcomes)}.</p>
+    </div>
+  );
 }
 
 export function Labor({ view }: { view: View }) {
