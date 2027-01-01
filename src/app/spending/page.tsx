@@ -60,11 +60,12 @@ const bands = federalLabels.map((_, k) =>
     .join(" "),
 );
 
+// Leave enough rows below each anchor for rotated labels on the shortest chart.
 const bandNames = [
-  { k: 0, at: 1954, name: "Defense" },
-  { k: 1, at: 1982, name: "Social Security" },
-  { k: 2, at: 2012, name: "Medicare" },
-  { k: 6, at: 1995, name: "Interest" },
+  { k: 0, at: 1954, clearance: 3, name: "Defense" },
+  { k: 1, at: 1982, clearance: 11, name: "Social Security" },
+  { k: 2, at: 2012, clearance: 8, name: "Medicare" },
+  { k: 6, at: 1995, clearance: 7, name: "Interest" },
 ];
 
 function Explorer() {
@@ -79,7 +80,11 @@ function Explorer() {
     requested === null
       ? last
       : historyRows.findIndex((r) => String(r.year) === requested);
-  const [playing, setPlaying] = useState(false);
+  const [playback, setPlayback] = useState<"still" | "playing" | "paused">(
+    "still",
+  );
+  const playing = playback === "playing";
+  const revealing = playback !== "still";
   const i = index;
   function url(place: string, year: number, focus: number) {
     const query = new URLSearchParams({ edition, place, year: String(year) });
@@ -87,11 +92,11 @@ function Explorer() {
     return "/spending?" + query;
   }
   function select(year: number, focus = chosen, place = code) {
-    setPlaying(false);
+    setPlayback("still");
     window.history.pushState(null, "", url(place, year, focus));
   }
   useEffect(() => {
-    const stop = () => setPlaying(false);
+    const stop = () => setPlayback("still");
     window.addEventListener("popstate", stop);
     return () => window.removeEventListener("popstate", stop);
   }, []);
@@ -103,7 +108,7 @@ function Explorer() {
       const next = new URL(window.location.href);
       next.searchParams.set("year", String(historyRows[index + 1].year));
       window.history.replaceState(null, "", next);
-      if (index + 1 === last) setPlaying(false);
+      if (index + 1 === last) setPlayback("still");
     }, 330);
     return () => clearTimeout(timer);
   }, [playing, federal, index]);
@@ -182,7 +187,7 @@ function Explorer() {
               <button
                 onClick={() => {
                   if (playing) {
-                    setPlaying(false);
+                    setPlayback("paused");
                     return;
                   }
                   const start = index === last ? 0 : index;
@@ -192,7 +197,7 @@ function Explorer() {
                       "",
                       url(code, historyRows[start].year, chosen),
                     );
-                    setPlaying(true);
+                    setPlayback("playing");
                   });
                 }}
               >
@@ -242,26 +247,46 @@ function Explorer() {
                   role="img"
                   aria-label="Federal spending shares by fiscal year, 1940 through 2025. Select a year above for amounts."
                 >
-                  <svg
-                    viewBox={`0 0 100 ${last}`}
-                    preserveAspectRatio="none"
+                  <div
+                    className="reveal"
                     style={{
-                      clipPath: playing
+                      clipPath: revealing
                         ? `inset(0 0 ${100 - (100 * i) / last}% 0)`
                         : undefined,
                     }}
                   >
-                    {bands.map((points, k) => (
-                      <path
-                        key={k}
-                        d={points}
-                        fill={palette[k]}
-                        opacity={opacity(k)}
-                        stroke="white"
-                        strokeWidth=".17"
-                      />
-                    ))}
-                  </svg>
+                    <svg viewBox={`0 0 100 ${last}`} preserveAspectRatio="none">
+                      {" "}
+                      {bands.map((points, k) => (
+                        <path
+                          key={k}
+                          d={points}
+                          fill={palette[k]}
+                          opacity={opacity(k)}
+                          stroke="white"
+                          strokeWidth=".17"
+                        />
+                      ))}
+                    </svg>
+                    {bandNames.map(({ k, at, clearance, name }) => {
+                      if (revealing && year < at + clearance) return null;
+                      if (chosen >= 0 && chosen !== k) return null;
+                      const j = at - historyRows[0].year;
+                      return (
+                        <strong
+                          key={k}
+                          className={`band-name band-${k}`}
+                          style={{
+                            top: (100 * j) / last + "%",
+                            left:
+                              (boundary(j, k) + boundary(j, k + 1)) / 2 + "%",
+                          }}
+                        >
+                          {name}
+                        </strong>
+                      );
+                    })}
+                  </div>
                   {historyRows.map(({ year: y }, j) =>
                     (y % 10 === 0 || j === last) && Math.abs(i - j) > 3 ? (
                       <span key={j} style={{ top: (100 * j) / last + "%" }}>
@@ -269,26 +294,6 @@ function Explorer() {
                       </span>
                     ) : null,
                   )}
-                  {bandNames.map(({ k, at, name }) => {
-                    if (
-                      (playing && year <= at + 1) ||
-                      (chosen >= 0 && chosen !== k)
-                    )
-                      return null;
-                    const j = at - historyRows[0].year;
-                    return (
-                      <strong
-                        key={k}
-                        className={`band-name band-${k}`}
-                        style={{
-                          top: (100 * j) / last + "%",
-                          left: (boundary(j, k) + boundary(j, k + 1)) / 2 + "%",
-                        }}
-                      >
-                        {name}
-                      </strong>
-                    );
-                  })}
                   <b style={{ top: (100 * i) / last + "%" }}>
                     <em>{year}</em>
                   </b>
@@ -305,7 +310,7 @@ function Explorer() {
                     style={{
                       top: (100 * (m.year - historyRows[0].year)) / last + "%",
                       visibility:
-                        playing && year < m.year ? "hidden" : "visible",
+                        revealing && year < m.year ? "hidden" : "visible",
                     }}
                     aria-current={year === m.year ? "true" : undefined}
                     onClick={() => select(m.year, m.category)}

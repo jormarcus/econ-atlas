@@ -86,7 +86,8 @@ main.budget {
   margin: 0 0 24px 44px;
   background: #ecf2f8;
 }
-.river svg {
+.river svg,
+.river .reveal {
   width: 100%;
   height: 100%;
   display: block;
@@ -212,7 +213,7 @@ main.budget {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .river svg {
+  .river .reveal {
     clip-path: none !important;
   }
 }
@@ -333,7 +334,7 @@ main.budget {
   .river[data-playing="true"] b {
     transition: top 330ms linear;
   }
-  .river[data-playing="true"] svg {
+  .river[data-playing="true"] .reveal {
     transition: clip-path 330ms linear;
   }
 }
