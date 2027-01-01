@@ -89,3 +89,20 @@ test("industry details distinguish withheld sectors from a published zero", () =
   assert.equal((withheld?.match(/<li>/g) ?? []).length, 14);
   assert.match(withheld ?? "", /<li>Manufacturing<\/li>/);
 });
+
+test("a selected GDP sector identifies the matching published or withheld row", () => {
+  const toggleSectors = () => {};
+  for (const [code, sector, expected] of [
+    ["IN", "31-33", /<div><span>Manufacturing<\/span><strong>25\.0%/],
+    ["DC", "31-33", /Manufacturing · Withheld by BEA/],
+    ["DC", "21", /<div><span>Mining, quarrying, and oil and gas extraction<\/span><strong>0\.0%/],
+  ] as const) {
+    const view = { ...placeView(code), output: true, sector } as const;
+    const html = renderToStaticMarkup(React.createElement(StateOutput, { code, sector, sectorsOpen: true, toggleSectors }));
+    const selected = html.match(/id="state-output-sector" tabindex="-1">(.*?)<\/li>/g);
+    assert.equal(selected?.length, 1);
+    assert.match(selected![0], expected);
+    assert.deepEqual(parse(link(view)), view);
+    assert.equal(withRanking(view, "high").sector, undefined);
+  }
+});

@@ -34,7 +34,7 @@ import type { Leaders } from "../industries";
 import National from "./National";
 import Search from "./Search";
 import StateOutput from "./StateOutput";
-import { gdpYears, isHistoricalGDPYear } from "../state-gdp";
+import { gdpSectors, gdpYears, isHistoricalGDPYear } from "../state-gdp";
 
 const ProfileContext = dynamic(() => import("./ProfileContext"));
 const codes = [...states, "US"];
@@ -123,8 +123,8 @@ export function MapPanel({
       {view.single ? (
         <div className={supportsMapLayers(view) ? "map-heading map-heading-controls" : "map-heading"}>
           <div>
-            <h2>{layer.gdp ? "Where did real GDP grow?" : "Where did jobs grow?"}</h2>
-            <p>{layer.gdp ? "Select a state or DC to see its GDP and industries." : "Select a state or DC to explore its profile."}</p>
+            <h2>{layer.sector ? "What share of GDP comes from each industry?" : layer.gdp ? "Where did real GDP grow?" : "Where did jobs grow?"}</h2>
+            <p>{layer.sector || layer.gdp ? "Select a state or DC to see its GDP and industries." : "Select a state or DC to explore its profile."}</p>
           </div>
           {supportsMapLayers(view) && (
             <div className="map-controls">
@@ -132,11 +132,15 @@ export function MapPanel({
                 Color map by
                 <select
                   id="map-layer"
-                  value={layer.gdp ? "gdp" : "jobs"}
-                  onChange={(event) => go({ ...view, map: event.target.value === "gdp" ? "gdp" : undefined, gdpYear: undefined })}
+                  value={view.map ?? "jobs"}
+                  onChange={(event) => {
+                    const map = event.target.value;
+                    go({ ...view, map: map === "gdp" || map === "industry" ? map : undefined, gdpYear: undefined, sector: undefined });
+                  }}
                 >
                   <option value="jobs">Job growth</option>
                   <option value="gdp">GDP growth</option>
+                  <option value="industry">Industry share</option>
                 </select>
               </label>
               {layer.gdp && (
@@ -151,6 +155,23 @@ export function MapPanel({
                     }}
                   >
                     {[...gdpYears].reverse().map((year) => <option key={year} value={year}>Q3 {year}</option>)}
+                  </select>
+                </label>
+              )}
+              {layer.sector && (
+                <label className="map-layer-label map-sector-label">
+                  Industry
+                  <select
+                    id="map-sector"
+                    value={layer.sector}
+                    onChange={(event) => {
+                      const sector = gdpSectors.find(([code]) => code === event.target.value)?.[0];
+                      if (sector) go({ ...view, sector });
+                    }}
+                  >
+                    {[...gdpSectors].sort((a, b) => a[1].localeCompare(b[1])).map(([code, name]) => (
+                      <option key={code} value={code}>{name}</option>
+                    ))}
                   </select>
                 </label>
               )}
@@ -674,13 +695,16 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [unavailable, setUnavailable] = useState("");
   const storyOrigin = [
     view.edition, view.single, view.a, view.b, view.tab, view.id,
-    view.indicator, view.output, view.sectors, view.ranking, view.gdpYear,
+    view.indicator, view.output, view.sectors, view.ranking, view.map, view.sector, view.gdpYear,
   ].join("/");
   const storyState = projectFor(view.story, view.edition)?.state;
   useEffect(() => {
     function restore() {
       const next = parse(location.hash);
-      if (supportsMapLayers(next) && !next.map && document.activeElement?.id === "map-year") {
+      const activeId = document.activeElement?.id;
+      if (supportsMapLayers(next) && (
+        (next.map !== "gdp" && activeId === "map-year") || (next.map !== "industry" && activeId === "map-sector")
+      )) {
         document.getElementById("map-layer")?.focus({ preventScroll: true });
       }
       setUnavailable(unavailableEdition(location.hash));
@@ -693,14 +717,14 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   useEffect(() => {
     const keepDetail = fromMeasures.current;
     fromMeasures.current = false;
-    const enteredGDPMap = view.map === "gdp" && previousMap.current !== view.map;
+    const enteredMapLayer = view.map && previousMap.current !== view.map;
     previousMap.current = view.map;
     const previousStory = openedStory.current;
     openedStory.current = storyState
       ? { id: view.story, state: storyState, origin: storyOrigin, fromNational: view.single === true && view.a === "US" }
       : null;
     const activeId = document.activeElement?.id;
-    if (unavailable || activeId === "map-layer" || activeId === "map-year") return;
+    if (unavailable || activeId === "map-layer" || activeId === "map-year" || activeId === "map-sector") return;
     if (view.story) {
       focusDetail("story-" + view.story, "nearest");
     } else if (previousStory?.origin === storyOrigin) {
@@ -713,13 +737,15 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
       board?.scrollIntoView({ block: "start" });
     } else if (view.indicator) {
       focusDetail(view.indicator, "center");
+    } else if (view.output && view.sector) {
+      focusDetail("state-output-sector", "center");
     } else if (view.sectors || activeId === "state-gdp-sectors") {
       focusDetail("state-gdp-sectors", "nearest");
     } else if (view.output) {
       if (view.gdpYear) focusDetail("gdp-year-" + view.gdpYear, "center");
       else focusDetail("state-output", "start");
-    } else if (enteredGDPMap) {
-      focusDetail(view.gdpYear ? "map-year" : "map-layer", "nearest");
+    } else if (enteredMapLayer) {
+      focusDetail(view.map === "industry" ? "map-sector" : view.gdpYear ? "map-year" : "map-layer", "nearest");
     } else if (view.single && (keepDetail || view.id !== "jobs"))
       document
         .querySelector(".sheet:not(.household)")
@@ -729,7 +755,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
         .querySelector("#rank-summary")
         ?.scrollIntoView({ block: "nearest" });
     else if (view.single) window.scrollTo(0, 0);
-  }, [view.a, view.single, view.indicator, view.map, view.gdpYear, view.output, view.sectors, view.id, view.story, view.ranking, storyOrigin, storyState, unavailable]);
+  }, [view.a, view.single, view.indicator, view.map, view.sector, view.gdpYear, view.output, view.sectors, view.id, view.story, view.ranking, storyOrigin, storyState, unavailable]);
   function go(next: View) {
     if (view.single && !next.single) window.scrollTo(0, 0);
     location.hash = link(next);
@@ -737,7 +763,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
     setView(next);
   }
   function searchGo(next: View) {
-    if (supportsMapLayers(next) && view.map) next = { ...next, map: view.map, gdpYear: view.gdpYear };
+    if (supportsMapLayers(next) && view.map) next = { ...next, map: view.map, gdpYear: view.gdpYear, sector: view.sector };
     if (!next.story) openedStory.current = null;
     go(next);
     if (next.story) {
@@ -824,16 +850,18 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
           <Labor view={view} />
           {view.edition === review && (
             view.a === "US"
-              ? <National selected={view.indicator} map={view.map} gdpYear={view.gdpYear} />
+              ? <National selected={view.indicator} map={view.map} gdpYear={view.gdpYear} sector={view.sector} />
               : <StateOutput
                   code={view.a}
                   gdpYear={view.output ? view.gdpYear : undefined}
-                  sectorsOpen={view.sectors === true}
+                  sector={view.output ? view.sector : undefined}
+                  sectorsOpen={!!(view.sectors || view.sector)}
                   toggleSectors={() => go({
                     ...view,
                     story: "",
                     output: true,
-                    sectors: view.sectors ? undefined : true,
+                    sectors: view.sectors || view.sector ? undefined : true,
+                    sector: undefined,
                     ranking: undefined,
                   })}
                 />

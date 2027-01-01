@@ -42,7 +42,7 @@ function Evidence({ id }: { id: Indicator }) {
   );
 }
 
-export default function National({ selected, map, gdpYear }: { selected?: Indicator; map?: View["map"]; gdpYear?: number }) {
+export default function National({ selected, map, gdpYear, sector }: { selected?: Indicator; map?: View["map"]; gdpYear?: number; sector?: View["sector"] }) {
   return (
     <section className="nationalPanel" aria-label="US changes from a year earlier">
       <div className="indicatorGrid">
@@ -52,7 +52,7 @@ export default function National({ selected, map, gdpYear }: { selected?: Indica
             <Fragment key={id}>
             <a id={id} aria-expanded={active}
               aria-controls={active ? "evidence" : undefined}
-              href={link({ ...placeView(), map, gdpYear, indicator: active ? undefined : id })}>
+              href={link({ ...placeView(), map, gdpYear, sector, indicator: active ? undefined : id })}>
               <strong>{indicatorLabels[id]}</strong>
               <b>+{data[id].percent}%</b>
               <span>{id === "gdp" ? "Q3 2025 – Q3 2026" : "Nov 2025 – Nov 2026"}

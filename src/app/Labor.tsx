@@ -12,7 +12,10 @@ import {
   value,
   type View,
 } from "../atlas";
-import { formatRealGrowth, gdpHistory, gdpYears, isHistoricalGDPYear, latestGDPYear, release } from "../state-gdp";
+import {
+  defaultGDPSector, formatGDPShare, formatRealGrowth, gdpHistory, gdpSectorNames, gdpYears,
+  industryGDPShare, isHistoricalGDPYear, latestGDPYear, release, stateGDP,
+} from "../state-gdp";
 
 export function growth(code: string, date: View["edition"]) {
   const rate = value(code, "jobs", date);
@@ -32,31 +35,50 @@ export function shade(rate: number, band = 0.6) {
   )[step];
 }
 
+const industryBands = [
+  { start: 0, label: "Under 2%", color: "#e0f3f7" },
+  { start: 2, label: "2–<5%", color: "#a0d9eb" },
+  { start: 5, label: "5–<10%", color: "#509cda" },
+  { start: 10, label: "10–<20%", color: "#205db7" },
+  { start: 20, label: "20% and up", color: "#092c6f" },
+];
+
 export function mapLayer(view: View) {
-  const gdp = supportsMapLayers(view) && view.map === "gdp";
+  const map = supportsMapLayers(view) ? view.map : undefined;
+  const gdp = map === "gdp";
+  const sector = map === "industry" ? view.sector ?? defaultGDPSector : undefined;
   const year = isHistoricalGDPYear(view.gdpYear) ? view.gdpYear : latestGDPYear;
   const yearIndex = gdpYears.indexOf(year);
-  const rateFor = (code: string) => gdp
-    ? gdpHistory[code]?.[yearIndex] ?? NaN
-    : value(code, "jobs", view.edition);
+  const rateFor = (code: string) => {
+    if (sector) return industryGDPShare(code, sector) ?? NaN;
+    if (gdp) return gdpHistory[code]?.[yearIndex] ?? NaN;
+    return value(code, "jobs", view.edition);
+  };
   const jobMeasure = catalog(view.edition).measures.jobs;
   return {
     gdp,
+    sector,
     year,
     fill: (rate: number) => {
-      if (!gdp || !Number.isFinite(rate)) return shade(rate);
+      if (!Number.isFinite(rate)) return "url(#missing)";
+      if (sector) return industryBands.findLast(({ start }) => rate >= start)?.color ?? industryBands[0].color;
+      if (!gdp) return shade(rate);
       if (rate <= -6) return "#852f1d";
       if (rate >= 6) return "#092c6f";
       return shade(rate, 1.5);
     },
-    label: gdp ? "Real GDP growth" : "Nonfarm payroll growth",
-    period: gdp ? `Q3 ${year - 1} – Q3 ${year}` : view.edition === review ? "Nov 2025 – Nov 2026" : "Oct 2025 – Oct 2026",
-    source: gdp ? release.url : jobMeasure.url,
+    label: sector ? gdpSectorNames[sector] : gdp ? "Real GDP growth" : "Nonfarm payroll growth",
+    period: sector ? release.quarter : gdp ? `Q3 ${year - 1} – Q3 ${year}` : view.edition === review ? "Nov 2025 – Nov 2026" : "Oct 2025 – Oct 2026",
+    source: sector || gdp ? release.url : jobMeasure.url,
     rateFor,
-    reading: (code: string) => gdp ? formatRealGrowth(rateFor(code)) : growth(code, view.edition),
+    reading: (code: string) => {
+      if (sector) return stateGDP[code] ? formatGDPShare(rateFor(code)) : "Unavailable";
+      return gdp ? formatRealGrowth(rateFor(code)) : growth(code, view.edition);
+    },
     destination: (code: string): View => ({
       ...placeView(code, view.edition),
       ...(gdp && { output: true }),
+      ...(sector && { output: true, sector }),
       ...(gdp && year !== latestGDPYear && { gdpYear: year }),
     }),
   };
@@ -217,7 +239,7 @@ export function Directory({ view }: { view: View }) {
             location.hash = link(layer.destination(matches[0]));
         }}
       />
-      <small>{layer.label} · {layer.period}</small>
+      <small>{layer.label} · {layer.sector && "Share of GDP · "}{layer.period}</small>
       <div className="stateList">
         {matches.map((k) => (
           <a href={link(layer.destination(k))} key={k}>
@@ -235,6 +257,19 @@ export function Directory({ view }: { view: View }) {
 
 export function Legend({ view }: { view: View }) {
   const layer = mapLayer(view);
+  if (layer.sector) {
+    return (
+      <div className="legend industry-legend">
+        <strong>{layer.label} · Share of GDP · {layer.period}</strong>
+        <ul className="industry-bands" role="list">
+          {industryBands.map(({ label, color }) => (
+            <li key={label}><i style={{ background: color }} />{label}</li>
+          ))}
+        </ul>
+        <p><i className="missing" /> Withheld by BEA · <a href={layer.source}>BEA state GDP</a></p>
+      </div>
+    );
+  }
   const swatches = layer.gdp
     ? [-6, -3, -1.5, -0.75, 0, 0.75, 1.5, 3, 6]
     : [-1.2, -0.6, -0.1, 0, 0.1, 0.6, 1.2];
