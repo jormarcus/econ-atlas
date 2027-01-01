@@ -2,6 +2,7 @@ import { useState } from "react";
 import nationalHistory from "../../data/national/2026-12-29/gdp-history.json";
 import {
   catalog,
+  format,
   laborSources,
   link,
   places,
@@ -36,47 +37,71 @@ export function shade(rate: number, band = 0.6) {
 }
 
 const industryBands = [
-  { start: 0, label: "Under 2%", color: "#e0f3f7" },
-  { start: 2, label: "2–<5%", color: "#a0d9eb" },
-  { start: 5, label: "5–<10%", color: "#509cda" },
-  { start: 10, label: "10–<20%", color: "#205db7" },
-  { start: 20, label: "20% and up", color: "#092c6f" },
+  { start: 0, label: "Under 2%" },
+  { start: 2, label: "2–<5%" },
+  { start: 5, label: "5–<10%" },
+  { start: 10, label: "10–<20%" },
+  { start: 20, label: "20% and up" },
 ];
+const burdenBands = [
+  { start: 0, label: "Under 26%" },
+  { start: 26, label: "26–<28%" },
+  { start: 28, label: "28–<30%" },
+  { start: 30, label: "30–<32%" },
+  { start: 32, label: "32% and up" },
+];
+const rentBands = [
+  { start: 0, label: "Under $1,100" },
+  { start: 1100, label: "$1,100–<$1,300" },
+  { start: 1300, label: "$1,300–<$1,500" },
+  { start: 1500, label: "$1,500–<$1,800" },
+  { start: 1800, label: "$1,800 and up" },
+];
+const bandColors = ["#e0f3f7", "#a0d9eb", "#509cda", "#205db7", "#092c6f"];
 
 export function mapLayer(view: View) {
   const map = supportsMapLayers(view) ? view.map : undefined;
   const gdp = map === "gdp";
+  const housingMeasure = map === "rent" || map === "burden" ? map : undefined;
   const sector = map === "industry" ? view.sector ?? defaultGDPSector : undefined;
+  const bands = housingMeasure === "rent" ? rentBands : housingMeasure === "burden" ? burdenBands : sector ? industryBands : undefined;
   const year = isHistoricalGDPYear(view.gdpYear) ? view.gdpYear : latestGDPYear;
   const yearIndex = gdpYears.indexOf(year);
   const rateFor = (code: string) => {
     if (sector) return industryGDPShare(code, sector) ?? NaN;
+    if (housingMeasure) return value(code, housingMeasure, view.edition);
     if (gdp) return gdpHistory[code]?.[yearIndex] ?? NaN;
     return value(code, "jobs", view.edition);
   };
-  const jobMeasure = catalog(view.edition).measures.jobs;
+  const { measures } = catalog(view.edition);
+  const housing = housingMeasure ? measures[housingMeasure] : undefined;
+  const jobMeasure = measures.jobs;
   return {
     gdp,
+    housingMeasure,
     sector,
+    bands,
     year,
     fill: (rate: number) => {
       if (!Number.isFinite(rate)) return "url(#missing)";
-      if (sector) return industryBands.findLast(({ start }) => rate >= start)?.color ?? industryBands[0].color;
+      if (bands) return bandColors[Math.max(0, bands.findLastIndex(({ start }) => rate >= start))];
       if (!gdp) return shade(rate);
       if (rate <= -6) return "#852f1d";
       if (rate >= 6) return "#092c6f";
       return shade(rate, 1.5);
     },
-    label: sector ? gdpSectorNames[sector] : gdp ? "Real GDP growth" : "Nonfarm payroll growth",
-    period: sector ? release.quarter : gdp ? `Q3 ${year - 1} – Q3 ${year}` : view.edition === review ? "Nov 2025 – Nov 2026" : "Oct 2025 – Oct 2026",
-    source: sector || gdp ? release.url : jobMeasure.url,
+    label: housingMeasure === "rent" ? "Median monthly rent" : housingMeasure === "burden" ? "Rent share of household income" : sector ? gdpSectorNames[sector] : gdp ? "Real GDP growth" : "Nonfarm payroll growth",
+    period: housing?.year ?? (sector ? release.quarter : gdp ? `Q3 ${year - 1} – Q3 ${year}` : view.edition === review ? "Nov 2025 – Nov 2026" : "Oct 2025 – Oct 2026"),
+    source: housing?.url ?? (sector || gdp ? release.url : jobMeasure.url),
     rateFor,
     reading: (code: string) => {
       if (sector) return stateGDP[code] ? formatGDPShare(rateFor(code)) : "Unavailable";
+      if (housingMeasure) return format(housingMeasure, rateFor(code), false, view.edition);
       return gdp ? formatRealGrowth(rateFor(code)) : growth(code, view.edition);
     },
     destination: (code: string): View => ({
       ...placeView(code, view.edition),
+      ...(housingMeasure && { tab: "Housing", id: housingMeasure }),
       ...(gdp && { output: true }),
       ...(sector && { output: true, sector }),
       ...(gdp && year !== latestGDPYear && { gdpYear: year }),
@@ -241,12 +266,22 @@ export function Directory({ view }: { view: View }) {
       />
       <small>{layer.label} · {layer.sector && "Share of GDP · "}{layer.period}</small>
       <div className="stateList">
-        {matches.map((k) => (
-          <a href={link(layer.destination(k))} key={k}>
-            <span>{places[k].name}</span>
-            <b>{layer.reading(k)}</b> ›
-          </a>
-        ))}
+        {matches.map((k) => {
+          const measure = layer.housingMeasure;
+          const margin = measure ? value(k, measure + "Error", view.edition) : NaN;
+          const error = measure === "rent" ? format("rent", margin, false, view.edition) : `${margin.toFixed(1)} pp`;
+          return (
+            <a href={link(layer.destination(k))} key={k}>
+              <span>{places[k].name}</span>
+              {measure ? (
+                <span className="rent-reading">
+                  <b>{layer.reading(k)}</b>
+                  <span>{Number.isFinite(margin) ? `±${error}` : "Margin unavailable"}</span>
+                </span>
+              ) : <b>{layer.reading(k)}</b>} ›
+            </a>
+          );
+        })}
         {!matches.length && (
           <p role="status">No matches. Try a state name or DC.</p>
         )}
@@ -257,16 +292,20 @@ export function Directory({ view }: { view: View }) {
 
 export function Legend({ view }: { view: View }) {
   const layer = mapLayer(view);
-  if (layer.sector) {
+  const housing = layer.housingMeasure;
+  if (layer.bands) {
     return (
-      <div className="legend industry-legend">
-        <strong>{layer.label} · Share of GDP · {layer.period}</strong>
-        <ul className="industry-bands" role="list">
-          {industryBands.map(({ label, color }) => (
-            <li key={label}><i style={{ background: color }} />{label}</li>
+      <div className="legend band-legend">
+        <strong>{layer.label} · {layer.sector && "Share of GDP · "}{layer.period}</strong>
+        <ul className="map-bands" role="list">
+          {layer.bands.map(({ start, label }) => (
+            <li key={label}><i style={{ background: layer.fill(start) }} />{label}</li>
           ))}
         </ul>
-        <p><i className="missing" /> Withheld by BEA · <a href={layer.source}>BEA state GDP</a></p>
+        <p><i className="missing" /> {housing ? "Unavailable" : "Withheld by BEA"} ·{" "}
+          <a href={layer.source}>{housing === "rent" ? "Census ACS · B25064" : housing === "burden" ? "Census ACS · B25071" : "BEA state GDP"}</a>
+        </p>
+        {housing && <p>The list shows 90% margins of error in {housing === "rent" ? "dollars per month" : "percentage points (pp)"}. Estimates can overlap.</p>}
       </div>
     );
   }

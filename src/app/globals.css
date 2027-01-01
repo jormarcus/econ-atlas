@@ -825,10 +825,10 @@ h1 {
   position: relative;
   max-width: 24rem;
 }
-.industry-legend {
+.band-legend {
   text-align: left;
 }
-.industry-bands {
+.map-bands {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
@@ -836,12 +836,12 @@ h1 {
   padding: 0;
   list-style: none;
 }
-.industry-bands li {
+.map-bands li {
   display: flex;
   align-items: center;
   gap: 0.35rem;
 }
-.industry-bands i {
+.map-bands i {
   width: 1em;
   height: 1em;
   border: 1px solid #557392;
@@ -930,6 +930,19 @@ h1 {
 .sheet #board span {
   margin-left: auto;
   color: #164fa9;
+}
+.rent-reading {
+  display: grid;
+  margin-inline-start: auto;
+  text-align: right;
+}
+.rent-reading > span {
+  color: #415a7b;
+  font-size: 0.8em;
+}
+.selected h3 {
+  margin: 0;
+  font-size: inherit;
 }
 .stateList a:hover,
 .metric:hover,
