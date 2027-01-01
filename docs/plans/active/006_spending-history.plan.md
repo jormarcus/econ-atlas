@@ -1,11 +1,13 @@
 # Plan 006 · Where does government spending go?
 
-- **Status:** Draft. Awaiting Jordan’s approval before implementation.
+- **Status:** Active. Jordan approved implementation on 2027-01-01.
 - **Created:** 2027-01-01 · **Updated:** 2027-01-01
 - **Supersedes:** None. Extends [Plan 005](005_us-overview.plan.md).
 - **Decision:** [Product record](../../product/decisions.md#2027-01-01--spending-history-proposal)
 
 ## Changelog
+
+- 2027-01-01 · v2 · Jordan approved federal and state spending history.
 
 - 2027-01-01 · v1 · Propose an interactive federal spending history followed by state profiles.
 
