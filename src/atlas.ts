@@ -2,7 +2,7 @@ import snapshot from "../data/comparison.json";
 import candidate from "../data/2026-12-r2/snapshot.json";
 import labor from "../data/labor.json";
 import stories from "../data/projects.json";
-import { gdpYears, isHistoricalGDPYear } from "./state-gdp";
+import { defaultGDPSector, gdpSectors, gdpYears, isHistoricalGDPYear, type GDPSector } from "./state-gdp";
 export const edition = "2026-12";
 export const review = "2026-12-r2";
 export type Edition = typeof edition | typeof review;
@@ -366,7 +366,8 @@ export const indicatorLabels = {
 
 export type View = {
   indicator?: Indicator;
-  map?: "gdp";
+  map?: "gdp" | "industry";
+  sector?: GDPSector;
   gdpYear?: number;
   output?: true;
   sectors?: true;
@@ -416,6 +417,7 @@ export function withRanking(view: View, ranking: View["ranking"]): View {
   delete next.indicator;
   delete next.output;
   delete next.sectors;
+  if (next.map !== "industry") delete next.sector;
   if (next.map !== "gdp") delete next.gdpYear;
   return next;
 }
@@ -434,13 +436,17 @@ export function link(v: View) {
   const profile = v.edition === review && (v.single || v.a === "US" || v.b === "US");
   const national = supportsMapLayers(v);
   const gdpMap = national && v.map === "gdp";
+  const industryMap = national && v.map === "industry";
   const output = v.single && v.a !== "US" && v.edition === review && !v.ranking && v.output;
+  const sector = industryMap ? v.sector ?? defaultGDPSector : output ? v.sector : undefined;
   const detail = [
     national && !v.ranking && v.indicator && "indicator=" + v.indicator,
     gdpMap && "map=gdp",
+    industryMap && "map=industry",
     output && "output",
     output && v.sectors && "sectors",
-    (gdpMap || output) && isHistoricalGDPYear(v.gdpYear) && "year=" + v.gdpYear,
+    sector && "sector=" + sector,
+    (gdpMap || (output && !sector)) && isHistoricalGDPYear(v.gdpYear) && "year=" + v.gdpYear,
     v.ranking,
     v.sources && "sources",
     profile && v.industry && "industry",
@@ -472,9 +478,12 @@ export function parse(hash: string): View {
   const ranking = options.find(
     (option) => option === "high" || option === "low",
   );
-  const gdpMap = national && options.includes("map=gdp");
+  const map = national ? (["gdp", "industry"] as const).find((key) => options.includes("map=" + key)) : undefined;
   const output = single && a !== "US" && date === review && !ranking && options.includes("output");
-  const gdpYear = (gdpMap || output)
+  const sector = map === "industry" || output
+    ? gdpSectors.find(([key]) => options.includes("sector=" + key))?.[0] ?? (map === "industry" ? defaultGDPSector : undefined)
+    : undefined;
+  const gdpYear = (map === "gdp" || (output && !sector))
     ? gdpYears.find((year) => isHistoricalGDPYear(year) && options.includes("year=" + year))
     : undefined;
   return {
@@ -486,7 +495,8 @@ export function parse(hash: string): View {
     ...(date === review && (single || a === "US" || b === "US") && options.includes("industry")
       ? { industry: true } : {}),
     ...(indicator && !ranking && { indicator }),
-    ...(gdpMap && { map: "gdp" }),
+    ...(map && { map }),
+    ...(sector && { sector }),
     ...(output && { output: true }),
     ...(output && options.includes("sectors") && { sectors: true }),
     ...(gdpYear !== undefined && { gdpYear }),
