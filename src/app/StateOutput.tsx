@@ -32,7 +32,17 @@ function IndustryShares({ industries, label }: { industries: IndustryShare[]; la
   );
 }
 
-export default function StateOutput({ code, gdpYear }: { code: string; gdpYear?: number }) {
+export default function StateOutput({
+  code,
+  gdpYear,
+  sectorsOpen,
+  toggleSectors,
+}: {
+  code: string;
+  gdpYear?: number;
+  sectorsOpen?: boolean;
+  toggleSectors: () => void;
+}) {
   const stats = stateGDP[code];
   const rates = gdpHistory[code];
   const breakdown = breakdowns[code];
@@ -64,8 +74,13 @@ export default function StateOutput({ code, gdpYear }: { code: string; gdpYear?:
         </div>
       ) : <p>GDP figures are unavailable for this place.</p>}
       {stats && breakdown && (
-        <details className="output-industries industry-breakdown" key={code}>
-          <summary>See the other {sectorCount - stats.industries.length} sectors</summary>
+        <details className="output-industries industry-breakdown" key={code} open={sectorsOpen}>
+          <summary id="state-gdp-sectors" onClick={(event) => {
+            event.preventDefault();
+            toggleSectors();
+          }}>
+            {sectorsOpen ? "Hide" : "See"} the other {sectorCount - stats.industries.length} sectors
+          </summary>
           <p>Share of current-dollar GDP in {release.quarter}. These shares measure output by industry.</p>
           {breakdown.industries.length > 0 && <IndustryShares industries={breakdown.industries} label="Additional published GDP shares" />}
           {breakdown.withheld.length > 0 && (

@@ -47,25 +47,38 @@ test("GDP deep links leave earlier editions and comparisons intact", () => {
   assert.equal(parse(link(ranked) + "&output").output, undefined);
 });
 
+test("only a current state GDP detail can restore expanded sectors", () => {
+  const state = placeView("DC");
+  const expanded = { ...state, output: true, sectors: true, gdpYear: 2020 } as const;
+  assert.equal(link(expanded), "#2026-12-r2/DC/profile/Trends/jobs?output&sectors&year=2020");
+  assert.deepEqual(parse(link(expanded)), expanded);
+  assert.deepEqual(parse(link(state) + "?sectors"), state);
+  for (const view of [compare(state, "OH"), placeView(), placeView("DC", edition), withRanking(expanded, "high")]) {
+    const hash = link(view);
+    assert.deepEqual(parse(hash + (hash.includes("?") ? "&" : "?") + "output&sectors"), view);
+  }
+});
+
 test("GDP history renders exact dates and rates alongside the diverging bars", () => {
   Object.assign(globalThis, { React });
-  const html = renderToStaticMarkup(React.createElement(StateOutput, { code: "IN" }));
+  const html = renderToStaticMarkup(React.createElement(StateOutput, { code: "IN", toggleSectors: () => {} }));
   assert.match(html, /aria-label="Change in real GDP by year"/);
   assert.match(html, /Q3 2020<\/span>.*gdp-growth-loss.*>-1\.0%<\/strong>/);
   assert.match(html, /Q3 2026<\/span>.*gdp-growth-gain.*>\+2\.0%<\/strong>/);
   assert.equal(html.match(/class="gdp-growth-track"/g)?.length, 7);
-  const selected = renderToStaticMarkup(React.createElement(StateOutput, { code: "IN", gdpYear: 2020 }));
+  const selected = renderToStaticMarkup(React.createElement(StateOutput, { code: "IN", gdpYear: 2020, toggleSectors: () => {} }));
   assert.match(selected, /id="gdp-year-2020" aria-current="true" tabindex="-1"/);
   assert.equal(selected.match(/aria-current="true"/g)?.length, 1);
 });
 
 test("industry details distinguish withheld sectors from a published zero", () => {
   Object.assign(globalThis, { React });
-  const render = (code: string) => renderToStaticMarkup(React.createElement(StateOutput, { code }));
+  const render = (code: string, sectorsOpen?: boolean) => renderToStaticMarkup(React.createElement(StateOutput, { code, sectorsOpen, toggleSectors: () => {} }));
   const indiana = render("IN");
   const district = render("DC");
   const california = render("CA");
-  assert.match(indiana, /<details class="output-industries industry-breakdown"><summary>See the other 17 sectors/);
+  assert.match(indiana, /<details class="output-industries industry-breakdown"><summary id="state-gdp-sectors">See the other 17 sectors/);
+  assert.match(render("DC", true), /<details class="output-industries industry-breakdown" open=""><summary id="state-gdp-sectors">Hide the other 17 sectors/);
   assert.match(indiana, /<span>Manufacturing<\/span><strong>25\.0%<\/strong>/);
   assert.equal((california.match(/class="output-bar"/g) ?? []).length, 20);
   assert.doesNotMatch(california, /Figures withheld by BEA/);
