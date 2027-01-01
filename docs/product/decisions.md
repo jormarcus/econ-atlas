@@ -162,3 +162,9 @@ Accept when all 50 states and DC match the pinned estimates and margins, links o
 Jordan asked to continue after merging [PR #27](https://github.com/jormarcus/econ-atlas/pull/27). Add a monthly rent layer alongside rent burden. Use 2025 ACS B25064 median gross rent, including tenant-paid utilities. Put dollar estimates and the published 90% margins of error in the directory. Keep job growth as the default. There are no new reader or search observations.
 
 Accept when the map, directory and Housing detail agree for all 50 states and DC. Verify that switching between the rent layers updates the units and source, links restore each layer and Back returns to the map selector. Check keyboard access, narrow layouts and doubled text. Preserve previous editions and the existing layers. Keep the verified figures if a future ACS vintage fails the coverage or margin checks.
+
+### 2027-01-01 · Reading the federal timeline
+
+Jordan approved direct labels, historical notes, smoother playback and a mobile readout after reviewing [Plan 006](../plans/active/006_spending-history.plan.md). Keep the vertical timeline and current opening. Use OMB actuals for fiscal 1940–2025. Verify each milestone against the series. Reveal notes as playback reaches them, keep the 1944 gap and preserve signed values. Show the selected purpose, year and share above the chart, following the largest category when none is selected.
+
+Accept when labels fit, cents match the table, pause and scrubbing stop motion, and phone, enlarged text, reduced motion and keyboard checks pass. Keep the table available for narrow bands. At the first reader review, simplify annotations if fewer than four of five readers can find one category in two years. No new reader data is available.

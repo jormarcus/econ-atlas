@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { historyRows } from "../src/spending";
+import { historyRows, milestones, share } from "../src/spending";
 import { spendingSearch } from "../src/search";
 import { states } from "../src/atlas";
 import federal from "../data/spending/federal.json";
@@ -49,4 +49,23 @@ test("tax dollar searches preserve household spending searches", () => {
     assert.ok(spendingSearch(s));
   for (const s of ["spending", "school spending", "Indiana taxes"])
     assert.ok(!spendingSearch(s));
+});
+
+test("timeline annotations match OMB actuals and small shares stay visible", () => {
+  const [defense, medicare, social, interest] = milestones;
+  const row = (year: number) => historyRows[year - 1940];
+  const peak = row(defense.year);
+  assert.equal(share(peak.amounts[defense.category], peak.total), "89.5");
+  assert.equal(
+    historyRows.find((r) => r.amounts[medicare.category] > 0)?.year,
+    medicare.year,
+  );
+  assert.equal(share(row(1966).amounts[2], row(1966).total), "<0.1");
+  assert.equal(share(0, 100), "0.0");
+  for (const { year, category } of [social, interest]) {
+    assert.equal(
+      historyRows.find((r) => r.amounts[category] > r.amounts[0])?.year,
+      year,
+    );
+  }
 });

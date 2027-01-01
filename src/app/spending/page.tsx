@@ -1,9 +1,15 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { startTransition, Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { link, places, placeView, review, states } from "../../atlas";
-import { federalLabels, historyRows, stateLabels } from "../../spending";
+import {
+  federalLabels,
+  historyRows,
+  milestones,
+  share,
+  stateLabels,
+} from "../../spending";
 import census from "../../../data/spending/states.json";
 import "./spending.css";
 
@@ -53,6 +59,13 @@ const bands = federalLabels.map((_, k) =>
     })
     .join(" "),
 );
+
+const bandNames = [
+  { k: 0, at: 1954, name: "Defense" },
+  { k: 1, at: 1982, name: "Social Security" },
+  { k: 2, at: 2012, name: "Medicare" },
+  { k: 6, at: 1995, name: "Interest" },
+];
 
 function Explorer() {
   const params = useSearchParams();
@@ -122,6 +135,8 @@ function Explorer() {
         amounts: byState[code].slice(1),
         offset: 0,
       };
+  const focus = chosen < 0 ? amounts.indexOf(Math.max(...amounts)) : chosen;
+  const reading = share(amounts[focus], total);
   const unit = federal ? 1000000 : 1000;
   const name = federal ? "Federal" : places[code].name + " state";
   const opacity = (k: number) => (chosen < 0 || chosen === k ? 1 : 0.23);
@@ -171,12 +186,14 @@ function Explorer() {
                     return;
                   }
                   const start = index === last ? 0 : index;
-                  window.history.pushState(
-                    null,
-                    "",
-                    url(code, historyRows[start].year, chosen),
-                  );
-                  setPlaying(true);
+                  startTransition(() => {
+                    window.history.pushState(
+                      null,
+                      "",
+                      url(code, historyRows[start].year, chosen),
+                    );
+                    setPlaying(true);
+                  });
                 }}
               >
                 {playing ? "Ⅱ Pause" : index === last ? "▶ Play" : "▶ Resume"}
@@ -191,56 +208,119 @@ function Explorer() {
               />
               <strong>{year}</strong>
             </div>
-            <div className="scale">
-              {[0, 25, 50, 75, 100].map((n) => (
-                <span key={n}>{n}%</span>
-              ))}
-            </div>
-            <div
-              className="river"
-              role="img"
-              aria-label="Federal spending shares by fiscal year, 1940 through 2025. Select a year above for amounts."
-            >
-              <svg
-                viewBox={`0 0 100 ${last}`}
-                preserveAspectRatio="none"
-                style={{
-                  clipPath: playing
-                    ? `inset(0 0 ${100 - (100 * i) / last}% 0)`
-                    : undefined,
-                }}
+            <div className="budget-reading">
+              <i style={{ background: palette[focus] }} />
+              <select
+                aria-label="Follow a spending category"
+                value={chosen}
+                onChange={(e) => select(year, Number(e.target.value))}
               >
-                {bands.map((points, k) => (
-                  <path
-                    key={k}
-                    d={points}
-                    fill={palette[k]}
-                    opacity={opacity(k)}
-                    stroke="white"
-                    strokeWidth=".17"
-                  />
+                <option value={-1}>
+                  Largest · {labels[amounts.indexOf(Math.max(...amounts))]}
+                </option>
+                {labels.map((label, k) => (
+                  <option key={label} value={k}>
+                    {label}
+                  </option>
                 ))}
-              </svg>
-              {historyRows.map(({ year: y }, j) =>
-                y % 10 === 0 || j === last ? (
-                  <span key={j} style={{ top: (100 * j) / last + "%" }}>
-                    {y}
-                  </span>
-                ) : null,
-              )}
-              {(!playing || year >= 1956) &&
-                (chosen === -1 || chosen === 0) && (
-                  <strong className="defense-label">Defense</strong>
-                )}
-              <b style={{ top: (100 * i) / last + "%" }} />
+              </select>
+              <strong>
+                {reading}% · {reading}¢ per $1
+              </strong>
+            </div>
+            <div className="timeline">
+              <div className="plot">
+                <div className="scale">
+                  {[0, 25, 50, 75, 100].map((n) => (
+                    <span key={n}>{n}%</span>
+                  ))}
+                </div>
+                <div
+                  className="river"
+                  key={playing ? "playing" : "still"}
+                  data-playing={playing}
+                  role="img"
+                  aria-label="Federal spending shares by fiscal year, 1940 through 2025. Select a year above for amounts."
+                >
+                  <svg
+                    viewBox={`0 0 100 ${last}`}
+                    preserveAspectRatio="none"
+                    style={{
+                      clipPath: playing
+                        ? `inset(0 0 ${100 - (100 * i) / last}% 0)`
+                        : undefined,
+                    }}
+                  >
+                    {bands.map((points, k) => (
+                      <path
+                        key={k}
+                        d={points}
+                        fill={palette[k]}
+                        opacity={opacity(k)}
+                        stroke="white"
+                        strokeWidth=".17"
+                      />
+                    ))}
+                  </svg>
+                  {historyRows.map(({ year: y }, j) =>
+                    (y % 10 === 0 || j === last) && Math.abs(i - j) > 3 ? (
+                      <span key={j} style={{ top: (100 * j) / last + "%" }}>
+                        {y}
+                      </span>
+                    ) : null,
+                  )}
+                  {bandNames.map(({ k, at, name }) => {
+                    if (
+                      (playing && year <= at + 1) ||
+                      (chosen >= 0 && chosen !== k)
+                    )
+                      return null;
+                    const j = at - historyRows[0].year;
+                    return (
+                      <strong
+                        key={k}
+                        className={`band-name band-${k}`}
+                        style={{
+                          top: (100 * j) / last + "%",
+                          left: (boundary(j, k) + boundary(j, k + 1)) / 2 + "%",
+                        }}
+                      >
+                        {name}
+                      </strong>
+                    );
+                  })}
+                  <b style={{ top: (100 * i) / last + "%" }}>
+                    <em>{year}</em>
+                  </b>
+                </div>
+              </div>
+              <div
+                className="timeline-notes"
+                aria-label="Spending milestones"
+                role="group"
+              >
+                {milestones.map((m) => (
+                  <button
+                    key={m.year}
+                    style={{
+                      top: (100 * (m.year - historyRows[0].year)) / last + "%",
+                      visibility:
+                        playing && year < m.year ? "hidden" : "visible",
+                    }}
+                    aria-current={year === m.year ? "true" : undefined}
+                    onClick={() => select(m.year, m.category)}
+                  >
+                    <strong>{m.year}</strong> {m.text}
+                  </button>
+                ))}
+              </div>
             </div>
             <p className="budget-note">
               The gap marks{" "}
               <button onClick={() => select(1944, 5)}>
                 negative net veterans spending in 1944
               </button>
-              . In 2024, net interest overtook national defense.{" "}
-              <button onClick={() => select(2024, 6)}>See 2024 →</button>
+              .
             </p>
           </section>
         )}
@@ -295,7 +375,7 @@ function Explorer() {
                       {labels[k]}
                     </button>
                   </th>
-                  <td>{((100 * a) / total).toFixed(1)}¢</td>
+                  <td>{share(a, total)}¢</td>
                   <td>{compact.format(a * unit)}</td>
                 </tr>
               ))}
