@@ -674,7 +674,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [unavailable, setUnavailable] = useState("");
   const storyOrigin = [
     view.edition, view.single, view.a, view.b, view.tab, view.id,
-    view.indicator, view.output, view.ranking, view.gdpYear,
+    view.indicator, view.output, view.sectors, view.ranking, view.gdpYear,
   ].join("/");
   const storyState = projectFor(view.story, view.edition)?.state;
   useEffect(() => {
@@ -713,6 +713,8 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
       board?.scrollIntoView({ block: "start" });
     } else if (view.indicator) {
       focusDetail(view.indicator, "center");
+    } else if (view.sectors || activeId === "state-gdp-sectors") {
+      focusDetail("state-gdp-sectors", "nearest");
     } else if (view.output) {
       if (view.gdpYear) focusDetail("gdp-year-" + view.gdpYear, "center");
       else focusDetail("state-output", "start");
@@ -727,7 +729,7 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
         .querySelector("#rank-summary")
         ?.scrollIntoView({ block: "nearest" });
     else if (view.single) window.scrollTo(0, 0);
-  }, [view.a, view.single, view.indicator, view.map, view.gdpYear, view.output, view.id, view.story, view.ranking, storyOrigin, storyState, unavailable]);
+  }, [view.a, view.single, view.indicator, view.map, view.gdpYear, view.output, view.sectors, view.id, view.story, view.ranking, storyOrigin, storyState, unavailable]);
   function go(next: View) {
     if (view.single && !next.single) window.scrollTo(0, 0);
     location.hash = link(next);
@@ -823,7 +825,18 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
           {view.edition === review && (
             view.a === "US"
               ? <National selected={view.indicator} map={view.map} gdpYear={view.gdpYear} />
-              : <StateOutput code={view.a} gdpYear={view.output ? view.gdpYear : undefined} />
+              : <StateOutput
+                  code={view.a}
+                  gdpYear={view.output ? view.gdpYear : undefined}
+                  sectorsOpen={view.sectors === true}
+                  toggleSectors={() => go({
+                    ...view,
+                    story: "",
+                    output: true,
+                    sectors: view.sectors ? undefined : true,
+                    ranking: undefined,
+                  })}
+                />
           )}
           {view.a === "US" ? (
             <div className="explorer">

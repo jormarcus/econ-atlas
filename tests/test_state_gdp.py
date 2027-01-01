@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from scripts.state_gdp import ROOT, STATES, extract, extract_history, reproduce, reproduce_history
+from scripts.state_gdp import ROOT, STATES, extract, extract_history, reproduce, reproduce_history, reproduce_industries
 
 
 class StateGDPTests(unittest.TestCase):
@@ -33,6 +33,24 @@ class StateGDPTests(unittest.TestCase):
                 reproduce(extract_csv)
         with self.assertRaisesRegex(ValueError, "Archive does not match"):
             extract(b"wrong vintage")
+
+    def test_industry_breakdown_preserves_coverage_and_published_zero(self):
+        profiles = reproduce(self.observations)["places"]
+        breakdowns = reproduce_industries(self.observations)
+        self.assertEqual(breakdowns, json.loads((ROOT / "industry-breakdown.json").read_text()))
+        self.assertEqual(breakdowns.keys(), profiles.keys())
+        for code, breakdown in breakdowns.items():
+            with self.subTest(place=code):
+                published = profiles[code]["industries"] + breakdown["industries"]
+                self.assertEqual(len(breakdown["withheld"]), profiles[code]["withheld"])
+                self.assertEqual(len({row["name"] for row in published} | set(breakdown["withheld"])), 20)
+                shares = [row["share"] for row in published]
+                self.assertEqual(shares, sorted(shares, reverse=True))
+        self.assertIn("Manufacturing", breakdowns["DC"]["withheld"])
+        self.assertEqual(breakdowns["DC"]["industries"][-1], {
+            "name": "Mining, quarrying, and oil and gas extraction",
+            "share": 0.0,
+        })
 
     def test_history_matches_profile_and_uses_one_zero_centered_scale(self):
         result = reproduce_history(self.history)

@@ -15,7 +15,10 @@ Reproduce the compact [app data](2026-12-23/summary.json) offline from the repos
 
 ```sh
 python3 -B scripts/state_gdp.py | diff -u data/state-gdp/2026-12-23/summary.json -
+python3 -B scripts/state_gdp.py --industries | diff -u data/state-gdp/2026-12-23/industry-breakdown.json -
 ```
+
+Together, the summary and [industry breakdown](2026-12-23/industry-breakdown.json) cover all 20 sectors for each place. The breakdown supplies the shares after the three largest disclosed sectors and names the sectors withheld by BEA. A published zero stays a numeric share.
 
 With a saved copy of the original archive, verify the extract against the source rows.
 

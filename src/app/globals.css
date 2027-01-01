@@ -1129,6 +1129,33 @@ h1 {
   margin: 0.5rem 0 0;
   line-height: 1.5;
 }
+.state-output .industry-breakdown {
+  font-size: 0.875rem;
+}
+.industry-breakdown li > div {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+.industry-breakdown li > div > span {
+  flex: 1 1 10em;
+  overflow-wrap: anywhere;
+}
+.industry-breakdown li strong {
+  margin-inline-start: auto;
+}
+.industry-breakdown > ol,
+.withheld-industries {
+  max-width: 48rem;
+  overflow-wrap: anywhere;
+}
+.withheld-industries {
+  margin-top: 1rem;
+}
+.withheld-industries ul {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.25rem;
+  line-height: 1.5;
+}
 .state-output h2 {
   scroll-margin-top: 1rem;
 }

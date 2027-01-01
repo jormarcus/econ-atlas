@@ -1,0 +1,3324 @@
+{
+  "AK": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 8.4
+      },
+      {
+        "name": "Retail trade",
+        "share": 4.6
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 3.4
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 2.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 1.9
+      },
+      {
+        "name": "Utilities",
+        "share": 1.9
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 0.8
+      },
+      {
+        "name": "Educational services",
+        "share": 0.3
+      }
+    ],
+    "withheld": [
+      "Accommodation and food services",
+      "Agriculture, forestry, fishing and hunting",
+      "Arts, entertainment, and recreation",
+      "Construction",
+      "Finance and insurance",
+      "Information",
+      "Manufacturing",
+      "Other services (except government and government enterprises)",
+      "Real estate and rental and leasing"
+    ]
+  },
+  "AL": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 7.0
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.9
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.7
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.6
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.6
+      },
+      {
+        "name": "Construction",
+        "share": 4.8
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.1
+      },
+      {
+        "name": "Utilities",
+        "share": 3.0
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.5
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.5
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.4
+      },
+      {
+        "name": "Information",
+        "share": 2.3
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 1.2
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 0.9
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.6
+      },
+      {
+        "name": "Educational services",
+        "share": 0.5
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.4
+      }
+    ],
+    "withheld": []
+  },
+  "AR": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 8.4
+      },
+      {
+        "name": "Retail trade",
+        "share": 7.4
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.4
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 5.4
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 4.2
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 4.2
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.0
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.9
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.8
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.6
+      },
+      {
+        "name": "Educational services",
+        "share": 0.6
+      }
+    ],
+    "withheld": [
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction",
+      "Other services (except government and government enterprises)",
+      "Utilities",
+      "Wholesale trade"
+    ]
+  },
+  "AZ": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 8.4
+      },
+      {
+        "name": "Manufacturing",
+        "share": 7.8
+      },
+      {
+        "name": "Retail trade",
+        "share": 7.0
+      },
+      {
+        "name": "Construction",
+        "share": 6.2
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.6
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 5.6
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 4.0
+      },
+      {
+        "name": "Information",
+        "share": 3.5
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.5
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.2
+      },
+      {
+        "name": "Utilities",
+        "share": 1.9
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.9
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 1.5
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.5
+      },
+      {
+        "name": "Educational services",
+        "share": 1.0
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.9
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.5
+      }
+    ],
+    "withheld": []
+  },
+  "CA": {
+    "industries": [
+      {
+        "name": "Manufacturing",
+        "share": 9.7
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 9.6
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 7.1
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.2
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 5.3
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.3
+      },
+      {
+        "name": "Construction",
+        "share": 3.4
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.0
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.7
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.6
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.0
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.8
+      },
+      {
+        "name": "Utilities",
+        "share": 1.5
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.2
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.1
+      },
+      {
+        "name": "Educational services",
+        "share": 1.0
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.3
+      }
+    ],
+    "withheld": []
+  },
+  "CO": {
+    "industries": [
+      {
+        "name": "Information",
+        "share": 6.7
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 6.5
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 5.9
+      },
+      {
+        "name": "Construction",
+        "share": 5.5
+      },
+      {
+        "name": "Manufacturing",
+        "share": 5.4
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.4
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.3
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.7
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 3.7
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.4
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.7
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.2
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.5
+      },
+      {
+        "name": "Utilities",
+        "share": 1.1
+      },
+      {
+        "name": "Educational services",
+        "share": 0.8
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.5
+      }
+    ],
+    "withheld": []
+  },
+  "CT": {
+    "industries": [
+      {
+        "name": "Government and government enterprises",
+        "share": 8.3
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 8.1
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 7.1
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.5
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.3
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.8
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.4
+      },
+      {
+        "name": "Educational services",
+        "share": 2.4
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.1
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.0
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.8
+      },
+      {
+        "name": "Utilities",
+        "share": 1.6
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.9
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction"
+    ]
+  },
+  "DC": {
+    "industries": [
+      {
+        "name": "Educational services",
+        "share": 3.2
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.8
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.0
+      }
+    ],
+    "withheld": [
+      "Accommodation and food services",
+      "Agriculture, forestry, fishing and hunting",
+      "Arts, entertainment, and recreation",
+      "Construction",
+      "Finance and insurance",
+      "Information",
+      "Management of companies and enterprises",
+      "Manufacturing",
+      "Professional, scientific, and technical services",
+      "Real estate and rental and leasing",
+      "Retail trade",
+      "Transportation and warehousing",
+      "Utilities",
+      "Wholesale trade"
+    ]
+  },
+  "DE": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 7.2
+      },
+      {
+        "name": "Manufacturing",
+        "share": 7.0
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.2
+      },
+      {
+        "name": "Retail trade",
+        "share": 3.6
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.3
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 1.9
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 1.9
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.5
+      },
+      {
+        "name": "Educational services",
+        "share": 0.5
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.5
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction",
+      "Other services (except government and government enterprises)",
+      "Utilities",
+      "Wholesale trade"
+    ]
+  },
+  "FL": {
+    "industries": [
+      {
+        "name": "Government and government enterprises",
+        "share": 7.9
+      },
+      {
+        "name": "Retail trade",
+        "share": 7.1
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.9
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.6
+      },
+      {
+        "name": "Manufacturing",
+        "share": 5.3
+      },
+      {
+        "name": "Construction",
+        "share": 5.2
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 4.4
+      },
+      {
+        "name": "Information",
+        "share": 3.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.8
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.6
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.3
+      },
+      {
+        "name": "Utilities",
+        "share": 2.0
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.4
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.4
+      },
+      {
+        "name": "Educational services",
+        "share": 0.8
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.4
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.1
+      }
+    ],
+    "withheld": []
+  },
+  "GA": {
+    "industries": [
+      {
+        "name": "Government and government enterprises",
+        "share": 9.4
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 8.5
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 7.1
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 6.9
+      },
+      {
+        "name": "Information",
+        "share": 6.6
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.6
+      },
+      {
+        "name": "Construction",
+        "share": 4.9
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.7
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.9
+      },
+      {
+        "name": "Utilities",
+        "share": 1.8
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.7
+      },
+      {
+        "name": "Educational services",
+        "share": 1.0
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.7
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.3
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.2
+      }
+    ],
+    "withheld": []
+  },
+  "HI": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 7.5
+      },
+      {
+        "name": "Retail trade",
+        "share": 7.1
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 6.2
+      },
+      {
+        "name": "Construction",
+        "share": 5.6
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 4.8
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 4.5
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 3.2
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.9
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.3
+      },
+      {
+        "name": "Utilities",
+        "share": 2.3
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.2
+      },
+      {
+        "name": "Educational services",
+        "share": 1.1
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.0
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Information",
+      "Manufacturing",
+      "Mining, quarrying, and oil and gas extraction"
+    ]
+  },
+  "IA": {
+    "industries": [
+      {
+        "name": "Real estate and rental and leasing",
+        "share": 8.5
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 6.2
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.0
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.5
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 5.2
+      },
+      {
+        "name": "Construction",
+        "share": 4.9
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 3.7
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.1
+      },
+      {
+        "name": "Information",
+        "share": 2.6
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.2
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.0
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 1.9
+      },
+      {
+        "name": "Utilities",
+        "share": 1.6
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.5
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.9
+      },
+      {
+        "name": "Educational services",
+        "share": 0.7
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.2
+      }
+    ],
+    "withheld": []
+  },
+  "ID": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 8.6
+      },
+      {
+        "name": "Retail trade",
+        "share": 7.5
+      },
+      {
+        "name": "Construction",
+        "share": 6.8
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.8
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.3
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 5.4
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 3.5
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.3
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.1
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.7
+      },
+      {
+        "name": "Information",
+        "share": 2.6
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 2.2
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.9
+      },
+      {
+        "name": "Utilities",
+        "share": 1.5
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.2
+      },
+      {
+        "name": "Educational services",
+        "share": 0.8
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.8
+      }
+    ],
+    "withheld": []
+  },
+  "IL": {
+    "industries": [
+      {
+        "name": "Government and government enterprises",
+        "share": 8.6
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 8.5
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 8.2
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 7.3
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.1
+      },
+      {
+        "name": "Information",
+        "share": 4.3
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.9
+      },
+      {
+        "name": "Construction",
+        "share": 3.5
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.0
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.1
+      },
+      {
+        "name": "Utilities",
+        "share": 1.9
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.3
+      },
+      {
+        "name": "Educational services",
+        "share": 1.3
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.2
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.0
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.2
+      }
+    ],
+    "withheld": []
+  },
+  "IN": {
+    "industries": [
+      {
+        "name": "Government and government enterprises",
+        "share": 7.8
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.3
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.7
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 5.0
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.7
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.6
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.2
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.1
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.1
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.0
+      },
+      {
+        "name": "Educational services",
+        "share": 1.0
+      }
+    ],
+    "withheld": [
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction",
+      "Utilities",
+      "Wholesale trade"
+    ]
+  },
+  "KS": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 8.3
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.4
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.2
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.1
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.0
+      },
+      {
+        "name": "Construction",
+        "share": 4.5
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 4.1
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 3.3
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.0
+      },
+      {
+        "name": "Information",
+        "share": 2.8
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.8
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.4
+      },
+      {
+        "name": "Utilities",
+        "share": 1.9
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.7
+      },
+      {
+        "name": "Educational services",
+        "share": 0.6
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.6
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.6
+      }
+    ],
+    "withheld": []
+  },
+  "KY": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 9.1
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 8.2
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 7.9
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.2
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 5.0
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 4.3
+      },
+      {
+        "name": "Construction",
+        "share": 3.9
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.4
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.9
+      },
+      {
+        "name": "Information",
+        "share": 2.3
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.1
+      },
+      {
+        "name": "Utilities",
+        "share": 1.7
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.1
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.9
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.5
+      },
+      {
+        "name": "Educational services",
+        "share": 0.5
+      }
+    ],
+    "withheld": []
+  },
+  "LA": {
+    "industries": [
+      {
+        "name": "Retail trade",
+        "share": 6.5
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 5.2
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 4.9
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 4.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.2
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.8
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.0
+      },
+      {
+        "name": "Educational services",
+        "share": 1.1
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.0
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.0
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Information",
+      "Manufacturing",
+      "Mining, quarrying, and oil and gas extraction",
+      "Utilities",
+      "Wholesale trade"
+    ]
+  },
+  "MA": {
+    "industries": [
+      {
+        "name": "Manufacturing",
+        "share": 9.2
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 9.0
+      },
+      {
+        "name": "Government and government enterprises",
+        "share": 8.4
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 4.6
+      },
+      {
+        "name": "Retail trade",
+        "share": 4.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.1
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.7
+      },
+      {
+        "name": "Educational services",
+        "share": 2.7
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.1
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.0
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction",
+      "Transportation and warehousing",
+      "Utilities"
+    ]
+  },
+  "MD": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 8.0
+      },
+      {
+        "name": "Construction",
+        "share": 5.8
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.4
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.3
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 4.7
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.9
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.4
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.3
+      },
+      {
+        "name": "Utilities",
+        "share": 1.6
+      },
+      {
+        "name": "Educational services",
+        "share": 1.4
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.3
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.0
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Information",
+      "Manufacturing",
+      "Mining, quarrying, and oil and gas extraction"
+    ]
+  },
+  "ME": {
+    "industries": [
+      {
+        "name": "Manufacturing",
+        "share": 8.3
+      },
+      {
+        "name": "Retail trade",
+        "share": 8.3
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 7.7
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.5
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 4.8
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.6
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.2
+      },
+      {
+        "name": "Educational services",
+        "share": 1.5
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.2
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.0
+      }
+    ],
+    "withheld": [
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction",
+      "Transportation and warehousing",
+      "Utilities"
+    ]
+  },
+  "MI": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 8.4
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 8.0
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 7.7
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.5
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.0
+      },
+      {
+        "name": "Construction",
+        "share": 4.0
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.9
+      },
+      {
+        "name": "Information",
+        "share": 2.9
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.8
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.4
+      },
+      {
+        "name": "Utilities",
+        "share": 2.1
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.9
+      },
+      {
+        "name": "Educational services",
+        "share": 0.7
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.7
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.2
+      }
+    ],
+    "withheld": []
+  },
+  "MN": {
+    "industries": [
+      {
+        "name": "Government and government enterprises",
+        "share": 9.2
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 9.0
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 7.6
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.9
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.5
+      },
+      {
+        "name": "Construction",
+        "share": 5.0
+      },
+      {
+        "name": "Information",
+        "share": 3.3
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.2
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 3.2
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.5
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.4
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.1
+      },
+      {
+        "name": "Utilities",
+        "share": 1.7
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.5
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.1
+      },
+      {
+        "name": "Educational services",
+        "share": 0.9
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.3
+      }
+    ],
+    "withheld": []
+  },
+  "MO": {
+    "industries": [
+      {
+        "name": "Finance and insurance",
+        "share": 9.5
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 9.2
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 7.0
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.7
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.4
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.3
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.0
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.9
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.3
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.2
+      },
+      {
+        "name": "Utilities",
+        "share": 1.7
+      },
+      {
+        "name": "Educational services",
+        "share": 1.1
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.1
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction"
+    ]
+  },
+  "MS": {
+    "industries": [
+      {
+        "name": "Retail trade",
+        "share": 8.1
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 7.6
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.2
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.3
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 4.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.9
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 3.8
+      },
+      {
+        "name": "Construction",
+        "share": 3.7
+      },
+      {
+        "name": "Utilities",
+        "share": 3.4
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.9
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.2
+      },
+      {
+        "name": "Information",
+        "share": 1.8
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.1
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.1
+      },
+      {
+        "name": "Educational services",
+        "share": 0.7
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.6
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.5
+      }
+    ],
+    "withheld": []
+  },
+  "MT": {
+    "industries": [
+      {
+        "name": "Retail trade",
+        "share": 7.0
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.6
+      },
+      {
+        "name": "Construction",
+        "share": 6.3
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.2
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.7
+      },
+      {
+        "name": "Manufacturing",
+        "share": 5.2
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 4.7
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.8
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 3.6
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 3.3
+      },
+      {
+        "name": "Information",
+        "share": 2.8
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.5
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.2
+      },
+      {
+        "name": "Utilities",
+        "share": 1.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.3
+      },
+      {
+        "name": "Educational services",
+        "share": 0.5
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 0.4
+      }
+    ],
+    "withheld": []
+  },
+  "NC": {
+    "industries": [
+      {
+        "name": "Government and government enterprises",
+        "share": 10.8
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 7.5
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 6.8
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.9
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.8
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.5
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.9
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.5
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.0
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.0
+      },
+      {
+        "name": "Utilities",
+        "share": 1.8
+      },
+      {
+        "name": "Educational services",
+        "share": 1.2
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.8
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction"
+    ]
+  },
+  "ND": {
+    "industries": [
+      {
+        "name": "Manufacturing",
+        "share": 8.7
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 7.9
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 7.7
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 6.3
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 5.6
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.5
+      },
+      {
+        "name": "Construction",
+        "share": 5.3
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 1.5
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 0.9
+      },
+      {
+        "name": "Educational services",
+        "share": 0.3
+      }
+    ],
+    "withheld": [
+      "Accommodation and food services",
+      "Arts, entertainment, and recreation",
+      "Information",
+      "Other services (except government and government enterprises)",
+      "Professional, scientific, and technical services",
+      "Transportation and warehousing",
+      "Utilities"
+    ]
+  },
+  "NE": {
+    "industries": [
+      {
+        "name": "Real estate and rental and leasing",
+        "share": 8.3
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 6.9
+      },
+      {
+        "name": "Retail trade",
+        "share": 4.7
+      },
+      {
+        "name": "Construction",
+        "share": 4.6
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 4.0
+      },
+      {
+        "name": "Information",
+        "share": 3.5
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.2
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.1
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.9
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.6
+      },
+      {
+        "name": "Educational services",
+        "share": 0.6
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.6
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Mining, quarrying, and oil and gas extraction",
+      "Transportation and warehousing",
+      "Utilities",
+      "Wholesale trade"
+    ]
+  },
+  "NH": {
+    "industries": [
+      {
+        "name": "Finance and insurance",
+        "share": 9.5
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 8.9
+      },
+      {
+        "name": "Government and government enterprises",
+        "share": 8.6
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.7
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.4
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 4.3
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 4.2
+      },
+      {
+        "name": "Information",
+        "share": 4.2
+      },
+      {
+        "name": "Construction",
+        "share": 3.0
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.3
+      },
+      {
+        "name": "Educational services",
+        "share": 2.2
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 1.7
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.6
+      },
+      {
+        "name": "Utilities",
+        "share": 1.4
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.1
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.2
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.2
+      }
+    ],
+    "withheld": []
+  },
+  "NJ": {
+    "industries": [
+      {
+        "name": "Manufacturing",
+        "share": 9.1
+      },
+      {
+        "name": "Government and government enterprises",
+        "share": 8.9
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 8.7
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.2
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.6
+      },
+      {
+        "name": "Information",
+        "share": 5.0
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.8
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.7
+      },
+      {
+        "name": "Construction",
+        "share": 3.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.6
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.4
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.0
+      },
+      {
+        "name": "Utilities",
+        "share": 1.6
+      },
+      {
+        "name": "Educational services",
+        "share": 1.1
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.9
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.1
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.1
+      }
+    ],
+    "withheld": []
+  },
+  "NM": {
+    "industries": [
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 7.8
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 7.3
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.0
+      },
+      {
+        "name": "Construction",
+        "share": 4.2
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 3.8
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.5
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 3.3
+      },
+      {
+        "name": "Manufacturing",
+        "share": 3.1
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.8
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.7
+      },
+      {
+        "name": "Information",
+        "share": 2.2
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.1
+      },
+      {
+        "name": "Utilities",
+        "share": 1.5
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.0
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.7
+      },
+      {
+        "name": "Educational services",
+        "share": 0.5
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 0.4
+      }
+    ],
+    "withheld": []
+  },
+  "NV": {
+    "industries": [
+      {
+        "name": "Construction",
+        "share": 7.8
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.8
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.3
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 5.9
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 5.3
+      },
+      {
+        "name": "Manufacturing",
+        "share": 4.5
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 4.3
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 4.2
+      },
+      {
+        "name": "Information",
+        "share": 3.5
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.3
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 3.1
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 2.8
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.6
+      },
+      {
+        "name": "Utilities",
+        "share": 1.2
+      },
+      {
+        "name": "Educational services",
+        "share": 0.5
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.2
+      }
+    ],
+    "withheld": []
+  },
+  "NY": {
+    "industries": [
+      {
+        "name": "Information",
+        "share": 9.0
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 8.6
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 7.2
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 4.1
+      },
+      {
+        "name": "Retail trade",
+        "share": 4.1
+      },
+      {
+        "name": "Manufacturing",
+        "share": 3.5
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.7
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.6
+      },
+      {
+        "name": "Construction",
+        "share": 2.6
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.5
+      },
+      {
+        "name": "Educational services",
+        "share": 1.9
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.7
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.4
+      },
+      {
+        "name": "Utilities",
+        "share": 1.3
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.3
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.1
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.0
+      }
+    ],
+    "withheld": []
+  },
+  "OH": {
+    "industries": [
+      {
+        "name": "Government and government enterprises",
+        "share": 9.6
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 8.3
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.4
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.7
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 5.4
+      },
+      {
+        "name": "Construction",
+        "share": 4.3
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.3
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.9
+      },
+      {
+        "name": "Information",
+        "share": 2.7
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.7
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.5
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.0
+      },
+      {
+        "name": "Utilities",
+        "share": 1.8
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.9
+      },
+      {
+        "name": "Educational services",
+        "share": 0.8
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.5
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.4
+      }
+    ],
+    "withheld": []
+  },
+  "OK": {
+    "industries": [
+      {
+        "name": "Manufacturing",
+        "share": 9.4
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 7.9
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.2
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 5.6
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.0
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 4.7
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 4.4
+      },
+      {
+        "name": "Construction",
+        "share": 3.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.2
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.9
+      },
+      {
+        "name": "Information",
+        "share": 2.5
+      },
+      {
+        "name": "Utilities",
+        "share": 2.2
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.2
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.6
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.3
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.7
+      },
+      {
+        "name": "Educational services",
+        "share": 0.6
+      }
+    ],
+    "withheld": []
+  },
+  "OR": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 10.1
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.3
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.8
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.5
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 5.3
+      },
+      {
+        "name": "Information",
+        "share": 4.9
+      },
+      {
+        "name": "Construction",
+        "share": 4.7
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.2
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.0
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.7
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.7
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.4
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.8
+      },
+      {
+        "name": "Utilities",
+        "share": 1.7
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.9
+      },
+      {
+        "name": "Educational services",
+        "share": 0.8
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.1
+      }
+    ],
+    "withheld": []
+  },
+  "PA": {
+    "industries": [
+      {
+        "name": "Finance and insurance",
+        "share": 8.7
+      },
+      {
+        "name": "Government and government enterprises",
+        "share": 8.2
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 8.2
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.1
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.6
+      },
+      {
+        "name": "Information",
+        "share": 4.5
+      },
+      {
+        "name": "Construction",
+        "share": 3.8
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.6
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 3.1
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.6
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.5
+      },
+      {
+        "name": "Educational services",
+        "share": 2.4
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.3
+      },
+      {
+        "name": "Utilities",
+        "share": 1.6
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 1.6
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.2
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.3
+      }
+    ],
+    "withheld": []
+  },
+  "RI": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 10.0
+      },
+      {
+        "name": "Manufacturing",
+        "share": 7.5
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.9
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.4
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.5
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 4.2
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.1
+      },
+      {
+        "name": "Educational services",
+        "share": 2.9
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.1
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.1
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.1
+      },
+      {
+        "name": "Utilities",
+        "share": 1.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 1.0
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction"
+    ]
+  },
+  "SC": {
+    "industries": [
+      {
+        "name": "Wholesale trade",
+        "share": 7.7
+      },
+      {
+        "name": "Retail trade",
+        "share": 7.2
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.5
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 6.4
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 5.3
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 4.3
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.5
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.3
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.2
+      },
+      {
+        "name": "Utilities",
+        "share": 2.1
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.0
+      },
+      {
+        "name": "Educational services",
+        "share": 0.7
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.7
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction"
+    ]
+  },
+  "SD": {
+    "industries": [
+      {
+        "name": "Wholesale trade",
+        "share": 6.6
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.5
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 3.7
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 3.7
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.1
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 1.5
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.1
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.7
+      },
+      {
+        "name": "Educational services",
+        "share": 0.5
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Finance and insurance",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction",
+      "Real estate and rental and leasing",
+      "Transportation and warehousing",
+      "Utilities"
+    ]
+  },
+  "TN": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 9.1
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 7.5
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.9
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 6.7
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.5
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 4.6
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 4.3
+      },
+      {
+        "name": "Construction",
+        "share": 3.9
+      },
+      {
+        "name": "Information",
+        "share": 3.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.7
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.4
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 2.1
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.6
+      },
+      {
+        "name": "Utilities",
+        "share": 1.4
+      },
+      {
+        "name": "Educational services",
+        "share": 1.0
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.3
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.2
+      }
+    ],
+    "withheld": []
+  },
+  "TX": {
+    "industries": [
+      {
+        "name": "Wholesale trade",
+        "share": 8.4
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 7.9
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 7.5
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 7.5
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 5.4
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.4
+      },
+      {
+        "name": "Construction",
+        "share": 4.7
+      },
+      {
+        "name": "Information",
+        "share": 4.1
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.6
+      },
+      {
+        "name": "Utilities",
+        "share": 1.8
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.8
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.3
+      },
+      {
+        "name": "Educational services",
+        "share": 0.7
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.6
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.5
+      }
+    ],
+    "withheld": []
+  },
+  "UT": {
+    "industries": [
+      {
+        "name": "Manufacturing",
+        "share": 9.8
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 7.3
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.2
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 5.6
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.3
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.8
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.6
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.3
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 1.8
+      },
+      {
+        "name": "Educational services",
+        "share": 1.3
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.1
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.9
+      }
+    ],
+    "withheld": [
+      "Agriculture, forestry, fishing and hunting",
+      "Construction",
+      "Information",
+      "Utilities",
+      "Wholesale trade"
+    ]
+  },
+  "VA": {
+    "industries": [
+      {
+        "name": "Manufacturing",
+        "share": 8.0
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 6.6
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 6.5
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.5
+      },
+      {
+        "name": "Information",
+        "share": 5.1
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 4.9
+      },
+      {
+        "name": "Construction",
+        "share": 4.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.0
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.8
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.7
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.4
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.3
+      },
+      {
+        "name": "Utilities",
+        "share": 1.6
+      },
+      {
+        "name": "Educational services",
+        "share": 0.8
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.8
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.3
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.2
+      }
+    ],
+    "withheld": []
+  },
+  "VT": {
+    "industries": [
+      {
+        "name": "Retail trade",
+        "share": 7.7
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 7.4
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 4.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 3.2
+      },
+      {
+        "name": "Educational services",
+        "share": 1.9
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 0.7
+      }
+    ],
+    "withheld": [
+      "Accommodation and food services",
+      "Agriculture, forestry, fishing and hunting",
+      "Arts, entertainment, and recreation",
+      "Construction",
+      "Finance and insurance",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction",
+      "Other services (except government and government enterprises)",
+      "Real estate and rental and leasing",
+      "Transportation and warehousing",
+      "Utilities"
+    ]
+  },
+  "WA": {
+    "industries": [
+      {
+        "name": "Retail trade",
+        "share": 9.5
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 7.9
+      },
+      {
+        "name": "Manufacturing",
+        "share": 7.6
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 6.2
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 5.5
+      },
+      {
+        "name": "Construction",
+        "share": 3.7
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 3.6
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 3.0
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.7
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.6
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 1.9
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 1.5
+      },
+      {
+        "name": "Utilities",
+        "share": 1.0
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.7
+      },
+      {
+        "name": "Educational services",
+        "share": 0.5
+      },
+      {
+        "name": "Mining, quarrying, and oil and gas extraction",
+        "share": 0.1
+      }
+    ],
+    "withheld": []
+  },
+  "WI": {
+    "industries": [
+      {
+        "name": "Government and government enterprises",
+        "share": 9.7
+      },
+      {
+        "name": "Health care and social assistance",
+        "share": 9.1
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 6.1
+      },
+      {
+        "name": "Retail trade",
+        "share": 5.7
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 5.1
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.3
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 2.3
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 1.2
+      },
+      {
+        "name": "Educational services",
+        "share": 0.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.8
+      }
+    ],
+    "withheld": [
+      "Construction",
+      "Information",
+      "Mining, quarrying, and oil and gas extraction",
+      "Other services (except government and government enterprises)",
+      "Transportation and warehousing",
+      "Utilities"
+    ]
+  },
+  "WV": {
+    "industries": [
+      {
+        "name": "Real estate and rental and leasing",
+        "share": 9.7
+      },
+      {
+        "name": "Manufacturing",
+        "share": 8.4
+      },
+      {
+        "name": "Retail trade",
+        "share": 6.6
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 4.6
+      },
+      {
+        "name": "Construction",
+        "share": 4.4
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 4.2
+      },
+      {
+        "name": "Finance and insurance",
+        "share": 4.2
+      },
+      {
+        "name": "Utilities",
+        "share": 2.9
+      },
+      {
+        "name": "Accommodation and food services",
+        "share": 2.9
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.5
+      },
+      {
+        "name": "Transportation and warehousing",
+        "share": 2.4
+      },
+      {
+        "name": "Information",
+        "share": 2.0
+      },
+      {
+        "name": "Other services (except government and government enterprises)",
+        "share": 2.0
+      },
+      {
+        "name": "Management of companies and enterprises",
+        "share": 0.9
+      },
+      {
+        "name": "Arts, entertainment, and recreation",
+        "share": 0.6
+      },
+      {
+        "name": "Educational services",
+        "share": 0.5
+      },
+      {
+        "name": "Agriculture, forestry, fishing and hunting",
+        "share": 0.3
+      }
+    ],
+    "withheld": []
+  },
+  "WY": {
+    "industries": [
+      {
+        "name": "Health care and social assistance",
+        "share": 4.5
+      },
+      {
+        "name": "Professional, scientific, and technical services",
+        "share": 4.3
+      },
+      {
+        "name": "Wholesale trade",
+        "share": 3.6
+      },
+      {
+        "name": "Administrative and support and waste management and remediation services",
+        "share": 2.0
+      },
+      {
+        "name": "Educational services",
+        "share": 0.4
+      }
+    ],
+    "withheld": [
+      "Accommodation and food services",
+      "Agriculture, forestry, fishing and hunting",
+      "Arts, entertainment, and recreation",
+      "Finance and insurance",
+      "Information",
+      "Management of companies and enterprises",
+      "Manufacturing",
+      "Other services (except government and government enterprises)",
+      "Real estate and rental and leasing",
+      "Retail trade",
+      "Transportation and warehousing",
+      "Utilities"
+    ]
+  }
+}

@@ -369,6 +369,7 @@ export type View = {
   map?: "gdp";
   gdpYear?: number;
   output?: true;
+  sectors?: true;
   single?: true;
   edition?: Edition;
   a: string;
@@ -414,6 +415,7 @@ export function withRanking(view: View, ranking: View["ranking"]): View {
   const next = { ...view, ranking };
   delete next.indicator;
   delete next.output;
+  delete next.sectors;
   if (next.map !== "gdp") delete next.gdpYear;
   return next;
 }
@@ -437,6 +439,7 @@ export function link(v: View) {
     national && !v.ranking && v.indicator && "indicator=" + v.indicator,
     gdpMap && "map=gdp",
     output && "output",
+    output && v.sectors && "sectors",
     (gdpMap || output) && isHistoricalGDPYear(v.gdpYear) && "year=" + v.gdpYear,
     v.ranking,
     v.sources && "sources",
@@ -485,6 +488,7 @@ export function parse(hash: string): View {
     ...(indicator && !ranking && { indicator }),
     ...(gdpMap && { map: "gdp" }),
     ...(output && { output: true }),
+    ...(output && options.includes("sectors") && { sectors: true }),
     ...(gdpYear !== undefined && { gdpYear }),
     ...(options.includes("sources") && { sources: true }),
     ...(ranking && { ranking }),

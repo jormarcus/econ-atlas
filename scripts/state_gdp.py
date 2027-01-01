@@ -123,7 +123,7 @@ def reproduce_history(observations):
     }
 
 
-def reproduce(observations):
+def collect_places(observations):
     rows = csv.DictReader(io.StringIO(observations))
     groups = {code: {} for code in STATES.values()}
     expected = {("SQGDP1", ""), ("SQGDP2", "")} | {("SQGDP2", sector) for sector in SECTORS}
@@ -145,15 +145,16 @@ def reproduce(observations):
         current = number(real["current"], positive=True)
         nominal = number(state["SQGDP2", ""]["current"], positive=True)
         industries = []
-        withheld = 0
+        withheld = []
         for sector in sorted(SECTORS):
             row = state["SQGDP2", sector]
-            if row["current"] == "(D)":
-                withheld += 1
-                continue
-            if not row["industry"]:
+            name = row["industry"]
+            if not name:
                 raise ValueError(f"Missing industry name for {code} {sector}")
-            industries.append((number(row["current"]), row["industry"]))
+            if row["current"] == "(D)":
+                withheld.append(name)
+            else:
+                industries.append((number(row["current"]), name))
 
         # Rank unrounded current-dollar levels before formatting their shares.
         industries.sort(key=lambda entry: (-entry[0], entry[1]))
@@ -162,22 +163,42 @@ def reproduce(observations):
             "realGrowth": real_growth(prior, current),
             "industries": [
                 {"name": name, "share": percent(100 * value / nominal)}
-                for value, name in industries[:3]
+                for value, name in industries
             ],
-            "withheld": withheld,
+            "withheld": sorted(withheld),
         }
+    return places
+
+
+def reproduce(observations):
+    places = collect_places(observations)
+    for stats in places.values():
+        stats["industries"] = stats["industries"][:3]
+        stats["withheld"] = len(stats["withheld"])
     return {"release": RELEASE, "sectorCount": len(SECTORS), "places": places}
+
+
+def reproduce_industries(observations):
+    return {
+        code: {"industries": stats["industries"][3:], "withheld": stats["withheld"]}
+        for code, stats in collect_places(observations).items()
+    }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extract", type=Path, metavar="SQGDP.zip")
-    parser.add_argument("--history", action="store_true")
+    view = parser.add_mutually_exclusive_group()
+    view.add_argument("--history", action="store_true")
+    view.add_argument("--industries", action="store_true")
     args = parser.parse_args()
     if args.extract:
+        if args.industries:
+            parser.error("--industries uses the saved observations. Use --extract alone to verify them.")
         extract_rows = extract_history if args.history else extract
         print(extract_rows(args.extract.read_bytes()), end="")
     elif args.history:
         print(json.dumps(reproduce_history((ROOT / "real-history.csv").read_text()), indent=2))
     else:
-        print(json.dumps(reproduce((ROOT / "observations.csv").read_text()), indent=2))
+        verify = reproduce_industries if args.industries else reproduce
+        print(json.dumps(verify((ROOT / "observations.csv").read_text()), indent=2))
