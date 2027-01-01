@@ -274,6 +274,37 @@ test("the rent burden layer shows all 51 ACS estimates and links to Housing", ()
   }
 });
 
+test("the monthly rent layer shows all 51 ACS estimates and margins in dollars", () => {
+  const view: View = { ...root, map: "rent" };
+  const layer = mapLayer(view);
+  const map = renderToStaticMarkup(React.createElement(MapPanel, { view, go: () => {} }));
+  const list = renderToStaticMarkup(React.createElement(Directory, { view }));
+  assert.equal(link(view), "#2026-12-r2/US/profile/Trends/jobs?map=rent");
+  assert.deepEqual(parse(link({ ...view, indicator: "cpi" })), { ...view, indicator: "cpi" });
+  assert.match(map, /Median monthly rent · 2025/);
+  assert.match(map, /Census ACS · B25064/);
+  assert.match(map, /90% margins of error in dollars per month/);
+  assert.doesNotMatch(map, /B25071|percentage points/);
+  for (const code of states) {
+    const { rent, rentError } = snapshot.places[code as keyof typeof snapshot.places];
+    const target = { ...placeView(code), tab: "Housing", id: "rent" };
+    const amount = `$${rent.toLocaleString("en-US")}`;
+    assert.equal(layer.rateFor(code), rent);
+    assert.equal(layer.reading(code), amount);
+    assert.deepEqual(layer.destination(code), target);
+    assert.deepEqual(parse(link(target)), target);
+    assert.ok(map.includes(`fill="${layer.fill(rent)}"><title>${places[code].name} · ${amount}</title>`), code);
+    assert.ok(list.includes(`<a href="${link(target)}"><span>${places[code].name}</span><span class="rent-reading"><b>${amount}</b><span>±$${rentError}</span>`), code);
+  }
+  for (const threshold of [1100, 1300, 1500, 1800]) {
+    assert.notEqual(layer.fill(threshold - 1), layer.fill(threshold));
+  }
+  for (const other of [placeView("US", edition), placeView("WA"), compare(root, "WA")]) {
+    assert.equal(link({ ...other, map: "rent" }), link(other));
+    assert.deepEqual(parse(link(other) + "?map=rent"), other);
+  }
+});
+
 test("missing, unchanged and declining payrolls retain direct profiles", () => {
   const row = catalog(review).places.DC;
   const prior = row.jobsPrior;

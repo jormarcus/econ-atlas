@@ -150,3 +150,9 @@ Accept when the map and directory agree for all 20 sectors across all 50 states 
 Jordan asked to continue with the rent burden layer after merging [PR #25](https://github.com/jormarcus/econ-atlas/pull/25). Use the existing 2025 ACS B25071 median share of household income that cash renters spend on gross rent. Color the map by the estimates and show each place’s published 90% margin of error in the directory. Keep the directory alphabetical, since estimates may overlap, and keep job growth as the default layer. There are no new reader or search observations.
 
 Accept when all 50 states and DC match the pinned estimates and margins, links open the selected state’s rent burden measure in Housing, and Back returns to the selected map layer. Check keyboard focus, reload, small screens and enlarged text. Preserve previous editions and existing layers. Keep the verified layer if a future ACS vintage fails the geographic coverage or margin checks.
+
+### 2027-01-01 · Explore monthly rent on the national map
+
+Jordan asked to continue after merging [PR #27](https://github.com/jormarcus/econ-atlas/pull/27). Add a monthly rent layer alongside rent burden. Use 2025 ACS B25064 median gross rent, including tenant-paid utilities. Put dollar estimates and the published 90% margins of error in the directory. Keep job growth as the default. There are no new reader or search observations.
+
+Accept when the map, directory and Housing detail agree for all 50 states and DC. Verify that switching between the rent layers updates the units and source, links restore each layer and Back returns to the map selector. Check keyboard access, narrow layouts and doubled text. Preserve previous editions and the existing layers. Keep the verified figures if a future ACS vintage fails the coverage or margin checks.
