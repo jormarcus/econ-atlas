@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { type View, catalog, placeView, review } from "../atlas";
-import { search, unsupported, missingTopics, type Result, type Pick, historyKey, recentPicks } from "../search";
+import { spendingSearch, search, unsupported, missingTopics, type Result, type Pick, historyKey, recentPicks } from "../search";
 
 export default function Search({
   view,
@@ -102,6 +102,10 @@ export default function Search({
       onSubmit={(e) => {
         e.preventDefault();
         const term = q.trim();
+        if (spendingSearch(term)) {
+          window.location.assign("/spending");
+          return;
+        }
         const matches = search(term, view);
         if (matches.length === 1) choose(matches[0]);
         else {

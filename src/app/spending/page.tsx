@@ -1,0 +1,331 @@
+"use client";
+
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { link, places, placeView, review, states } from "../../atlas";
+import { federalLabels, historyRows, stateLabels } from "../../spending";
+import census from "../../../data/spending/states.json";
+import "./spending.css";
+
+const palette = [
+  "#286855",
+  "#254880",
+  "#117b99",
+  "#68b7be",
+  "#db9536",
+  "#936040",
+  "#bc4643",
+  "#939fb1",
+];
+const edition = "2027-01-01";
+const omb =
+  "https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/";
+const money = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
+const compact = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  maximumFractionDigits: 2,
+});
+const byState: Record<string, number[]> = census.states;
+const last = historyRows.length - 1;
+
+function boundary(i: number, k: number) {
+  const { amounts, total } = historyRows[i];
+  return (100 * amounts.slice(0, k).reduce((a, b) => a + b, 0)) / total;
+}
+const segments: number[][] = [[]];
+historyRows.forEach(({ amounts }, i) => {
+  if (amounts.some((a) => a < 0)) segments.push([]);
+  else segments[segments.length - 1].push(i);
+});
+const bands = federalLabels.map((_, k) =>
+  segments
+    .filter((segment) => segment.length)
+    .map((segment) => {
+      const points = (edge: number) =>
+        segment.map((i) => boundary(i, edge) + "," + i);
+      return "M" + [...points(k), ...points(k + 1).reverse()].join(" ") + "Z";
+    })
+    .join(" "),
+);
+
+function Explorer() {
+  const params = useSearchParams();
+  const code = params.get("place") ?? "US";
+  const federal = code === "US";
+  const labels = federal ? federalLabels : stateLabels;
+  const category = params.get("category");
+  const chosen = category === null ? -1 : labels.indexOf(category);
+  const requested = params.get("year");
+  const index =
+    requested === null
+      ? last
+      : historyRows.findIndex((r) => String(r.year) === requested);
+  const [playing, setPlaying] = useState(false);
+  const i = index;
+  function url(place: string, year: number, focus: number) {
+    const query = new URLSearchParams({ edition, place, year: String(year) });
+    if (focus >= 0) query.set("category", labels[focus]);
+    return "/spending?" + query;
+  }
+  function select(year: number, focus = chosen, place = code) {
+    setPlaying(false);
+    window.history.pushState(null, "", url(place, year, focus));
+  }
+  useEffect(() => {
+    const stop = () => setPlaying(false);
+    window.addEventListener("popstate", stop);
+    return () => window.removeEventListener("popstate", stop);
+  }, []);
+  useEffect(() => {
+    if (!playing || !federal || index < 0) return;
+    if (index === last) {
+      setPlaying(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      const next = new URL(window.location.href);
+      next.searchParams.set("year", String(historyRows[index + 1].year));
+      window.history.replaceState(null, "", next);
+    }, 330);
+    return () => clearTimeout(timer);
+  }, [playing, federal, index]);
+  if (
+    (params.has("edition") && params.get("edition") !== edition) ||
+    (!federal && !Object.hasOwn(byState, code)) ||
+    (category !== null && chosen < 0) ||
+    (federal
+      ? index < 0
+      : requested !== null && requested !== String(census.year))
+  ) {
+    return (
+      <main className="budget">
+        <h1>Spending detail unavailable</h1>
+        <p>
+          {code === "DC"
+            ? "DC combines state and local responsibilities and is outside this state series."
+            : "This place, edition, year or category is unavailable."}
+        </p>
+        <a href="/spending">Open current federal spending</a>
+      </main>
+    );
+  }
+  const { year, total, amounts, offset } = federal
+    ? historyRows[i]
+    : {
+        year: census.year,
+        total: byState[code][0],
+        amounts: byState[code].slice(1),
+        offset: 0,
+      };
+  const unit = federal ? 1000000 : 1000;
+  const name = federal ? "Federal" : places[code].name + " state";
+  const opacity = (k: number) => (chosen < 0 || chosen === k ? 1 : 0.23);
+  return (
+    <main className="budget">
+      <div className="budget-top">
+        <a href={"/" + link(placeView(code, review))}>
+          ← Econ Atlas · {federal ? "US overview" : places[code].name}
+        </a>
+        <select
+          aria-label="Government"
+          value={code}
+          onChange={(e) =>
+            select(
+              e.target.value === "US" ? historyRows[last].year : census.year,
+              -1,
+              e.target.value,
+            )
+          }
+        >
+          <option value="US">Federal government</option>
+          {states
+            .filter((s) => s !== "DC")
+            .map((s) => (
+              <option key={s} value={s}>
+                {places[s].name}
+              </option>
+            ))}
+        </select>
+      </div>
+      <h1>{name} spending</h1>
+      <p>
+        {federal
+          ? "Taxes, borrowing and other income fund federal spending."
+          : "Federal grants help fund state spending. This includes state aid to local governments and excludes local governments’ own spending."}{" "}
+        Each dollar shows how the government spent its money overall. We can’t
+        trace your individual tax payment.
+      </p>
+      <div className="budget-sheet">
+        {federal && (
+          <section>
+            <div className="budget-controls">
+              <button
+                onClick={() => {
+                  if (playing) {
+                    setPlaying(false);
+                    return;
+                  }
+                  const start = index === last ? 0 : index;
+                  window.history.pushState(
+                    null,
+                    "",
+                    url(code, historyRows[start].year, chosen),
+                  );
+                  setPlaying(true);
+                }}
+              >
+                {playing ? "Ⅱ Pause" : index === last ? "▶ Play" : "▶ Resume"}
+              </button>
+              <input
+                type="range"
+                aria-label="Fiscal year"
+                min={historyRows[0].year}
+                max={historyRows[last].year}
+                value={year}
+                onChange={(e) => select(Number(e.target.value))}
+              />
+              <strong>{year}</strong>
+            </div>
+            <div className="scale">
+              {[0, 25, 50, 75, 100].map((n) => (
+                <span key={n}>{n}%</span>
+              ))}
+            </div>
+            <div
+              className="river"
+              role="img"
+              aria-label="Federal spending shares by fiscal year, 1940 through 2025. Select a year above for amounts."
+            >
+              <svg
+                viewBox={`0 0 100 ${last}`}
+                preserveAspectRatio="none"
+                style={{
+                  clipPath: playing
+                    ? `inset(0 0 ${100 - (100 * i) / last}% 0)`
+                    : undefined,
+                }}
+              >
+                {bands.map((points, k) => (
+                  <path
+                    key={k}
+                    d={points}
+                    fill={palette[k]}
+                    opacity={opacity(k)}
+                    stroke="white"
+                    strokeWidth=".17"
+                  />
+                ))}
+              </svg>
+              {historyRows.map(({ year: y }, j) =>
+                y % 10 === 0 || j === last ? (
+                  <span key={j} style={{ top: (100 * j) / last + "%" }}>
+                    {y}
+                  </span>
+                ) : null,
+              )}
+              {(!playing || year >= 1945) &&
+                (chosen === -1 || chosen === 0) && (
+                  <strong className="defense-label">Defense · 1945</strong>
+                )}
+              <b style={{ top: (100 * i) / last + "%" }} />
+            </div>
+            <p className="budget-note">
+              In 2024, net interest overtook national defense.{" "}
+              <button onClick={() => select(2024, 6)}>See 2024 →</button>
+            </p>
+          </section>
+        )}
+        <section>
+          <div className="budget-year">
+            Fiscal year {year} ·{" "}
+            {federal ? "Net outlays" : "General expenditure"}
+          </div>
+          <div className="budget-total" title={money.format(total * unit)}>
+            {compact.format(total * unit)}{" "}
+            <a href={federal ? omb : census.source}>
+              {federal ? "OMB · Tables 3.1 and 1.1" : "US Census Bureau"} ↗
+            </a>
+          </div>
+          {amounts.some((a) => a < 0) ? (
+            <p>
+              The chart skips this year because net spending in one category was
+              negative. See the signed amounts below.
+            </p>
+          ) : (
+            <div className="dollar">
+              {amounts.map((a, k) => (
+                <span
+                  key={k}
+                  style={{
+                    width: (100 * a) / total + "%",
+                    background: palette[k],
+                    opacity: opacity(k),
+                  }}
+                />
+              ))}
+            </div>
+          )}
+          <table>
+            <caption>Where each dollar went</caption>
+            <thead>
+              <tr>
+                <th>Purpose</th>
+                <th>Per $1</th>
+                <th>Spent</th>
+              </tr>
+            </thead>
+            <tbody>
+              {amounts.map((a, k) => (
+                <tr key={k}>
+                  <th scope="row">
+                    <button
+                      aria-pressed={chosen === k}
+                      onClick={() => select(year, chosen === k ? -1 : k)}
+                    >
+                      <i style={{ background: palette[k] }} />
+                      {labels[k]}
+                    </button>
+                  </th>
+                  <td>{((100 * a) / total).toFixed(1)}¢</td>
+                  <td>{compact.format(a * unit)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="budget-note">
+            Select a purpose to highlight it. Rounded amounts may not add to $1.
+          </p>
+          <details>
+            <summary>Exact amounts and sources</summary>
+            {labels.map((label, k) => (
+              <p key={label}>
+                {label} · {money.format(amounts[k] * unit)}
+              </p>
+            ))}
+            <strong>Total · {money.format(total * unit)}</strong>
+            <p>
+              {federal
+                ? `Other includes education, training, social services, physical resources and remaining functions, including undistributed offsetting receipts of ${money.format(offset * unit)}. These receipts reduce outlays. Health includes more than Medicaid. The 1976 transition quarter is excluded when the fiscal year moved from July to October. OMB FY 2027 budget, April 2026. Actuals only.`
+                : "Other includes police, natural resources, parks, administration, debt interest and unallocated or remaining general spending. State and federal figures overlap because of grants. Do not add them together. DC combines state and local responsibilities and is excluded."}
+            </p>
+            Edition {edition}
+          </details>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+export default function Spending() {
+  return (
+    <Suspense fallback={<p>Loading spending history…</p>}>
+      <Explorer />
+    </Suspense>
+  );
+}

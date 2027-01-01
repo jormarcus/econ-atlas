@@ -1342,3 +1342,13 @@ header {
 .legend {
   container-type: inline-size;
 }
+
+.spending-entry {
+  display: block;
+  padding: 20px 24px;
+  border-radius: 18px;
+  color: #123d73;
+  background: #ffffffba;
+  font-size: 1.15rem;
+  font-weight: 700;
+}

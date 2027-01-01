@@ -1,0 +1,226 @@
+main.budget {
+  display: block;
+  max-width: 1170px;
+  padding: 28px 4% 60px;
+  line-height: 1.45;
+}
+.budget-top,
+.budget-controls,
+.budget-total,
+.scale,
+.dollar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.budget-top,
+.budget-total {
+  flex-wrap: wrap;
+}
+.budget-top a,
+.budget-total a {
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+.budget select {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: white;
+  max-width: 100%;
+}
+.budget h1 {
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.08;
+  margin: 28px 0 10px;
+  letter-spacing: -0.04em;
+}
+.budget > p {
+  max-width: 75ch;
+  font-size: 1rem;
+  margin: 0 0 24px;
+}
+.budget-sheet {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 4%;
+  padding: 3%;
+  border-radius: 26px;
+  background: #ffffffde;
+  box-shadow: 0 12px 40px #26498312;
+}
+.budget-sheet section {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+}
+.budget-sheet section:only-child {
+  grid-column: 1/-1;
+}
+.budget-controls button {
+  background: #143e72;
+  color: white;
+  font-weight: 650;
+  border-radius: 30px;
+  padding: 10px 16px;
+}
+.budget-controls input {
+  min-width: 40px;
+  flex: 1;
+  accent-color: #1c589c;
+  cursor: pointer;
+}
+.budget-controls strong {
+  font-size: 1.35rem;
+}
+.scale {
+  margin: 20px 0 10px 40px;
+  color: #425f80;
+  font-size: 0.78rem;
+}
+.river {
+  position: relative;
+  height: clamp(390px, 54vh, 620px);
+  margin: 0 0 24px 44px;
+  background: #ecf2f8;
+}
+.river svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.river span,
+.river b {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  border-top: 1px solid #ffffff40;
+  font-size: 0.78rem;
+  text-indent: -42px;
+  line-height: 0;
+}
+.river b {
+  border-top: 2px solid #102d55;
+  box-shadow: 0 1px white;
+}
+.budget-note,
+.budget details {
+  color: #435e7f;
+  font-size: 0.89rem;
+}
+.budget-note button,
+.budget summary {
+  color: #164ca0;
+  font-weight: 650;
+  cursor: pointer;
+}
+.budget-year {
+  font-weight: 650;
+  color: #435e7f;
+}
+.budget-total {
+  font-weight: 750;
+  font-size: 2.4rem;
+  letter-spacing: -0.04em;
+}
+.budget-total a {
+  letter-spacing: normal;
+}
+.dollar {
+  gap: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 22px;
+  margin: 10px 0 22px;
+}
+.dollar span {
+  height: 100%;
+}
+.budget table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.budget caption {
+  text-align: left;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.budget tr {
+  border-bottom: 1px solid #d7e2f0;
+}
+.budget th,
+.budget td {
+  padding: 7px 2px;
+}
+.budget th:first-child {
+  text-align: left;
+}
+.budget th button {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+.budget th button[aria-pressed="true"] {
+  text-decoration: underline;
+  color: #1756c9;
+}
+.budget i {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 3px;
+}
+.budget td:nth-child(2) {
+  font-weight: 700;
+}
+.budget thead {
+  color: #456080;
+  font-size: 0.84rem;
+}
+@media (max-width: 850px) {
+  .budget-sheet {
+    display: block;
+    padding: 5%;
+  }
+  .budget-sheet section + section {
+    margin-top: 24px;
+  }
+  .budget table {
+    font-size: 0.88rem;
+  }
+  .budget-controls {
+    flex-wrap: wrap;
+  }
+  .budget-controls input {
+    width: 30%;
+  }
+  .budget {
+    overflow-wrap: anywhere;
+  }
+  .scale {
+    gap: 2px;
+  }
+  .budget td {
+    max-width: 24vw;
+  }
+}
+.defense-label {
+  position: absolute;
+  top: 5.88%;
+  left: 6%;
+  color: white;
+  font-size: 0.85rem;
+  transform: translateY(-50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .river svg {
+    clip-path: none !important;
+  }
+}
