@@ -690,7 +690,7 @@ function focusDetail(id: string, block: ScrollLogicalPosition) {
 export default function Atlas({ leaders }: { leaders: Leaders }) {
   const [view, setView] = useState(() => placeView());
   const fromMeasures = useRef(false);
-  const previousMap = useRef<View["map"]>(undefined);
+  const previousDestination = useRef<Pick<View, "map" | "output" | "sector">>({});
   const openedStory = useRef<{ id: string; state: string; origin: string; fromNational: boolean } | null>(null);
   const [unavailable, setUnavailable] = useState("");
   const storyOrigin = [
@@ -717,15 +717,20 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
   useEffect(() => {
     const keepDetail = fromMeasures.current;
     fromMeasures.current = false;
-    const enteredMapLayer = view.map && previousMap.current !== view.map;
-    previousMap.current = view.map;
+    const previous = previousDestination.current;
+    previousDestination.current = { map: view.map, output: view.output, sector: view.sector };
+    const enteredMapLayer = view.map && previous.map !== view.map;
+    const returnedToIndustryMap = enteredMapLayer && view.map === "industry"
+      && previous.output && previous.sector === view.sector;
     const previousStory = openedStory.current;
     openedStory.current = storyState
       ? { id: view.story, state: storyState, origin: storyOrigin, fromNational: view.single === true && view.a === "US" }
       : null;
     const activeId = document.activeElement?.id;
     if (unavailable || activeId === "map-layer" || activeId === "map-year" || activeId === "map-sector") return;
-    if (view.story) {
+    if (returnedToIndustryMap) {
+      focusDetail("map-sector", "nearest");
+    } else if (view.story) {
       focusDetail("story-" + view.story, "nearest");
     } else if (previousStory?.origin === storyOrigin) {
       focusDetail("story-" + previousStory.id, "nearest");
