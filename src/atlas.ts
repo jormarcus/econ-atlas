@@ -364,7 +364,7 @@ export const indicatorLabels = {
   earnings: "Hourly pay before inflation",
 };
 
-export const mapLayers = ["gdp", "industry", "burden"] as const;
+export const mapLayers = ["gdp", "industry", "burden", "rent"] as const;
 
 export type View = {
   indicator?: Indicator;

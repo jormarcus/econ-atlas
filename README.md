@@ -25,6 +25,7 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 | `#2026-12-r2/US/profile/Trends/jobs?map=gdp&year=2020` | Explore a historical GDP year on the map. Selecting a state opens that year in its GDP history. |
 | `#2026-12-r2/US/profile/Trends/jobs?map=industry&sector=31-33` | See manufacturing's share of state GDP for Q3 2026. Choose any of the 20 BEA sectors. |
 | `#2026-12-r2/US/profile/Trends/jobs?map=burden` | See the median share of household income cash renters spend on gross rent. Select a state to open Housing. |
+| `#2026-12-r2/US/profile/Trends/jobs?map=rent` | See 2025 median monthly gross rent, including tenant-paid utilities, and Census margins of error. |
 | `#2026-12-r2/US/profile/Trends/jobs?indicator=gdp` | US real GDP growth since Q3 2020 and current-dollar GDP size. Use `indicator=cpi` or `indicator=earnings` for prices or pay. |
 | `#2026-12-r2/IN/profile/Trends/jobs` | Indiana labor, GDP, leading industries, household figures and Kokomo story |
 | `#2026-12-r2/IN/profile/Trends/jobs?output` | Open Indiana’s GDP, seven-year growth history and expandable breakdown of 20 industry sectors. Also available by searching “Indiana GDP”. |
