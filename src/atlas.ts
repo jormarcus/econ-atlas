@@ -364,9 +364,11 @@ export const indicatorLabels = {
   earnings: "Hourly pay before inflation",
 };
 
+export const mapLayers = ["gdp", "industry", "burden"] as const;
+
 export type View = {
   indicator?: Indicator;
-  map?: "gdp" | "industry";
+  map?: (typeof mapLayers)[number];
   sector?: GDPSector;
   gdpYear?: number;
   output?: true;
@@ -441,8 +443,7 @@ export function link(v: View) {
   const sector = industryMap ? v.sector ?? defaultGDPSector : output ? v.sector : undefined;
   const detail = [
     national && !v.ranking && v.indicator && "indicator=" + v.indicator,
-    gdpMap && "map=gdp",
-    industryMap && "map=industry",
+    national && v.map && "map=" + v.map,
     output && "output",
     output && v.sectors && "sectors",
     sector && "sector=" + sector,
@@ -478,7 +479,7 @@ export function parse(hash: string): View {
   const ranking = options.find(
     (option) => option === "high" || option === "low",
   );
-  const map = national ? (["gdp", "industry"] as const).find((key) => options.includes("map=" + key)) : undefined;
+  const map = national ? mapLayers.find((key) => options.includes("map=" + key)) : undefined;
   const output = single && a !== "US" && date === review && !ranking && options.includes("output");
   const sector = map === "industry" || output
     ? gdpSectors.find(([key]) => options.includes("sector=" + key))?.[0] ?? (map === "industry" ? defaultGDPSector : undefined)

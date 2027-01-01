@@ -57,9 +57,9 @@ export function Measures({
         ))}
       </nav>
       <div className="selected" aria-live="polite">
-        <strong>
+        <h3 id="selected-measure" tabIndex={-1}>
           {m.label} · {amount(id)}
-        </strong>
+        </h3>
         <p>
           <a href={a === "US" && labor ? labor.url : m.url}>
             {m.source} · {m.year}

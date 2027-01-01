@@ -144,3 +144,9 @@ Accept when each profile accounts for all 20 sectors, Indiana manufacturing stil
 Jordan asked to continue with the industry layer after merging [PR #24](https://github.com/jormarcus/econ-atlas/pull/24). Reuse the verified Q3 2026 BEA shares so readers can see where a given sector accounts for more of state GDP. Keep payroll growth as the default map and start the industry layer on manufacturing. Use the same share bands for every sector. There are no new reader or search observations.
 
 Accept when the map and directory agree for all 20 sectors across all 50 states and DC, withheld figures stay distinct from published zeroes, and selecting a place opens the matching row of its GDP breakdown. Verify sector links, Back, keyboard focus, and narrow layouts with enlarged text. Preserve the earlier edition, GDP growth years, and national indicator links. Retain the verified layer if a future release fails the sector coverage or denominator checks.
+
+### 2027-01-01 · Explore rent burden on the national map
+
+Jordan asked to continue with the rent burden layer after merging [PR #25](https://github.com/jormarcus/econ-atlas/pull/25). Use the existing 2025 ACS B25071 median share of household income that cash renters spend on gross rent. Color the map by the estimates and show each place’s published 90% margin of error in the directory. Keep the directory alphabetical, since estimates may overlap, and keep job growth as the default layer. There are no new reader or search observations.
+
+Accept when all 50 states and DC match the pinned estimates and margins, links open the selected state’s rent burden measure in Housing, and Back returns to the selected map layer. Check keyboard focus, reload, small screens and enlarged text. Preserve previous editions and existing layers. Keep the verified layer if a future ACS vintage fails the geographic coverage or margin checks.
