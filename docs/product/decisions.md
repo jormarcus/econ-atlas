@@ -132,3 +132,9 @@ Accept when Q3 2020–2026 reproduce from the saved national source rows and the
 Jordan asked to continue after US GDP history. Show the US growth rate for the selected map year and summarize how many of the 50 states and DC grew, declined, or rounded to zero. Use the verified national series for the US rate and count the displayed state readings for the same period. This gives the map a national reference and a way to read the states as a group without choosing peers. There are no new reader or search observations.
 
 Accept when each year matches the national history and all 51 state and DC entries are accounted for. Confirm Q3 2020 shows US growth of −1.4% with 15 growing, 35 declining and one rounding to zero. Keep the existing layer defaults and links. Test the year selector, enlarged text and keyboard updates. Retain the verified edition if the periods diverge on refresh. Recheck at the next BEA release.
+
+### 2026-12-31 · State GDP industry breakdown
+
+Jordan asked to continue feature work after the national map context. Keep the three largest disclosed sectors visible on each current state profile. Add a disclosure for the remaining sectors using the 20 non-overlapping SQGDP2 rows from the saved December 23 BEA extract. Order numeric shares by unrounded value added and list withheld sector names separately. Use the same current-dollar state GDP denominator and quarter as the leading shares. There are no new reader or search observations.
+
+Accept when each profile accounts for all 20 sectors, Indiana manufacturing still shows 25.0%, and DC distinguishes its published 0.0% mining share from its 14 withheld sectors. Keep the quarter, source and difference between output and employment visible. Verify the disclosure with a keyboard, on narrow layouts and with doubled text. Retain the verified breakdown if the next release fails coverage or denominator checks.
