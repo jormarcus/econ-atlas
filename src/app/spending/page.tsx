@@ -84,14 +84,13 @@ function Explorer() {
   }, []);
   useEffect(() => {
     if (!playing || !federal || index < 0) return;
-    if (index === last) {
-      setPlaying(false);
-      return;
-    }
+    // The URL may still show the final year while a replay starts.
+    if (index === last) return;
     const timer = setTimeout(() => {
       const next = new URL(window.location.href);
       next.searchParams.set("year", String(historyRows[index + 1].year));
       window.history.replaceState(null, "", next);
+      if (index + 1 === last) setPlaying(false);
     }, 330);
     return () => clearTimeout(timer);
   }, [playing, federal, index]);
@@ -229,14 +228,18 @@ function Explorer() {
                   </span>
                 ) : null,
               )}
-              {(!playing || year >= 1945) &&
+              {(!playing || year >= 1956) &&
                 (chosen === -1 || chosen === 0) && (
-                  <strong className="defense-label">Defense · 1945</strong>
+                  <strong className="defense-label">Defense</strong>
                 )}
               <b style={{ top: (100 * i) / last + "%" }} />
             </div>
             <p className="budget-note">
-              In 2024, net interest overtook national defense.{" "}
+              The gap marks{" "}
+              <button onClick={() => select(1944, 5)}>
+                negative net veterans spending in 1944
+              </button>
+              . In 2024, net interest overtook national defense.{" "}
               <button onClick={() => select(2024, 6)}>See 2024 →</button>
             </p>
           </section>

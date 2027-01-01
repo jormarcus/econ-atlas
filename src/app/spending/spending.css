@@ -213,8 +213,8 @@ main.budget {
 }
 .defense-label {
   position: absolute;
-  top: 5.88%;
-  left: 6%;
+  top: 15.29%;
+  left: 12%;
   color: white;
   font-size: 0.85rem;
   transform: translateY(-50%);
@@ -222,5 +222,14 @@ main.budget {
 @media (prefers-reduced-motion: reduce) {
   .river svg {
     clip-path: none !important;
+  }
+}
+@media (max-width: 850px) {
+  .budget td {
+    white-space: nowrap;
+    font-size: clamp(12px, 3.4vw, 15px);
+  }
+  .budget th button {
+    overflow-wrap: anywhere;
   }
 }
