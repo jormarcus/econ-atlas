@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MapPanel } from "../src/app/Atlas";
+import { Measures } from "../src/app/Measures";
 import {
   Labor,
   Directory,
@@ -30,6 +31,7 @@ import {
 import { search } from "../src/search";
 import { profileFor } from "../src/profile";
 import snapshot from "../data/2026-12-r2/snapshot.json";
+import bls from "../data/labor/2026-12-28.json";
 import gdp from "../data/state-gdp/2026-12-23/summary.json";
 import history from "../data/state-gdp/2026-12-23/growth-history.json";
 import breakdown from "../data/state-gdp/2026-12-23/industry-breakdown.json";
@@ -303,6 +305,46 @@ test("the monthly rent layer shows all 51 ACS estimates and margins in dollars",
     assert.equal(link({ ...other, map: "rent" }), link(other));
     assert.deepEqual(parse(link(other) + "?map=rent"), other);
   }
+});
+
+test("the unemployment map uses the November BLS rates and opens the rate detail", () => {
+  const view: View = { ...root, map: "unemployment" };
+  const layer = mapLayer(view);
+  const map = renderToStaticMarkup(React.createElement(MapPanel, { view, go: () => {} }));
+  const list = renderToStaticMarkup(React.createElement(Directory, { view }));
+  const stateRates = new Map(bls.tables["laus.t01"].rows.map((row) => [row[0], Number(row.at(-1))]));
+  assert.equal(stateRates.size, states.length);
+  assert.equal(link(view), "#2026-12-r2/US/profile/Trends/jobs?map=unemployment");
+  assert.deepEqual(parse(link({ ...view, indicator: "cpi" })), { ...view, indicator: "cpi" });
+  assert.match(map, /Unemployment rate · November 2026/);
+  assert.match(map, /Share of the civilian labor force that was unemployed/);
+  assert.match(map, /State and DC rates are preliminary/);
+  assert.match(list, /November 2026 · Preliminary/);
+  assert.equal(layer.rateFor("US"), Number(bls.tables["empsit.t01"].rows[0].at(-1)));
+  assert.match(map, /US unemployment 4\.0%/);
+  assert.ok(map.includes(bls.tables["empsit.t01"].url));
+  assert.equal(layer.source, bls.tables["laus.t01"].url);
+  for (const code of states) {
+    const rate = stateRates.get(places[code].name)!;
+    const label = `${rate.toFixed(1)}%`;
+    const target = { ...placeView(code), id: "unemploymentCurrent" };
+    assert.equal(layer.rateFor(code), rate);
+    assert.deepEqual(layer.destination(code), target);
+    assert.deepEqual(parse(link(target)), target);
+    assert.ok(map.includes(`fill="${layer.fill(rate)}"><title>${places[code].name} · ${label}</title>`), code);
+    assert.ok(list.includes(`<a href="${link(target)}"><span>${places[code].name}</span><b>${label}</b>`), code);
+    const profile = renderToStaticMarkup(React.createElement(Measures, { view: target, go: () => {}, peerSelector: null }));
+    assert.ok(profile.includes(`id="selected-measure" tabindex="-1">Unemployment rate · ${label}</h3>`), code);
+  }
+  assert.equal(layer.reading("unknown"), "Unavailable");
+  assert.equal(layer.fill(NaN), "url(#missing)");
+  for (const threshold of [3, 3.5, 4, 4.5]) {
+    assert.notEqual(layer.fill(threshold - 0.1), layer.fill(threshold));
+  }
+  for (const other of [placeView("US", edition), placeView("WA"), compare(root, "WA")]) {
+    assert.deepEqual(parse(link(other) + "?map=unemployment"), other);
+  }
+  assert.equal(parse("#2026-12/IN/profile/Trends/unemploymentCurrent").id, "rent");
 });
 
 test("missing, unchanged and declining payrolls retain direct profiles", () => {

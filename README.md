@@ -21,6 +21,7 @@ The root and undated links open the second December edition, `2026-12-r2`. Links
 | Fragment | Expected result |
 | --- | --- |
 | `#2026-12-r2/US/profile/Trends/jobs` | National update, annual payroll growth map and state directory |
+| `#2026-12-r2/US/profile/Trends/jobs?map=unemployment` | Explore November 2026 unemployment rates and open a state's rate in Trends. |
 | `#2026-12-r2/US/profile/Trends/jobs?map=gdp` | Real GDP map, national growth rate and number of states with gains or declines from Q3 2025 to Q3 2026 |
 | `#2026-12-r2/US/profile/Trends/jobs?map=gdp&year=2020` | Explore a historical GDP year on the map. Selecting a state opens that year in its GDP history. |
 | `#2026-12-r2/US/profile/Trends/jobs?map=industry&sector=31-33` | See manufacturing's share of state GDP for Q3 2026. Choose any of the 20 BEA sectors. |

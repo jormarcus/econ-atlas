@@ -57,27 +57,39 @@ const rentBands = [
   { start: 1500, label: "$1,500–<$1,800" },
   { start: 1800, label: "$1,800 and up" },
 ];
+const unemploymentBands = [
+  { start: 0, label: "Under 3%" },
+  { start: 3, label: "3–<3.5%" },
+  { start: 3.5, label: "3.5–<4%" },
+  { start: 4, label: "4–<4.5%" },
+  { start: 4.5, label: "4.5% and up" },
+];
 const bandColors = ["#e0f3f7", "#a0d9eb", "#509cda", "#205db7", "#092c6f"];
 
 export function mapLayer(view: View) {
   const map = supportsMapLayers(view) ? view.map : undefined;
   const gdp = map === "gdp";
+  const unemployment = map === "unemployment";
   const housingMeasure = map === "rent" || map === "burden" ? map : undefined;
   const sector = map === "industry" ? view.sector ?? defaultGDPSector : undefined;
-  const bands = housingMeasure === "rent" ? rentBands : housingMeasure === "burden" ? burdenBands : sector ? industryBands : undefined;
+  const bands = unemployment ? unemploymentBands : housingMeasure === "rent" ? rentBands
+    : housingMeasure === "burden" ? burdenBands : sector ? industryBands : undefined;
   const year = isHistoricalGDPYear(view.gdpYear) ? view.gdpYear : latestGDPYear;
   const yearIndex = gdpYears.indexOf(year);
   const rateFor = (code: string) => {
     if (sector) return industryGDPShare(code, sector) ?? NaN;
     if (housingMeasure) return value(code, housingMeasure, view.edition);
+    if (unemployment) return value(code, "unemploymentCurrent", view.edition);
     if (gdp) return gdpHistory[code]?.[yearIndex] ?? NaN;
     return value(code, "jobs", view.edition);
   };
   const { measures } = catalog(view.edition);
-  const housing = housingMeasure ? measures[housingMeasure] : undefined;
+  const measure = housingMeasure ? measures[housingMeasure]
+    : unemployment ? measures.unemploymentCurrent : undefined;
   const jobMeasure = measures.jobs;
   return {
     gdp,
+    unemployment,
     housingMeasure,
     sector,
     bands,
@@ -90,18 +102,21 @@ export function mapLayer(view: View) {
       if (rate >= 6) return "#092c6f";
       return shade(rate, 1.5);
     },
-    label: housingMeasure === "rent" ? "Median monthly rent" : housingMeasure === "burden" ? "Rent share of household income" : sector ? gdpSectorNames[sector] : gdp ? "Real GDP growth" : "Nonfarm payroll growth",
-    period: housing?.year ?? (sector ? release.quarter : gdp ? `Q3 ${year - 1} – Q3 ${year}` : view.edition === review ? "Nov 2025 – Nov 2026" : "Oct 2025 – Oct 2026"),
-    source: housing?.url ?? (sector || gdp ? release.url : jobMeasure.url),
+    label: housingMeasure === "rent" ? "Median monthly rent" : housingMeasure === "burden" ? "Rent share of household income"
+      : measure?.label ?? (sector ? gdpSectorNames[sector] : gdp ? "Real GDP growth" : "Nonfarm payroll growth"),
+    period: measure?.year ?? (sector ? release.quarter : gdp ? `Q3 ${year - 1} – Q3 ${year}` : view.edition === review ? "Nov 2025 – Nov 2026" : "Oct 2025 – Oct 2026"),
+    source: measure?.url ?? (sector || gdp ? release.url : jobMeasure.url),
     rateFor,
     reading: (code: string) => {
       if (sector) return stateGDP[code] ? formatGDPShare(rateFor(code)) : "Unavailable";
       if (housingMeasure) return format(housingMeasure, rateFor(code), false, view.edition);
+      if (unemployment) return format("unemploymentCurrent", rateFor(code), false, view.edition);
       return gdp ? formatRealGrowth(rateFor(code)) : growth(code, view.edition);
     },
     destination: (code: string): View => ({
       ...placeView(code, view.edition),
       ...(housingMeasure && { tab: "Housing", id: housingMeasure }),
+      ...(unemployment && { id: "unemploymentCurrent" }),
       ...(gdp && { output: true }),
       ...(sector && { output: true, sector }),
       ...(gdp && year !== latestGDPYear && { gdpYear: year }),
@@ -264,7 +279,7 @@ export function Directory({ view }: { view: View }) {
             location.hash = link(layer.destination(matches[0]));
         }}
       />
-      <small>{layer.label} · {layer.sector && "Share of GDP · "}{layer.period}</small>
+      <small>{layer.label} · {layer.sector && "Share of GDP · "}{layer.period}{layer.unemployment && " · Preliminary"}</small>
       <div className="stateList">
         {matches.map((k) => {
           const measure = layer.housingMeasure;
@@ -302,10 +317,15 @@ export function Legend({ view }: { view: View }) {
             <li key={label}><i style={{ background: layer.fill(start) }} />{label}</li>
           ))}
         </ul>
-        <p><i className="missing" /> {housing ? "Unavailable" : "Withheld by BEA"} ·{" "}
-          <a href={layer.source}>{housing === "rent" ? "Census ACS · B25064" : housing === "burden" ? "Census ACS · B25071" : "BEA state GDP"}</a>
+        <p><i className="missing" /> {layer.sector ? "Withheld by BEA" : "Unavailable"} ·{" "}
+          <a href={layer.source}>{housing === "rent" ? "Census ACS · B25064" : housing === "burden" ? "Census ACS · B25071"
+            : layer.unemployment ? "BLS state unemployment" : "BEA state GDP"}</a>
         </p>
         {housing && <p>The list shows 90% margins of error in {housing === "rent" ? "dollars per month" : "percentage points (pp)"}. Estimates can overlap.</p>}
+        {layer.unemployment && <>
+          <p>Seasonally adjusted. State and DC rates are preliminary.</p>
+          <p><strong>US unemployment {layer.reading("US")}</strong> · <a href={laborSources("unemploymentCurrent", view.edition)?.url}>BLS national rate</a></p>
+        </>}
       </div>
     );
   }

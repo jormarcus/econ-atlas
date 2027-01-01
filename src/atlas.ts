@@ -215,13 +215,20 @@ reviewMeasures.unemployment = {
   note: "Change in the seasonally adjusted unemployment rate in percentage points. November 2026 rates are preliminary for states and DC. The US rate has no preliminary flag.",
   url: "https://www.bls.gov/news.release/laus.t01.htm",
 };
+reviewMeasures.unemploymentCurrent = {
+  ...reviewMeasures.unemployment,
+  label: "Unemployment rate",
+  unit: "percent",
+  year: "November 2026",
+  note: "Seasonally adjusted share of the civilian labor force that is unemployed. November 2026 rates are preliminary for states and DC.",
+};
 
 const original = { places, tabs, measures };
 const revised: typeof original = {
   places: candidate.places as typeof places,
   tabs: {
     ...tabs,
-    Trends: ["jobs", "count", "unemployment", ...tabs.Trends.slice(2)],
+    Trends: ["jobs", "count", "unemploymentCurrent", "unemployment", ...tabs.Trends.slice(2)],
   },
   measures: reviewMeasures,
 };
@@ -231,7 +238,7 @@ export function catalog(date: Edition = edition) {
 
 export function laborSources(id: string, date: Edition = edition) {
   if (date !== review) return;
-  if (id === "unemployment")
+  if (id === "unemployment" || id === "unemploymentCurrent")
     return {
       local: "LAUS · Table 1",
       national: "US · Current Population Survey · Table A-1",
@@ -364,7 +371,7 @@ export const indicatorLabels = {
   earnings: "Hourly pay before inflation",
 };
 
-export const mapLayers = ["gdp", "industry", "burden", "rent"] as const;
+export const mapLayers = ["gdp", "industry", "burden", "rent", "unemployment"] as const;
 
 export type View = {
   indicator?: Indicator;
