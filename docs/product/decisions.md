@@ -139,6 +139,12 @@ Jordan asked to continue feature work after the national map context. Keep the t
 
 Accept when each profile accounts for all 20 sectors, Indiana manufacturing still shows 25.0%, and DC distinguishes its published 0.0% mining share from its 14 withheld sectors. Keep the quarter, source and difference between output and employment visible. Verify the disclosure with a keyboard, on narrow layouts and with doubled text. The open breakdown should survive Back and reload on an explicit link. Retain the verified breakdown if the next release fails coverage or denominator checks.
 
+### 2027-01-01 · Spending history proposal
+
+Jordan shared four frames of a federal spending animation and asked about state coverage. No reader study or aggregate search evidence supports changing the opening view. Jordan approved [Plan 006](../plans/active/006_spending-history.plan.md) for implementation. Start with a US overview link to the latest verified actual year, cents per dollar spent and a vertical history with optional playback. Check OMB coverage from 1940. Follow with separate state profiles once Census general spending reconciles across all 50 states. Explain DC separately.
+
+Require dated, reconciled totals, accessible year selection, a table and restorable links. Withhold unverified years and preserve the prior edition on refresh failure. At first reader review, revise the interaction or wording unless four of five readers can find a category in two years and distinguish spending shares from their personal tax payments.
+
 ### 2027-01-01 · Explore industry shares on the national map
 
 Jordan asked to continue with the industry layer after merging [PR #24](https://github.com/jormarcus/econ-atlas/pull/24). Reuse the verified Q3 2026 BEA shares so readers can see where a given sector accounts for more of state GDP. Keep payroll growth as the default map and start the industry layer on manufacturing. Use the same share bands for every sector. There are no new reader or search observations.
@@ -156,3 +162,15 @@ Accept when all 50 states and DC match the pinned estimates and margins, links o
 Jordan asked to continue after merging [PR #27](https://github.com/jormarcus/econ-atlas/pull/27). Add a monthly rent layer alongside rent burden. Use 2025 ACS B25064 median gross rent, including tenant-paid utilities. Put dollar estimates and the published 90% margins of error in the directory. Keep job growth as the default. There are no new reader or search observations.
 
 Accept when the map, directory and Housing detail agree for all 50 states and DC. Verify that switching between the rent layers updates the units and source, links restore each layer and Back returns to the map selector. Check keyboard access, narrow layouts and doubled text. Preserve previous editions and the existing layers. Keep the verified figures if a future ACS vintage fails the coverage or margin checks.
+
+### 2027-01-01 · Reading the federal timeline
+
+Jordan approved direct labels, historical notes, smoother playback and a mobile readout after reviewing [Plan 006](../plans/active/006_spending-history.plan.md). Keep the vertical timeline and current opening. Use OMB actuals for fiscal 1940–2025. Verify each milestone against the series. Reveal notes as playback reaches them, keep the 1944 gap and preserve signed values. Show the selected purpose, year and share above the chart, following the largest category when none is selected.
+
+Accept when labels fit, cents match the table, pause and scrubbing stop motion, and phone, enlarged text, reduced motion and keyboard checks pass. Keep the table available for narrow bands. At the first reader review, simplify annotations if fewer than four of five readers can find one category in two years. No new reader data is available.
+
+### 2027-01-01 · Desktop spending timeline
+
+Jordan approved a full-width federal chart with fiscal years running left to right on desktop and the breakdown below. Keep the vertical timeline through the existing 850px mobile breakpoint. This updates [Plan 006](../plans/active/006_spending-history.plan.md) following screenshot review. No new reader observations are available.
+
+Verify the same FY 1940–2025 shares, signed 1944 gap, labels, milestones, playback, year and category through resizing. Check keyboard use and doubled text. At the first reader review, revisit the breakpoint if labels collide or readers lose their selection.

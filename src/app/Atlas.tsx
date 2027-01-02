@@ -910,6 +910,12 @@ export default function Atlas({ leaders }: { leaders: Leaders }) {
               </div>
             </div>
           )}
+          {view.edition === review && (
+            view.a === "DC" ? <p>DC combines state and local functions, so it is outside the state spending series.</p> :
+            <a className="spending-entry" href={`/spending?place=${view.a}`}>
+              Where does {view.a === "US" ? "federal" : places[view.a].name + " state"} spending go? →
+            </a>
+          )}
           {view.a === "US" && <Stories view={view} go={go} />}
           <Measures
             view={view}

@@ -16,6 +16,7 @@ Versioned build plans for Econ Atlas. The product thinking behind them is in [..
 
 | # | Plan | Status | Updated |
 | --- | --- | --- | --- |
+| 006 | [Spending history](active/006_spending-history.plan.md) | Active | 2027-01-01 |
 | 005 | [US overview](active/005_us-overview.plan.md) | Active | 2026-12-28 |
 | 004 | [State comparison](archive/004_state-comparison.plan.md) | Superseded | 2026-12-28 |
 | 003 | [From a headline to a place](archive/003_discovery.plan.md) | Superseded | 2026-12-28 |
@@ -25,6 +26,10 @@ Versioned build plans for Econ Atlas. The product thinking behind them is in [..
 ## Delivery queue · 2026-12-28
 
 Jordan chose the US overview. Jordan approved [Plan 005](active/005_us-overview.plan.md) for implementation. Start with the national summary, map and state profiles together. Verify GDP, prices and pay next, then expand initiative coverage. Pause comparison expansion.
+
+### Approved addition · 2027-01-01
+
+[Plan 006](active/006_spending-history.plan.md) adds federal spending history first, then state spending after coverage checks. Plan 005 remains active.
 
 ### Previous queue · Plan 004
 

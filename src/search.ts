@@ -234,3 +234,7 @@ export function recentPicks(
     )
     .slice(-30);
 }
+
+export function spendingSearch(query: string) {
+  return /^(?:where (?:do|does) (?:my |our |the |your )?(?:federal )?(?:tax(?:es| dollars| money)|spending) go|(?:federal |government )?(?:tax dollars|tax money)|(?:government|federal) spending)\??$/i.test(query);
+}
