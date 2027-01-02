@@ -1,6 +1,12 @@
 "use client";
 
-import { startTransition, Suspense, useEffect, useState } from "react";
+import {
+  type CSSProperties,
+  startTransition,
+  Suspense,
+  useEffect,
+  useState,
+} from "react";
 import { useSearchParams } from "next/navigation";
 import { link, places, placeView, review, states } from "../../atlas";
 import {
@@ -40,6 +46,18 @@ const compact = new Intl.NumberFormat("en-US", {
 const byState: Record<string, number[]> = census.states;
 const last = historyRows.length - 1;
 
+// Both SVG axes use percentages so CSS can swap them without changing the data.
+function yearPosition(index: number) {
+  return (100 * index) / last;
+}
+
+function coordinates(index: number, center = 0): CSSProperties {
+  return {
+    "--time": yearPosition(index) + "%",
+    "--share": center + "%",
+  } as CSSProperties;
+}
+
 function boundary(i: number, k: number) {
   const { amounts, total } = historyRows[i];
   return (100 * amounts.slice(0, k).reduce((a, b) => a + b, 0)) / total;
@@ -54,7 +72,7 @@ const bands = federalLabels.map((_, k) =>
     .filter((segment) => segment.length)
     .map((segment) => {
       const points = (edge: number) =>
-        segment.map((i) => boundary(i, edge) + "," + i);
+        segment.map((i) => boundary(i, edge) + "," + yearPosition(i));
       return "M" + [...points(k), ...points(k + 1).reverse()].join(" ") + "Z";
     })
     .join(" "),
@@ -235,7 +253,7 @@ function Explorer() {
             </div>
             <div className="timeline">
               <div className="plot">
-                <div className="scale">
+                <div className="spending-scale">
                   {[0, 25, 50, 75, 100].map((n) => (
                     <span key={n}>{n}%</span>
                   ))}
@@ -249,24 +267,21 @@ function Explorer() {
                 >
                   <div
                     className="reveal"
-                    style={{
-                      clipPath: revealing
-                        ? `inset(0 0 ${100 - (100 * i) / last}% 0)`
-                        : undefined,
-                    }}
+                    style={coordinates(revealing ? i : last)}
                   >
-                    <svg viewBox={`0 0 100 ${last}`} preserveAspectRatio="none">
-                      {" "}
-                      {bands.map((points, k) => (
-                        <path
-                          key={k}
-                          d={points}
-                          fill={palette[k]}
-                          opacity={opacity(k)}
-                          stroke="white"
-                          strokeWidth=".17"
-                        />
-                      ))}
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <g>
+                        {bands.map((points, k) => (
+                          <path
+                            key={k}
+                            d={points}
+                            fill={palette[k]}
+                            opacity={opacity(k)}
+                            stroke="white"
+                            strokeWidth=".17"
+                          />
+                        ))}
+                      </g>
                     </svg>
                     {bandNames.map(({ k, at, clearance, name }) => {
                       if (revealing && year < at + clearance) return null;
@@ -276,11 +291,10 @@ function Explorer() {
                         <strong
                           key={k}
                           className={`band-name band-${k}`}
-                          style={{
-                            top: (100 * j) / last + "%",
-                            left:
-                              (boundary(j, k) + boundary(j, k + 1)) / 2 + "%",
-                          }}
+                          style={coordinates(
+                            j,
+                            (boundary(j, k) + boundary(j, k + 1)) / 2,
+                          )}
                         >
                           {name}
                         </strong>
@@ -288,13 +302,13 @@ function Explorer() {
                     })}
                   </div>
                   {historyRows.map(({ year: y }, j) =>
-                    (y % 10 === 0 || j === last) && Math.abs(i - j) > 3 ? (
-                      <span key={j} style={{ top: (100 * j) / last + "%" }}>
+                    (y % 10 === 0 || j === last) && Math.abs(i - j) > 4 ? (
+                      <span key={j} style={coordinates(j)}>
                         {y}
                       </span>
                     ) : null,
                   )}
-                  <b style={{ top: (100 * i) / last + "%" }}>
+                  <b style={coordinates(i)}>
                     <em>{year}</em>
                   </b>
                 </div>
@@ -308,7 +322,7 @@ function Explorer() {
                   <button
                     key={m.year}
                     style={{
-                      top: (100 * (m.year - historyRows[0].year)) / last + "%",
+                      ...coordinates(m.year - historyRows[0].year),
                       visibility:
                         revealing && year < m.year ? "hidden" : "visible",
                     }}

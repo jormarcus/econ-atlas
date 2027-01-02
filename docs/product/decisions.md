@@ -168,3 +168,9 @@ Accept when the map, directory and Housing detail agree for all 50 states and DC
 Jordan approved direct labels, historical notes, smoother playback and a mobile readout after reviewing [Plan 006](../plans/active/006_spending-history.plan.md). Keep the vertical timeline and current opening. Use OMB actuals for fiscal 1940–2025. Verify each milestone against the series. Reveal notes as playback reaches them, keep the 1944 gap and preserve signed values. Show the selected purpose, year and share above the chart, following the largest category when none is selected.
 
 Accept when labels fit, cents match the table, pause and scrubbing stop motion, and phone, enlarged text, reduced motion and keyboard checks pass. Keep the table available for narrow bands. At the first reader review, simplify annotations if fewer than four of five readers can find one category in two years. No new reader data is available.
+
+### 2027-01-01 · Desktop spending timeline
+
+Jordan approved a full-width federal chart with fiscal years running left to right on desktop and the breakdown below. Keep the vertical timeline through the existing 850px mobile breakpoint. This updates [Plan 006](../plans/active/006_spending-history.plan.md) following screenshot review. No new reader observations are available.
+
+Verify the same FY 1940–2025 shares, signed 1944 gap, labels, milestones, playback, year and category through resizing. Check keyboard use and doubled text. At the first reader review, revisit the breakpoint if labels collide or readers lose their selection.

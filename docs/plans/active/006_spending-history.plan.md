@@ -7,6 +7,8 @@
 
 ## Changelog
 
+- 2027-01-01 · v3 · Jordan approved horizontal desktop history and vertical mobile history.
+
 - 2027-01-01 · v2 · Jordan approved federal and state spending history.
 
 - 2027-01-01 · v1 · Propose an interactive federal spending history followed by state profiles.
@@ -17,9 +19,9 @@ Link **Where does federal spending go?** from the US overview and local searches
 
 Open on the latest verified actual fiscal year. Show what each category received out of every dollar spent, with the fiscal year, total outlays and source beside it. Explain up front, “Taxes, borrowing and other income fund federal spending. These amounts show how the government spent a dollar overall. We can’t trace your individual payment.”
 
-Show the full history at rest. Years run down the left. Each horizontal slice spans 0–100% of that year’s spending. Keep categories in a fixed order so readers can follow one band across decades. Selecting a year moves a horizontal guide and updates a list of category names, cents and dollar amounts. Selecting a category highlights its band and keeps it selected as the year changes.
+Show the full history at rest. On desktop years run left to right above the breakdown, with milestones above the chart. On phones years run down the left. Each annual slice spans 0–100% of that year’s spending. Keep categories in a fixed order so readers can follow one band across decades. Selecting a year moves a year guide and updates a list of category names, cents and dollar amounts. Selecting a category highlights its band and keeps it selected as the year changes.
 
-Play reveals the chart from the earliest comparable year down, updating the breakdown as it goes. Pause holds the current year. Dragging the year control or using arrow keys pauses and selects a year. Replay starts over. Keep the scale fixed and show only milestones supported by dated evidence, such as a verified crossover between two categories. On phones, put the breakdown below the chart and move notes into the selected year’s detail.
+Play reveals the chart from the earliest comparable year onward, updating the breakdown as it goes. Pause holds the current year. Dragging the year control or using arrow keys pauses and selects a year. Replay starts over. Keep the scale fixed and show only milestones supported by dated evidence, such as a verified crossover between two categories. On phones, put the breakdown below the chart and move notes into the selected year’s detail.
 
 ## Federal data first
 
